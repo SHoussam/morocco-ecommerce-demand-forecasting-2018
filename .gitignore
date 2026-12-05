@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS & Editors
+.DS_Store
+.vscode/
+.playwright-mcp/
+
+# Large raw datasets (keep .gitkeep)
+data/raw/*.csv
+data/raw/*.xlsx

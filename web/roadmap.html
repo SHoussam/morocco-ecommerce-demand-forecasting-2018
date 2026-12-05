@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demand Forecasting Study Guide — E-Commerce Morocco 2018</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231E4D8C'/><text x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-size='14' font-weight='700'>TS</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F4F7FA;
+      --surface: #FFFFFF;
+      --surface-subtle: #EDF2F7;
+      --border: #D8E2EC;
+      --border-strong: #BCCCDC;
+      --ink: #0F1E2E;
+      --ink-muted: #486581;
+      --ink-soft: #627D98;
+      --cobalt: #1E4D8C;
+      --cobalt-soft: #EBF3FC;
+      --emerald: #157A6E;
+      --emerald-soft: #E6F6F4;
+      --amber: #B4690E;
+      --amber-soft: #FEF6E7;
+      --plum: #6B3FA0;
+      --plum-soft: #F3ECFA;
+      --crimson: #B83232;
+      --crimson-soft: #FDEEEE;
+      --slate: #334E68;
+      --slate-soft: #EBF0F5;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--cobalt);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--ink-muted);
+      padding: 4px 2px;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-switch a {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .mode-switch a.active {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .progress-track {
+      width: 76px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald);
+      transition: width 0.25s ease;
+    }
+
+    /* Main Container */
+    .page-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Header */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1rem;
+      max-width: 66ch;
+    }
+
+    .hero-facts {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fact-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .fact-chip strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    .section-block {
+      margin-top: 56px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      max-width: 68ch;
+    }
+
+    /* Mind Map Workspace */
+    .mindmap-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.95fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .mindmap-workspace > *,
+    .phase-panel > * {
+      min-width: 0;
+    }
+
+    .map-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 580px;
+      max-width: 100%;
+    }
+
+    .map-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+
+    .map-legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .branch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .branch-pill:hover,
+    .branch-pill.active {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt);
+      color: var(--ink);
+    }
+
+    .branch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .map-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--border);
+    }
+
+    .svg-viewport {
+      position: relative;
+      flex: 1;
+      background-color: #FAFBFD;
+      background-image: radial-gradient(#D8E2EC 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      min-height: 510px;
+    }
+
+    .svg-viewport:active {
+      cursor: grabbing;
+    }
+
+    .svg-viewport svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    /* SVG Node Styles */
+    .mm-link {
+      fill: none;
+      stroke-width: 2;
+      opacity: 0.55;
+      transition: opacity 0.15s ease, stroke-width 0.15s ease;
+    }
+
+    .mm-link.dimmed {
+      opacity: 0.12;
+    }
+
+    .mm-link.highlighted {
+      opacity: 0.95;
+      stroke-width: 2.8;
+    }
+
+    .mm-node {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .mm-node.dimmed {
+      opacity: 0.25;
+    }
+
+    .mm-node rect {
+      transition: stroke-width 0.15s ease, filter 0.15s ease;
+    }
+
+    .mm-node:hover rect {
+      filter: drop-shadow(0 3px 8px rgba(15, 30, 46, 0.12));
+    }
+
+    .mm-node.selected rect {
+      stroke-width: 2.8;
+      filter: drop-shadow(0 4px 12px rgba(30, 77, 140, 0.22));
+    }
+
+    .mm-node text {
+      font-family: var(--font-body);
+      pointer-events: none;
+    }
+
+    /* Node Inspector Panel */
+    .inspector {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .inspector-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inspector-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .inspector h3 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .inspector-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .inspector-rule {
+      background: var(--amber-soft);
+      border: 1px solid #F3D9A4;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      color: #6B3E07;
+    }
+
+    .inspector-rule strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #4A2A04;
+    }
+
+    .code-box {
+      background: #102030;
+      color: #E6EDF5;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      background: #182C40;
+      font-size: 0.76rem;
+      color: #9FB3C8;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid #334E68;
+      color: #D9E2EC;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+
+    .copy-btn:hover {
+      background: #243B53;
+    }
+
+    .code-box pre {
+      margin: 0;
+      padding: 12px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.5;
+    }
+
+    .inspector-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--cobalt-soft);
+      border: 1px solid #BDD7F4;
+      border-radius: var(--radius-md);
+      color: var(--cobalt);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .video-cta:hover {
+      background: #DCEBFA;
+      text-decoration: none;
+    }
+
+    .video-cta span.sub {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .learned-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      cursor: pointer;
+    }
+
+    .learned-toggle input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    /* Phase Concept Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .phase-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .phase-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin: 0 0 8px;
+    }
+
+    .phase-panel p.lead {
+      margin: 0 0 16px;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    .concept-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .concept-list li {
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+    }
+
+    .concept-list strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    /* Algorithms Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-weight: 600;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td strong {
+      color: var(--ink);
+    }
+
+    .role-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .role-baseline { background: var(--slate-soft); color: var(--slate); }
+    .role-compare { background: var(--emerald-soft); color: var(--emerald); }
+    .role-main { background: var(--cobalt-soft); color: var(--cobalt); }
+    .role-optional { background: var(--plum-soft); color: var(--plum); }
+
+    .mono-inline {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      background: var(--surface-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    /* Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .metric-box h4 {
+      font-family: var(--font-display);
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .metric-formula {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      padding: 5px 8px;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .metric-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Video Library */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .video-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-item.watched {
+      border-color: #9ED6CE;
+      background: #F7FCFB;
+    }
+
+    .video-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .video-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .video-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .video-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--surface-subtle);
+    }
+
+    .watch-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cobalt);
+    }
+
+    .watch-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .watch-check input {
+      accent-color: var(--emerald);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .mindmap-workspace {
+        grid-template-columns: 1fr;
+      }
+      .map-stage {
+        min-height: 480px;
+      }
+      .svg-viewport {
+        min-height: 410px;
+      }
+      .phase-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner {
+        padding: 10px 16px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .page-wrap {
+        padding: 20px 16px 56px;
+      }
+      .mindmap-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .metrics-strip,
+      .video-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .map-stage {
+        min-height: 400px;
+      }
+      .svg-viewport {
+        min-height: 310px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">TS</span>
+        <span>Morocco E-Commerce 2018</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#mindmap">Mind Map</a>
+        <a href="#concepts">Phase Concepts</a>
+        <a href="#algorithms">Algorithms & Metrics</a>
+        <a href="#videos">YouTube Library</a>
+      </nav>
+      <div class="mode-switch" role="navigation" aria-label="Switch view">
+        <a href="index.html">Project Demo</a>
+        <a href="roadmap.html" class="active">Building Roadmap & Mind Map</a>
+      </div>
+      <div class="progress-pill" aria-live="polite">
+        <span id="progressText">0 / 19 mastered</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Learn the Foundations of Demand Forecasting</h1>
+        <p>
+          An interactive mind map, Python reference, and curated YouTube playlist tailored to your
+          <strong>Prévision de la demande e-commerce Maroc 2018</strong> project. Click any node in the map to inspect the concept, code snippet, and video lesson.
+        </p>
+      </div>
+      <div class="hero-facts">
+        <div class="fact-chip"><strong>Horizon:</strong> 28 days (4 weeks)</div>
+        <div class="fact-chip"><strong>Cycle:</strong> Weekly (m = 7)</div>
+        <div class="fact-chip"><strong>Main Model:</strong> SARIMA(p,d,q)(P,D,Q)₇</div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MIND MAP -->
+    <section id="mindmap" aria-label="Interactive Project Mind Map">
+      <div class="mindmap-workspace">
+        <div class="map-stage">
+          <div class="map-toolbar">
+            <div class="map-legend" id="branchFilters" role="group" aria-label="Filter mind map branches">
+              <button class="branch-pill active" data-branch="all" type="button">All Branches</button>
+              <button class="branch-pill" data-branch="cleaning" type="button">
+                <span class="branch-dot" style="background:#1E4D8C"></span>Cleaning
+              </button>
+              <button class="branch-pill" data-branch="eda" type="button">
+                <span class="branch-dot" style="background:#157A6E"></span>EDA
+              </button>
+              <button class="branch-pill" data-branch="tsprep" type="button">
+                <span class="branch-dot" style="background:#B4690E"></span>TS Prep
+              </button>
+              <button class="branch-pill" data-branch="models" type="button">
+                <span class="branch-dot" style="background:#6B3FA0"></span>Models
+              </button>
+              <button class="branch-pill" data-branch="eval" type="button">
+                <span class="branch-dot" style="background:#B83232"></span>Evaluation
+              </button>
+              <button class="branch-pill" data-branch="deliver" type="button">
+                <span class="branch-dot" style="background:#334E68"></span>Deliverables
+              </button>
+            </div>
+            <div class="map-controls">
+              <button class="ctrl-btn" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+              <button class="ctrl-btn" id="zoomReset" type="button">Reset</button>
+              <button class="ctrl-btn" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+
+          <div class="svg-viewport" id="svgViewport">
+            <svg id="mindmapSvg" viewBox="0 0 1120 680" role="img" aria-label="Interactive mind map of demand forecasting topics">
+              <g id="mapCanvas"></g>
+            </svg>
+            <div class="map-hint">Click a node to inspect · Drag to pan · Scroll or use + / − to zoom</div>
+          </div>
+        </div>
+
+        <aside class="inspector" id="nodeInspector" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- PHASE-BY-PHASE CONCEPTS -->
+    <section id="concepts" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>Step-by-Step Concepts & Python Starter Code</h2>
+          <p>Follow the exact 5-phase sequence from your Cahier des charges. Do not start modeling before Phase 1 data cleaning is validated.</p>
+        </div>
+      </div>
+
+      <div class="tabs-bar" role="tablist" aria-label="Project Phases">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-phase="p1">1. Data Cleaning</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-phase="p2">2. Exploratory Analysis</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-phase="p3">3. Time-Series Prep</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-phase="p4">4. Forecasting & Validation</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-phase="p5">5. Dashboard & Repo</button>
+      </div>
+
+      <div class="phase-panel" id="phasePanel">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ALGORITHMS & METRICS -->
+    <section id="algorithms" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>Algorithms & Evaluation Metrics</h2>
+          <p>Every model is statistical and interpretable. Rule #1: your SARIMA model must beat the Seasonal Naive baseline before moving to the final report.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Algorithm</th>
+              <th>Key Parameters</th>
+              <th>Why It Is Used in This Project</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="role-badge role-baseline">Baseline</span></td>
+              <td><strong>Seasonal Naive + 7-Day MA</strong></td>
+              <td><span class="mono-inline">ŷ_t = y_(t-7)</span></td>
+              <td>Repeats the same weekday from the previous week. Sets the minimum accuracy floor that real models must beat.</td>
+            </tr>
+            <tr>
+              <td><span class="role-badge role-compare">Comparison</span></td>
+              <td><strong>Holt-Winters (Triple Exponential Smoothing)</strong></td>
+              <td><span class="mono-inline">seasonal_periods=7</span></td>
+              <td>Smooths level, trend, and weekly seasonality with very few parameters. Great benchmark against SARIMA.</td>
+            </tr>
+            <tr>
+              <td><span class="role-badge role-main">Main Model</span></td>
+              <td><strong>SARIMA</strong></td>
+              <td><span class="mono-inline">(p,d,q)(P,D,Q)₇</span></td>
+              <td>Models trend, weekly seasonality (m = 7), and autocorrelation. Orders chosen via ACF/PACF and AIC (<span class="mono-inline">auto_arima</span>).</td>
+            </tr>
+            <tr>
+              <td><span class="role-badge role-optional">Optional</span></td>
+              <td><strong>Prophet / SARIMAX</strong></td>
+              <td><span class="mono-inline">holidays / exog</span></td>
+              <td>Adds Moroccan public holidays and Ramadan 2018 explicitly to explain sudden demand spikes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <h4>MAE (Units)</h4>
+          <div class="metric-formula">mean(|y - ŷ|)</div>
+          <p>Average error in units sold. Easy to communicate directly to stock and purchasing managers.</p>
+        </div>
+        <div class="metric-box">
+          <h4>RMSE (Units)</h4>
+          <div class="metric-formula">sqrt(mean((y - ŷ)²))</div>
+          <p>Penalizes large misses more heavily than MAE, surfacing dangerous stockout or overstock spikes.</p>
+        </div>
+        <div class="metric-box">
+          <h4>WAPE (%) — Preferred over MAPE</h4>
+          <div class="metric-formula">sum(|y - ŷ|) / sum(|y|) × 100</div>
+          <p>Replaces MAPE because days with <strong>0 sales</strong> make MAPE divide by zero (∞). Safe for sparse retail series.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURATED YOUTUBE LIBRARY -->
+    <section id="videos" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2>Curated YouTube Learning Library</h2>
+          <p>Hand-picked tutorials mapped to each requirement in your project. Check off videos as you watch them—progress is saved in your browser.</p>
+        </div>
+      </div>
+
+      <div class="filter-row" id="videoFilters" role="group" aria-label="Filter videos by topic">
+        <button class="filter-btn active" data-cat="all" type="button">All Videos</button>
+        <button class="filter-btn" data-cat="cleaning" type="button">Pandas & EDA</button>
+        <button class="filter-btn" data-cat="tsbasics" type="button">Time-Series Basics</button>
+        <button class="filter-btn" data-cat="models" type="button">Holt-Winters & SARIMA</button>
+        <button class="filter-btn" data-cat="eval" type="button">Validation & Metrics</button>
+        <button class="filter-btn" data-cat="dashboard" type="button">Streamlit Dashboard</button>
+      </div>
+
+      <div class="video-grid" id="videoGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <footer>
+      <span>Based on <strong>Cahier des charges – Prévision de la demande e-commerce Maroc 2018</strong></span>
+      <span>Progress saved locally in browser storage</span>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA: MIND MAP NODES (x, y positioned on a clean 1120x680 radial layout)
+    // =========================================================================
+    const BRANCH_COLORS = {
+      root:     { stroke: '#0F1E2E', fill: '#0F1E2E', text: '#FFFFFF', badgeBg: '#EBF0F5', badgeInk: '#0F1E2E', label: 'Core Project' },
+      cleaning: { stroke: '#1E4D8C', fill: '#EBF3FC', text: '#102A43', badgeBg: '#EBF3FC', badgeInk: '#1E4D8C', label: '1. Data Cleaning' },
+      eda:      { stroke: '#157A6E', fill: '#E6F6F4', text: '#0B3D37', badgeBg: '#E6F6F4', badgeInk: '#157A6E', label: '2. EDA & Visuals' },
+      tsprep:   { stroke: '#B4690E', fill: '#FEF6E7', text: '#5C3404', badgeBg: '#FEF6E7', badgeInk: '#B4690E', label: '3. Time-Series Prep' },
+      models:   { stroke: '#6B3FA0', fill: '#F3ECFA', text: '#351C52', badgeBg: '#F3ECFA', badgeInk: '#6B3FA0', label: '4. Forecasting Models' },
+      eval:     { stroke: '#B83232', fill: '#FDEEEE', text: '#5E1414', badgeBg: '#FDEEEE', badgeInk: '#B83232', label: '5. Evaluation' },
+      deliver:  { stroke: '#334E68', fill: '#EBF0F5', text: '#102A43', badgeBg: '#EBF0F5', badgeInk: '#334E68', label: '6. Stack & Deliverables' }
+    };
+
+    const NODES = [
+      {
+        id: 'root', parent: null, branch: 'root', x: 560, y: 340, w: 204, h: 58,
+        title: 'Demand Forecasting\nMorocco 2018',
+        fullTitle: 'E-Commerce Demand Forecasting (Morocco 2018)',
+        desc: 'Predict how many units of each product category will sell over the next 4 weeks (28 days) using statistical time-series models on 2018 Kaggle transaction data.',
+        rule: 'Constraint: 1 year of data = 1 annual cycle. You cannot model yearly seasonality reliably—focus on the weekly cycle (m = 7).',
+        code: `# Target structure\n# Horizon: 28 days (4 weeks)\n# Split: ~10 months train / 2 months test\n# Goal: Beat Seasonal Naive (y_{t-7})`,
+        videoTitle: 'Time Series Forecasting in Python – Tutorial for Beginners (freeCodeCamp)',
+        videoUrl: 'https://www.youtube.com/results?search_query=Time+Series+Forecasting+in+Python+Tutorial+for+Beginners+freeCodeCamp'
+      },
+
+      // BRANCH 1: CLEANING (Top Left)
+      {
+        id: 'cleaning', parent: 'root', branch: 'cleaning', x: 315, y: 155, w: 152, h: 42,
+        title: '1. Data Cleaning',
+        fullTitle: 'Phase 1: Data Cleaning & Quality Audit',
+        desc: 'Validate real CSV columns, parse dates, drop duplicates, fix missing values, and normalize Moroccan city and category names before any plotting or modeling.',
+        rule: 'Output a Data Quality Report documenting rows before/after each cleaning rule.',
+        code: `df = pd.read_csv("data/raw/sales_2018.csv")\ndf["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")\ndf = df[df["order_date"].dt.year == 2018].drop_duplicates()`,
+        videoTitle: 'Data Cleaning in Pandas — Alex The Analyst',
+        videoUrl: 'https://www.youtube.com/watch?v=bDhvCp3_lYw'
+      },
+      {
+        id: 'iqr', parent: 'cleaning', branch: 'cleaning', x: 118, y: 80, w: 146, h: 36,
+        title: 'IQR Outliers',
+        fullTitle: 'Outlier Detection with the IQR Method',
+        desc: 'Detect negative quantities/prices and extreme order spikes using Q1 - 1.5×IQR and Q3 + 1.5×IQR. Document whether outliers are corrected, excluded, or kept.',
+        rule: 'Never delete extreme sales spikes blindly—verify if they are real promo/Ramadan events or data entry errors.',
+        code: `Q1, Q3 = df["qty"].quantile([0.25, 0.75])\nIQR = Q3 - Q1\noutliers = df[(df["qty"] < Q1 - 1.5*IQR) | (df["qty"] > Q3 + 1.5*IQR)]`,
+        videoTitle: 'How to Detect Outliers in Python: The IQR Method (Pandas)',
+        videoUrl: 'https://www.youtube.com/results?search_query=How+to+Detect+Outliers+in+Python+The+IQR+Method+Pandas+Tutorial'
+      },
+      {
+        id: 'schema', parent: 'cleaning', branch: 'cleaning', x: 118, y: 155, w: 146, h: 36,
+        title: 'Schema & Text Fix',
+        fullTitle: 'Schema Validation & Label Harmonization',
+        desc: 'Confirm the real column names in the Kaggle file, update Section 1 of the Cahier des charges, and standardize city/category spelling (casing, accents, Arabic/French transliteration).',
+        rule: 'Treat Casablanca / casa / CASABLANCA as one canonical label before grouping.',
+        code: `df["city"] = df["city"].str.strip().str.title()\ndf["category"] = df["category"].fillna("Inconnu")`,
+        videoTitle: 'Data Cleaning with Python Full Course — Ayushi Mishra',
+        videoUrl: 'https://www.youtube.com/results?search_query=Data+Cleaning+with+Python+Pandas+Full+Course+Ayushi+Mishra'
+      },
+
+      // BRANCH 2: EDA (Middle Left)
+      {
+        id: 'eda', parent: 'root', branch: 'eda', x: 270, y: 340, w: 150, h: 42,
+        title: '2. EDA & Visuals',
+        fullTitle: 'Phase 2: Exploratory Data Analysis',
+        desc: 'Understand business structure: daily/weekly/monthly revenue and unit trends, weekday effects, top 10 products, Moroccan city demand, and profit vs. sales.',
+        rule: 'Every chart should answer one business question from Section 4.2 of your spec.',
+        code: `df["weekday"] = df["order_date"].dt.day_name()\ndf.groupby("weekday")["qty"].mean().plot(kind="bar")`,
+        videoTitle: 'Exploratory Data Analysis in Pandas — Alex The Analyst',
+        videoUrl: 'https://www.youtube.com/watch?v=xi3owX9Pn0g'
+      },
+      {
+        id: 'pareto', parent: 'eda', branch: 'eda', x: 105, y: 295, w: 136, h: 36,
+        title: 'Pareto 80/20',
+        fullTitle: 'Top 10 Products & Pareto 80/20 Curve',
+        desc: 'Rank products and categories by cumulative quantity/revenue to spot the vital few items generating 80% of demand.',
+        rule: 'Use this ranking to pick the top 5–10 products for weekly product-level forecasting.',
+        code: `prod = df.groupby("product")["qty"].sum().sort_values(ascending=False)\ncum_pct = prod.cumsum() / prod.sum() * 100`,
+        videoTitle: 'Exploratory Data Analysis Using Python Step by Step',
+        videoUrl: 'https://www.youtube.com/results?search_query=Exploratory+Data+Analysis+Using+Python+EDA+Project+Step+by+Step'
+      },
+      {
+        id: 'profit', parent: 'eda', branch: 'eda', x: 105, y: 385, w: 136, h: 36,
+        title: 'Sales vs Profit',
+        fullTitle: 'Profitability & Geographic Analysis',
+        desc: 'Plot Sales (MAD) vs. Profit (MAD) per sub-category as a scatter plot, plus bar charts or a map of Morocco to spot top cities (Casablanca, Rabat, Marrakech).',
+        rule: 'High unit volume does not always mean high profit—highlight loss-making sub-categories.',
+        code: `import seaborn as sns\nsns.scatterplot(data=sub_df, x="sales_mad", y="profit_mad", hue="category")`,
+        videoTitle: 'Exploratory Data Analysis in Pandas — Alex The Analyst',
+        videoUrl: 'https://www.youtube.com/watch?v=xi3owX9Pn0g'
+      },
+
+      // BRANCH 3: TIME-SERIES PREP (Bottom Left)
+      {
+        id: 'tsprep', parent: 'root', branch: 'tsprep', x: 315, y: 525, w: 164, h: 42,
+        title: '3. Time-Series Prep',
+        fullTitle: 'Phase 3: Preparing Regular Time Series',
+        desc: 'Aggregate daily quantities by category (~365 points) and weekly for top 5–10 products. Fill missing periods with 0 so every step has a uniform frequency.',
+        rule: 'Zero-filling is mandatory: missing dates break lag alignment in SARIMA and Holt-Winters.',
+        code: `ts = df.set_index("order_date")["qty"].resample("D").sum().fillna(0)`,
+        videoTitle: 'Understanding Stationarity, ACF, PACF, and ARIMA — Mathew Kan',
+        videoUrl: 'https://www.youtube.com/results?search_query=Understanding+Stationarity+ACF+PACF+and+ARIMA+Fundamentals+Mathew+Kan'
+      },
+      {
+        id: 'stl', parent: 'tsprep', branch: 'tsprep', x: 118, y: 475, w: 146, h: 36,
+        title: 'STL Decomposition',
+        fullTitle: 'STL Decomposition (Trend + Seasonality + Residual)',
+        desc: 'Split each daily series with period=7 into long-term Trend, repeating weekly Seasonality, and leftover Residuals.',
+        rule: 'Use STL visually to verify if a weekly pattern actually exists before fitting SARIMA.',
+        code: `from statsmodels.tsa.seasonal import STL\nstl = STL(ts, period=7).fit()\nstl.plot()`,
+        videoTitle: 'Time Series Decomposition (STL) in Python',
+        videoUrl: 'https://www.youtube.com/results?search_query=STL+Decomposition+Time+Series+Python+statsmodels'
+      },
+      {
+        id: 'adf', parent: 'tsprep', branch: 'tsprep', x: 118, y: 545, w: 146, h: 36,
+        title: 'ADF Stationarity',
+        fullTitle: 'Stationarity & Augmented Dickey-Fuller (ADF) Test',
+        desc: 'Check if mean and variance stay constant over time. If p-value >= 0.05, the series is non-stationary and needs differencing (d=1 or seasonal D=1).',
+        rule: 'H0: Series is non-stationary. You want p-value < 0.05 after differencing.',
+        code: `from statsmodels.tsa.stattools import adfuller\nstat, pval, *_ = adfuller(ts)\nprint("Stationary" if pval < 0.05 else "Apply differencing")`,
+        videoTitle: 'Time Series Talk: Stationarity — ritvikmath',
+        videoUrl: 'https://www.youtube.com/results?search_query=ritvikmath+Time+Series+Talk+Stationarity'
+      },
+      {
+        id: 'acfpacf', parent: 'tsprep', branch: 'tsprep', x: 118, y: 615, w: 146, h: 36,
+        title: 'ACF & PACF',
+        fullTitle: 'Autocorrelation (ACF) & Partial Autocorrelation (PACF)',
+        desc: 'Measure how today’s sales correlate with past lags (1 day ago, 7 days ago, 14 days ago). PACF guides AR order (p), ACF guides MA order (q).',
+        rule: 'Look for sharp spikes at lags 7, 14, 21 to confirm weekly seasonality.',
+        code: `from statsmodels.graphics.tsaplots import plot_acf, plot_pacf\nplot_acf(ts.diff().dropna(), lags=28)\nplot_pacf(ts.diff().dropna(), lags=28)`,
+        videoTitle: 'Time Series Talk: ACF & PACF — ritvikmath',
+        videoUrl: 'https://www.youtube.com/results?search_query=ritvikmath+Time+Series+Talk+Autocorrelation+Partial+Autocorrelation'
+      },
+
+      // BRANCH 4: MODELS (Top Right)
+      {
+        id: 'models', parent: 'root', branch: 'models', x: 805, y: 155, w: 164, h: 42,
+        title: '4. Forecasting Models',
+        fullTitle: 'Phase 4: Statistical Forecasting Models',
+        desc: 'Compare a simple naive reference against Holt-Winters and SARIMA(p,d,q)(P,D,Q)₇. Optionally test Prophet with Moroccan holidays and Ramadan 2018.',
+        rule: 'Never jump straight to SARIMA—always measure Seasonal Naive first.',
+        code: `# Model ladder:\n# 1. Seasonal Naive (y_{t-7}) + 7-day MA\n# 2. Holt-Winters (seasonal_periods=7)\n# 3. SARIMA(p,d,q)(P,D,Q)_7`,
+        videoTitle: 'Time Series Talk: Seasonal ARIMA Model — ritvikmath',
+        videoUrl: 'https://www.youtube.com/results?search_query=ritvikmath+Time+Series+Talk+Seasonal+ARIMA+Model'
+      },
+      {
+        id: 'naive', parent: 'models', branch: 'models', x: 1002, y: 75, w: 154, h: 36,
+        title: 'Seasonal Naive',
+        fullTitle: 'Baseline: Seasonal Naive & 7-Day Moving Average',
+        desc: 'Predicts next Monday using last Monday’s sales (y_{t-7}), paired with a 7-day rolling mean baseline.',
+        rule: 'Gatekeeper rule: if your complex model does not beat Seasonal Naive, it adds zero value.',
+        code: `naive_pred = train.iloc[-7:].values  # repeat last 7 days\nma7_pred = train.rolling(7).mean().iloc[-1]`,
+        videoTitle: 'Time Series Baseline Models in Python',
+        videoUrl: 'https://www.youtube.com/results?search_query=Time+Series+Seasonal+Naive+Baseline+Python+forecasting'
+      },
+      {
+        id: 'hw', parent: 'models', branch: 'models', x: 1002, y: 145, w: 154, h: 36,
+        title: 'Holt-Winters',
+        fullTitle: 'Comparison Model: Holt-Winters Exponential Smoothing',
+        desc: 'Triple exponential smoothing capturing level, trend, and weekly seasonality (seasonal_periods=7). Fast, robust, and low risk of overfitting.',
+        rule: 'Great comparison model on small 1-year retail datasets.',
+        code: `from statsmodels.tsa.holtwinters import ExponentialSmoothing\nhw = ExponentialSmoothing(train, trend="add", seasonal="add", seasonal_periods=7).fit()\npred = hw.forecast(28)`,
+        videoTitle: 'Holt-Winters Exponential Smoothing in Python (statsmodels)',
+        videoUrl: 'https://www.youtube.com/results?search_query=Holt+Winters+Exponential+Smoothing+Python+statsmodels+tutorial'
+      },
+      {
+        id: 'sarima', parent: 'models', branch: 'models', x: 1002, y: 215, w: 154, h: 36,
+        title: 'SARIMA (m = 7)',
+        fullTitle: 'Main Model: SARIMA(p,d,q)(P,D,Q)₇ + auto_arima',
+        desc: 'Combines Autoregression (p), Differencing (d), Moving Average (q), and their seasonal counterparts with period m=7. Select orders with ACF/PACF and AIC via pmdarima.',
+        rule: 'Always output 95% confidence intervals alongside point forecasts.',
+        code: `from statsmodels.tsa.statespace.sarimax import SARIMAX\nmodel = SARIMAX(train, order=(1,1,1), seasonal_order=(1,1,1,7)).fit()\nfc = model.get_forecast(steps=28)\nci_95 = fc.conf_int(alpha=0.05)`,
+        videoTitle: 'Coding the SARIMA Model: Time Series Talk — ritvikmath',
+        videoUrl: 'https://www.youtube.com/results?search_query=ritvikmath+Coding+the+SARIMA+Model+Time+Series+Talk'
+      },
+
+      // BRANCH 5: EVALUATION (Middle Right)
+      {
+        id: 'eval', parent: 'root', branch: 'eval', x: 850, y: 340, w: 154, h: 42,
+        title: '5. Evaluation',
+        fullTitle: 'Phase 5: Validation, Metrics & Diagnostics',
+        desc: 'Evaluate on the last 2 months using walk-forward validation (no random shuffle), score with MAE, RMSE, and WAPE, and verify white-noise residuals.',
+        rule: 'Never use random train_test_split() on time series—it causes future data leakage.',
+        code: `# Chronological split (10m train / 2m test)\ntrain = ts.loc[:"2018-10-31"]\ntest  = ts.loc["2018-11-01":]`,
+        videoTitle: 'Time Series Cross Validation (Walk-Forward) in Python',
+        videoUrl: 'https://www.youtube.com/results?search_query=Time+Series+Cross+Validation+Walk+Forward+Validation+Python'
+      },
+      {
+        id: 'wape', parent: 'eval', branch: 'eval', x: 1015, y: 300, w: 146, h: 36,
+        title: 'MAE / RMSE / WAPE',
+        fullTitle: 'Error Metrics: MAE, RMSE, and WAPE',
+        desc: 'Use MAE for unit error, RMSE to penalize big misses, and WAPE (%) instead of MAPE because zero-sale days make MAPE infinite.',
+        rule: 'WAPE = sum(|actual - pred|) / sum(|actual|) × 100.',
+        code: `import numpy as np\nmae  = np.mean(np.abs(y_true - y_pred))\nrmse = np.sqrt(np.mean((y_true - y_pred)**2))\nwape = np.sum(np.abs(y_true - y_pred)) / np.sum(np.abs(y_true)) * 100`,
+        videoTitle: 'Forecast Accuracy Metrics: MAE, RMSE, MAPE, WAPE Explained',
+        videoUrl: 'https://www.youtube.com/results?search_query=MAE+RMSE+MAPE+WAPE+time+series+forecasting+metrics+explained'
+      },
+      {
+        id: 'ljung', parent: 'eval', branch: 'eval', x: 1015, y: 380, w: 146, h: 36,
+        title: 'Ljung-Box Test',
+        fullTitle: 'Residual Diagnostics (Ljung-Box Test)',
+        desc: 'Tests whether SARIMA residuals still contain autocorrelation. If p-value > 0.05, residuals look like white noise—your model captured the signal.',
+        rule: 'If Ljung-Box fails (p < 0.05), adjust (p,q) or (P,Q) orders.',
+        code: `from statsmodels.stats.diagnostic import acorr_ljungbox\nprint(acorr_ljungbox(model.resid, lags=[7, 14], return_df=True))`,
+        videoTitle: 'Ljung-Box Test & ARIMA Residual Diagnostics in Python',
+        videoUrl: 'https://www.youtube.com/results?search_query=Ljung+Box+test+ARIMA+residual+diagnostics+Python+statsmodels'
+      },
+
+      // BRANCH 6: STACK & DELIVERABLES (Bottom Right)
+      {
+        id: 'deliver', parent: 'root', branch: 'deliver', x: 805, y: 525, w: 168, h: 42,
+        title: '6. Stack & Delivery',
+        fullTitle: 'Tech Stack, Repo Structure & Deliverables',
+        desc: 'Organize the repo cleanly (data/raw, data/clean, notebooks, reports), build a Streamlit or Power BI dashboard, write the 10–15 page report, and prepare 10–12 slides.',
+        rule: 'Notebooks must run end-to-end without errors with a fixed random seed.',
+        code: `project/\n├── data/raw/      # untouched Kaggle CSVs\n├── data/clean/    # cleaned data & daily series\n├── notebooks/     # 01_clean, 02_eda, 03_forecast\n├── reports/       # figures + PDF report\n└── README.md`,
+        videoTitle: 'Build a Streamlit Dashboard App in Python — Data Professor',
+        videoUrl: 'https://www.youtube.com/results?search_query=Build+a+Streamlit+Dashboard+app+in+Python+Data+Professor'
+      },
+      {
+        id: 'dashboard', parent: 'deliver', branch: 'deliver', x: 1002, y: 525, w: 154, h: 36,
+        title: 'Streamlit / Power BI',
+        fullTitle: 'Interactive Decision-Maker Dashboard',
+        desc: 'Present KPIs (Revenue in MAD, Units, Profit), top products, weekly trends, and 4-week forecasts with 95% confidence bands for stock and marketing teams.',
+        rule: 'Show confidence intervals visually as a shaded band around the forecast line.',
+        code: `import streamlit as st\nst.title("Morocco E-Commerce 2018 — Demand Forecast")\nst.metric("4-Week Forecast", "1,420 units", "+8.4%")`,
+        videoTitle: 'Complete Streamlit Tutorial for Beginners — Python Dashboard',
+        videoUrl: 'https://www.youtube.com/results?search_query=Streamlit+Dashboard+Python+Tutorial+Beginners'
+      }
+    ];
+
+    // =========================================================================
+    // DATA: PHASE TABS
+    // =========================================================================
+    const PHASES = {
+      p1: {
+        title: 'Phase 1 — Data Cleaning & Schema Verification',
+        lead: 'Before trusting any chart or forecast, verify the real Kaggle schema and build a repeatable cleaning script that logs every row removed or fixed.',
+        items: [
+          { head: 'Confirm Real Schema', body: 'Inspect df.info(), column names, and date range immediately; update Section 1 of the Cahier des charges.' },
+          { head: 'Dates & Duplicates', body: 'Convert dates to datetime, reject invalid/non-2018 rows, drop exact duplicates, and check Order ID uniqueness.' },
+          { head: 'Missing Values & Outliers', body: 'Handle nulls per column (drop, impute, or "Inconnu"). Flag negative quantities and extreme values with IQR.' },
+          { head: 'Harmonize Moroccan Labels', body: 'Normalize city names (Casablanca, Rabat, Marrakech…), casing, accents, and extra spaces.' }
+        ],
+        codeLabel: 'notebooks/01_cleaning.py',
+        code: `import pandas as pd
+
+raw = pd.read_csv("data/raw/morocco_ecommerce_2018.csv")
+print("Raw shape:", raw.shape)
+
+# 1. Parse dates & filter to 2018
+df = raw.copy()
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+df = df.dropna(subset=["order_date"])
+df = df[df["order_date"].dt.year == 2018]
+
+# 2. Drop exact duplicates & normalize text
+df = df.drop_duplicates()
+df["city"] = df["city"].astype(str).str.strip().str.title()
+
+# 3. IQR outlier check on quantity
+Q1, Q3 = df["quantity"].quantile([0.25, 0.75])
+IQR = Q3 - Q1
+outliers = df[(df["quantity"] <= 0) | (df["quantity"] > Q3 + 1.5 * IQR)]
+print(f"Flagged {len(outliers)} outlier rows for review")
+
+df.to_csv("data/clean/sales_clean_2018.csv", index=False)`
+      },
+      p2: {
+        title: 'Phase 2 — Exploratory Data Analysis (EDA)',
+        lead: 'Answer all 7 business questions from Section 4.2 using clear, annotated charts before touching any forecasting algorithm.',
+        items: [
+          { head: 'Temporal Curves', body: 'Plot unit quantities and revenue (MAD) by day, week, and month to spot spikes (Ramadan, sales, back-to-school).' },
+          { head: 'Day-of-Week Effect', body: 'Bar chart of average sales per weekday—this directly previews the m = 7 weekly seasonality.' },
+          { head: 'Top 10 + Pareto 80/20', body: 'Horizontal sorted bar chart of top products/categories with cumulative % line.' },
+          { head: 'Cities & Profitability', body: 'Bar chart or Morocco map by city + scatter plot of Sales (MAD) vs. Profit (MAD) per sub-category.' }
+        ],
+        codeLabel: 'notebooks/02_eda.py',
+        code: `import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Day-of-week average quantity
+order = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
+df["weekday"] = df["order_date"].dt.day_name()
+dow = df.groupby("weekday")["quantity"].mean().reindex(order)
+
+dow.plot(kind="bar", color="#1E4D8C", figsize=(8, 4))
+plt.title("Average Units Sold by Day of Week (2018)")
+plt.ylabel("Average Quantity")
+plt.tight_layout()
+
+# Sales vs Profit scatter by sub-category
+sub = df.groupby("sub_category")[["sales_mad", "profit_mad"]].sum().reset_index()
+sns.scatterplot(data=sub, x="sales_mad", y="profit_mad", s=80)`
+      },
+      p3: {
+        title: 'Phase 3 — Time-Series Preparation & Diagnostics',
+        lead: 'Turn raw transaction rows into regular, zero-filled time series and test their statistical properties (trend, seasonality, stationarity, lags).',
+        items: [
+          { head: 'Daily vs Weekly Granularity', body: 'Aggregate daily by category (~365 points) and weekly for top 5–10 products (avoids sparse daily zeros).' },
+          { head: 'STL Decomposition (period=7)', body: 'Visually separate Trend, Weekly Seasonality, and Residuals.' },
+          { head: 'ADF Stationarity Test', body: 'Check adfuller(ts): if p-value >= 0.05, apply differencing (ts.diff()) until stationary.' },
+          { head: 'ACF & PACF Plots', body: 'Inspect lag correlations (up to 28 days) to choose candidate (p, q) and seasonal (P, Q) orders.' }
+        ],
+        codeLabel: 'notebooks/03_ts_prep.py',
+        code: `from statsmodels.tsa.seasonal import STL
+from statsmodels.tsa.stattools import adfuller
+from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+
+# Daily regular series for one category (missing days filled with 0)
+cat_df = df[df["category"] == "Electronics"]
+ts = cat_df.set_index("order_date")["quantity"].resample("D").sum().fillna(0)
+
+# STL decomposition with weekly period (m = 7)
+STL(ts, period=7).fit().plot()
+
+# ADF stationarity test
+adf_stat, p_val, *_ = adfuller(ts)
+print(f"ADF Stat: {adf_stat:.3f}, p-value: {p_val:.4f}")
+
+# ACF & PACF on differenced series
+ts_diff = ts.diff().dropna()
+plot_acf(ts_diff, lags=28)
+plot_pacf(ts_diff, lags=28)`
+      },
+      p4: {
+        title: 'Phase 4 — Forecasting Models & Walk-Forward Evaluation',
+        lead: 'Split chronologically (10 months train / 2 months test), benchmark Seasonal Naive first, then compare Holt-Winters and SARIMA(p,d,q)(P,D,Q)₇.',
+        items: [
+          { head: 'Chronological Split Only', body: 'Train on Jan–Oct 2018, evaluate with walk-forward validation on Nov–Dec 2018. Never shuffle dates.' },
+          { head: 'Auto-Order Selection', body: 'Use pmdarima.auto_arima(..., seasonal=True, m=7) guided by AIC and your ACF/PACF analysis.' },
+          { head: 'Residual Check (Ljung-Box)', body: 'Confirm SARIMA residuals have no remaining autocorrelation (p-value > 0.05).' },
+          { head: '95% Confidence Intervals', body: 'Present every 28-day forecast with upper and lower 95% prediction bounds.' }
+        ],
+        codeLabel: 'notebooks/04_modeling.py',
+        code: `import numpy as np
+from statsmodels.tsa.holtwinters import ExponentialSmoothing
+from statsmodels.tsa.statespace.sarimax import SARIMAX
+from statsmodels.stats.diagnostic import acorr_ljungbox
+
+train, test = ts.loc[:"2018-10-31"], ts.loc["2018-11-01":]
+
+# 1. Holt-Winters
+hw = ExponentialSmoothing(train, trend="add", seasonal="add", seasonal_periods=7).fit()
+hw_pred = hw.forecast(len(test))
+
+# 2. SARIMA(p,d,q)(P,D,Q)_7
+sarima = SARIMAX(train, order=(1,1,1), seasonal_order=(1,1,1,7)).fit(disp=False)
+fc = sarima.get_forecast(steps=len(test))
+sarima_pred = fc.predicted_mean
+conf_95 = fc.conf_int(alpha=0.05)
+
+# 3. WAPE (%) and Ljung-Box residual check
+wape = np.sum(np.abs(test - sarima_pred)) / np.sum(np.abs(test)) * 100
+print(f"SARIMA WAPE: {wape:.2f}%")
+print(acorr_ljungbox(sarima.resid, lags=[7, 14], return_df=True))`
+      },
+      p5: {
+        title: 'Phase 5 — Dashboard, Report & GitHub Repository',
+        lead: 'Turn your notebooks into an executive-ready Streamlit or Power BI dashboard, a 10–15 page report, and a clean reproducible GitHub repository.',
+        items: [
+          { head: 'Clean Repo Layout', body: 'Keep data/raw/ read-only, save processed CSVs to data/clean/, separate notebooks by phase, export charts to reports/.' },
+          { head: 'Interactive Dashboard', body: 'Display KPIs (CA in MAD, Units, Profit), top products, weekly seasonality, and 4-week forecasts with 95% bands.' },
+          { head: 'Honest Limitations', body: 'Clearly state the 1-year data limit (no modeled annual seasonality) and highlight Ramadan/holiday spikes.' },
+          { head: 'Reproducibility', body: 'Every notebook must run top-to-bottom with zero errors and a fixed random seed.' }
+        ],
+        codeLabel: 'app.py (Streamlit Starter)',
+        code: `import streamlit as st
+import pandas as pd
+import plotly.graph_objects as go
+
+st.set_page_config(page_title="Morocco E-Commerce Forecast", layout="wide")
+st.title("Demand Forecasting — Morocco E-Commerce 2018")
+
+col1, col2, col3 = st.columns(3)
+col1.metric("Total Revenue (MAD)", "1,240,500")
+col2.metric("Units Sold (2018)", "18,420")
+col3.metric("SARIMA WAPE", "11.4%", "-4.2% vs Naive")
+
+# Plot forecast + 95% confidence band with Plotly
+# fig = go.Figure(...)
+# st.plotly_chart(fig, use_container_width=True)`
+      }
+    };
+
+    // =========================================================================
+    // DATA: CURATED YOUTUBE VIDEOS
+    // =========================================================================
+    const VIDEOS = [
+      {
+        id: 'v1', cat: 'cleaning', channel: 'Alex The Analyst',
+        title: 'Data Cleaning in Pandas | Python Pandas Tutorials',
+        desc: 'Hands-on walkthrough of dropping duplicates, fixing inconsistent text formatting, stripping whitespace, and handling missing values in Pandas.',
+        url: 'https://www.youtube.com/watch?v=bDhvCp3_lYw',
+        direct: true
+      },
+      {
+        id: 'v2', cat: 'cleaning', channel: 'Alex The Analyst',
+        title: 'Exploratory Data Analysis in Pandas | Python Pandas Tutorials',
+        desc: 'Beginner-friendly EDA workflow: inspecting schemas with .info() and .describe(), grouping by categories, sorting top performers, and plotting trends.',
+        url: 'https://www.youtube.com/watch?v=xi3owX9Pn0g',
+        direct: true
+      },
+      {
+        id: 'v3', cat: 'cleaning', channel: 'Pandas Tutorial',
+        title: 'How to Detect Outliers in Python: The IQR Method',
+        desc: 'Calculates Q1, Q3, and the 1.5 × IQR upper/lower fences in Pandas so you can spot extreme or negative quantities cleanly.',
+        url: 'https://www.youtube.com/results?search_query=How+to+Detect+Outliers+in+Python+The+IQR+Method+Pandas+Tutorial',
+        direct: false
+      },
+      {
+        id: 'v4', cat: 'tsbasics', channel: 'ritvikmath',
+        title: 'Time Series Talk: Stationarity',
+        desc: 'Crystal-clear intuition for why ARIMA/SARIMA requires constant mean and variance, and how differencing fixes non-stationary series.',
+        url: 'https://www.youtube.com/results?search_query=ritvikmath+Time+Series+Talk+Stationarity',
+        direct: false
+      },
+      {
+        id: 'v5', cat: 'tsbasics', channel: 'ritvikmath',
+        title: 'Time Series Talk: Autocorrelation (ACF) & Partial Autocorrelation (PACF)',
+        desc: 'Explains how to read ACF and PACF lag spikes to pick AR (p) and MA (q) orders instead of guessing blindly.',
+        url: 'https://www.youtube.com/results?search_query=ritvikmath+Time+Series+Talk+Autocorrelation+Partial+Autocorrelation',
+        direct: false
+      },
+      {
+        id: 'v6', cat: 'tsbasics', channel: 'Mathew Kan Analytics',
+        title: 'Understanding Stationarity, ACF, PACF, and ARIMA Fundamentals',
+        desc: 'Step-by-step Python walkthrough covering STL/visual checks, the Augmented Dickey-Fuller (ADF) test, differencing, and ACF/PACF.',
+        url: 'https://www.youtube.com/results?search_query=Understanding+Stationarity+ACF+PACF+and+ARIMA+Fundamentals+Mathew+Kan',
+        direct: false
+      },
+      {
+        id: 'v7', cat: 'models', channel: 'Statsmodels Tutorial',
+        title: 'Holt-Winters Exponential Smoothing in Python (statsmodels)',
+        desc: 'Explains Simple, Double (Holt), and Triple (Holt-Winters) exponential smoothing with trend and seasonality in Python.',
+        url: 'https://www.youtube.com/results?search_query=Exponential+Smoothing+in+Python+Holt+Winters+statsmodels',
+        direct: false
+      },
+      {
+        id: 'v8', cat: 'models', channel: 'ritvikmath',
+        title: 'Time Series Talk: Seasonal ARIMA (SARIMA) + Coding Example',
+        desc: 'Covers both the math intuition and hands-on Python statsmodels code for fitting SARIMA(p,d,q)(P,D,Q)m and forecasting.',
+        url: 'https://www.youtube.com/results?search_query=ritvikmath+Coding+the+SARIMA+Model+Time+Series+Talk',
+        direct: false
+      },
+      {
+        id: 'v9', cat: 'eval', channel: 'Time Series Validation',
+        title: 'Walk-Forward Validation & Forecast Metrics (MAE, RMSE, WAPE vs MAPE)',
+        desc: 'Shows how to evaluate time-series models chronologically without data leakage and why WAPE avoids MAPE’s divide-by-zero issue.',
+        url: 'https://www.youtube.com/results?search_query=Time+Series+Walk+Forward+Validation+MAE+RMSE+WAPE+Python',
+        direct: false
+      },
+      {
+        id: 'v10', cat: 'dashboard', channel: 'Data Professor',
+        title: 'Build a Streamlit Dashboard App in Python (Beginner Tutorial)',
+        desc: 'Build a clean, interactive KPI and chart dashboard in pure Python in under 200 lines—ideal for your final deliverable.',
+        url: 'https://www.youtube.com/results?search_query=Build+a+Streamlit+Dashboard+app+in+Python+Data+Professor',
+        direct: false
+      }
+    ];
+
+    // =========================================================================
+    // STATE (Persisted in localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'morocco_ts_study_state_v1';
+    let state = {
+      selectedNode: 'root',
+      activeBranch: 'all',
+      learnedNodes: [],
+      watchedVideos: []
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved) state = { ...state, ...saved };
+    } catch (_) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const total = NODES.length;
+      const done = state.learnedNodes.length;
+      document.getElementById('progressText').textContent = `${done} / ${total} mastered`;
+      document.getElementById('progressFill').style.width = `${Math.round((done / total) * 100)}%`;
+    }
+
+    // =========================================================================
+    // MIND MAP RENDERING + PAN/ZOOM
+    // =========================================================================
+    const svgEl = document.getElementById('mindmapSvg');
+    const canvasEl = document.getElementById('mapCanvas');
+    const viewportEl = document.getElementById('svgViewport');
+
+    let viewTransform = { x: 0, y: 0, scale: 1 };
+    let isPanning = false;
+    let panStart = { x: 0, y: 0 };
+
+    function applyTransform() {
+      canvasEl.setAttribute(
+        'transform',
+        `translate(${viewTransform.x}, ${viewTransform.y}) scale(${viewTransform.scale})`
+      );
+    }
+
+    function renderMindMap() {
+      canvasEl.innerHTML = '';
+      const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+      // 1. Curved cubic Bezier links
+      NODES.forEach(node => {
+        if (!node.parent) return;
+        const p = nodeMap[node.parent];
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const midX = (p.x + node.x) / 2;
+        const d = `M ${p.x} ${p.y} C ${midX} ${p.y}, ${midX} ${node.y}, ${node.x} ${node.y}`;
+        path.setAttribute('d', d);
+        path.setAttribute('stroke', BRANCH_COLORS[node.branch].stroke);
+        path.classList.add('mm-link');
+
+        const isVisibleBranch = state.activeBranch === 'all' || node.branch === state.activeBranch;
+        if (!isVisibleBranch) path.classList.add('dimmed');
+        if (node.id === state.selectedNode || p.id === state.selectedNode) {
+          path.classList.add('highlighted');
+        }
+        canvasEl.appendChild(path);
+      });
+
+      // 2. Nodes
+      NODES.forEach(node => {
+        const colors = BRANCH_COLORS[node.branch];
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.classList.add('mm-node');
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('role', 'button');
+        g.setAttribute('aria-label', node.fullTitle);
+
+        const isVisibleBranch = state.activeBranch === 'all' || node.branch === state.activeBranch || node.id === 'root';
+        if (!isVisibleBranch) g.classList.add('dimmed');
+        if (node.id === state.selectedNode) g.classList.add('selected');
+
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', node.x - node.w / 2);
+        rect.setAttribute('y', node.y - node.h / 2);
+        rect.setAttribute('width', node.w);
+        rect.setAttribute('height', node.h);
+        rect.setAttribute('rx', node.id === 'root' ? 12 : 8);
+        rect.setAttribute('fill', colors.fill);
+        rect.setAttribute('stroke', colors.stroke);
+        rect.setAttribute('stroke-width', node.id === 'root' ? 2.5 : 1.6);
+        g.appendChild(rect);
+
+        // Learned checkmark badge
+        if (state.learnedNodes.includes(node.id)) {
+          const badge = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          badge.setAttribute('cx', node.x + node.w / 2 - 4);
+          badge.setAttribute('cy', node.y - node.h / 2 + 4);
+          badge.setAttribute('r', 8);
+          badge.setAttribute('fill', '#157A6E');
+          badge.setAttribute('stroke', '#FFFFFF');
+          badge.setAttribute('stroke-width', 1.5);
+          g.appendChild(badge);
+
+          const check = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          check.setAttribute('x', node.x + node.w / 2 - 4);
+          check.setAttribute('y', node.y - node.h / 2 + 7.5);
+          check.setAttribute('text-anchor', 'middle');
+          check.setAttribute('fill', '#FFFFFF');
+          check.setAttribute('font-size', '10');
+          check.setAttribute('font-weight', '700');
+          check.textContent = '✓';
+          g.appendChild(check);
+        }
+
+        // Multiline or single-line text
+        const lines = node.title.split('\n');
+        lines.forEach((line, idx) => {
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', node.x);
+          const offset = lines.length === 1 ? 4.5 : (idx === 0 ? -5 : 13);
+          text.setAttribute('y', node.y + offset);
+          text.setAttribute('text-anchor', 'middle');
+          text.setAttribute('fill', colors.text);
+          text.setAttribute('font-size', node.id === 'root' ? '13.5' : (node.parent === 'root' ? '12.5' : '11.5'));
+          text.setAttribute('font-weight', node.id === 'root' || node.parent === 'root' ? '700' : '600');
+          text.textContent = line;
+          g.appendChild(text);
+        });
+
+        const select = () => {
+          state.selectedNode = node.id;
+          saveState();
+          renderMindMap();
+          renderInspector();
+        };
+
+        g.addEventListener('click', (e) => {
+          e.stopPropagation();
+          select();
+        });
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            select();
+          }
+        });
+
+        canvasEl.appendChild(g);
+      });
+
+      applyTransform();
+    }
+
+    // Pan & Zoom handlers
+    viewportEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.mm-node')) return;
+      isPanning = true;
+      panStart = { x: e.clientX - viewTransform.x, y: e.clientY - viewTransform.y };
+      viewportEl.setPointerCapture(e.pointerId);
+    });
+
+    viewportEl.addEventListener('pointermove', (e) => {
+      if (!isPanning) return;
+      viewTransform.x = e.clientX - panStart.x;
+      viewTransform.y = e.clientY - panStart.y;
+      applyTransform();
+    });
+
+    viewportEl.addEventListener('pointerup', () => { isPanning = false; });
+    viewportEl.addEventListener('pointercancel', () => { isPanning = false; });
+
+    viewportEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.1 : -0.1;
+      viewTransform.scale = Math.min(1.8, Math.max(0.65, +(viewTransform.scale + delta).toFixed(2)));
+      applyTransform();
+    }, { passive: false });
+
+    document.getElementById('zoomIn').addEventListener('click', () => {
+      viewTransform.scale = Math.min(1.8, +(viewTransform.scale + 0.15).toFixed(2));
+      applyTransform();
+    });
+
+    document.getElementById('zoomOut').addEventListener('click', () => {
+      viewTransform.scale = Math.max(0.65, +(viewTransform.scale - 0.15).toFixed(2));
+      applyTransform();
+    });
+
+    document.getElementById('zoomReset').addEventListener('click', () => {
+      viewTransform = { x: 0, y: 0, scale: 1 };
+      applyTransform();
+    });
+
+    // Branch filter pills
+    document.querySelectorAll('#branchFilters .branch-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#branchFilters .branch-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.activeBranch = btn.dataset.branch;
+        renderMindMap();
+      });
+    });
+
+    // =========================================================================
+    // NODE INSPECTOR
+    // =========================================================================
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderInspector() {
+      const node = NODES.find(n => n.id === state.selectedNode) || NODES[0];
+      const colors = BRANCH_COLORS[node.branch];
+      const isLearned = state.learnedNodes.includes(node.id);
+
+      const panel = document.getElementById('nodeInspector');
+      panel.innerHTML = `
+        <div class="inspector-top">
+          <span class="inspector-tag" style="background:${colors.badgeBg}; color:${colors.badgeInk}">
+            <span class="branch-dot" style="background:${colors.stroke}"></span>
+            ${colors.label}
+          </span>
+        </div>
+        <h3>${escapeHtml(node.fullTitle)}</h3>
+        <p class="inspector-desc">${escapeHtml(node.desc)}</p>
+        <div class="inspector-rule">
+          <strong>Key Project Rule</strong>
+          ${escapeHtml(node.rule)}
+        </div>
+        <div class="code-box">
+          <div class="code-header">
+            <span>Python Reference</span>
+            <button class="copy-btn" type="button" id="copyInspectorCode">Copy</button>
+          </div>
+          <pre><code>${escapeHtml(node.code)}</code></pre>
+        </div>
+        <div class="inspector-actions">
+          <a class="video-cta" href="${node.videoUrl}" target="_blank" rel="noopener noreferrer">
+            <div>
+              Watch Recommended Video
+              <span class="sub">${escapeHtml(node.videoTitle)}</span>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <label class="learned-toggle">
+            <input type="checkbox" id="learnedCheckbox" ${isLearned ? 'checked' : ''} />
+            <span>Mark this concept as mastered</span>
+          </label>
+        </div>
+      `;
+
+      document.getElementById('copyInspectorCode').addEventListener('click', (e) => {
+        navigator.clipboard?.writeText(node.code);
+        e.target.textContent = 'Copied';
+        setTimeout(() => { e.target.textContent = 'Copy'; }, 1400);
+      });
+
+      document.getElementById('learnedCheckbox').addEventListener('change', (e) => {
+        if (e.target.checked) {
+          if (!state.learnedNodes.includes(node.id)) state.learnedNodes.push(node.id);
+        } else {
+          state.learnedNodes = state.learnedNodes.filter(id => id !== node.id);
+        }
+        saveState();
+        renderMindMap();
+      });
+    }
+
+    // =========================================================================
+    // PHASE TABS
+    // =========================================================================
+    function renderPhase(phaseKey) {
+      const p = PHASES[phaseKey];
+      const container = document.getElementById('phasePanel');
+      container.innerHTML = `
+        <div>
+          <h3>${escapeHtml(p.title)}</h3>
+          <p class="lead">${escapeHtml(p.lead)}</p>
+          <ul class="concept-list">
+            ${p.items.map(item => `
+              <li>
+                <strong>${escapeHtml(item.head)}</strong>
+                ${escapeHtml(item.body)}
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <div class="code-box">
+          <div class="code-header">
+            <span>${escapeHtml(p.codeLabel)}</span>
+            <button class="copy-btn" type="button" id="copyPhaseCode">Copy</button>
+          </div>
+          <pre><code>${escapeHtml(p.code)}</code></pre>
+        </div>
+      `;
+
+      document.getElementById('copyPhaseCode').addEventListener('click', (e) => {
+        navigator.clipboard?.writeText(p.code);
+        e.target.textContent = 'Copied';
+        setTimeout(() => { e.target.textContent = 'Copy'; }, 1400);
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderPhase(btn.dataset.phase);
+      });
+    });
+
+    // =========================================================================
+    // VIDEO LIBRARY
+    // =========================================================================
+    let activeVideoCat = 'all';
+
+    function renderVideos() {
+      const grid = document.getElementById('videoGrid');
+      const filtered = activeVideoCat === 'all'
+        ? VIDEOS
+        : VIDEOS.filter(v => v.cat === activeVideoCat);
+
+      const catLabels = {
+        cleaning: 'Pandas & EDA',
+        tsbasics: 'Time-Series Basics',
+        models: 'Holt-Winters & SARIMA',
+        eval: 'Validation & Metrics',
+        dashboard: 'Streamlit Dashboard'
+      };
+
+      grid.innerHTML = filtered.map(v => {
+        const watched = state.watchedVideos.includes(v.id);
+        return `
+          <article class="video-item ${watched ? 'watched' : ''}">
+            <div class="video-meta">
+              <span>${escapeHtml(catLabels[v.cat])}</span>
+              <span>${escapeHtml(v.channel)}</span>
+            </div>
+            <h3 class="video-title">${escapeHtml(v.title)}</h3>
+            <p class="video-desc">${escapeHtml(v.desc)}</p>
+            <div class="video-footer">
+              <a class="watch-link" href="${v.url}" target="_blank" rel="noopener noreferrer">
+                ${v.direct ? 'Watch on YouTube ↗' : 'Open on YouTube ↗'}
+              </a>
+              <label class="watch-check">
+                <input type="checkbox" data-vid="${v.id}" ${watched ? 'checked' : ''} />
+                <span>Watched</span>
+              </label>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('input[data-vid]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const vid = e.target.dataset.vid;
+          if (e.target.checked) {
+            if (!state.watchedVideos.includes(vid)) state.watchedVideos.push(vid);
+          } else {
+            state.watchedVideos = state.watchedVideos.filter(id => id !== vid);
+          }
+          saveState();
+          renderVideos();
+        });
+      });
+    }
+
+    document.querySelectorAll('#videoFilters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#videoFilters .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeVideoCat = btn.dataset.cat;
+        renderVideos();
+      });
+    });
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    updateProgressUI();
+    renderMindMap();
+    renderInspector();
+    renderPhase('p1');
+    renderVideos();
+  </script>
+</body>
+</html>
