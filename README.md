@@ -4,8 +4,8 @@ Statistical demand forecasting project analyzing 2018 Moroccan e-commerce sales 
 
 ## Live Web Demo & Building Roadmap
 
-- **Interactive Project Demo & Simulator:** https://shoussam.github.io/morocco-ecommerce-demand-forecasting-2018/
-- **Building Roadmap, Mind Map & YouTube Library:** https://shoussam.github.io/morocco-ecommerce-demand-forecasting-2018/roadmap.html
+- **Interactive Project Demo & Simulator:** https://houssamslk.dev/morocco-ecommerce-demand-forecasting-2018/
+- **Building Roadmap, Mind Map & YouTube Library:** https://houssamslk.dev/morocco-ecommerce-demand-forecasting-2018/roadmap.html
 
 ## Folder Structure
 
