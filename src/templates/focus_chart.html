@@ -1,0 +1,759 @@
+<!-- =========================================================================
+     TEMPLATE HTML / CSS / JS — GRAPHIQUE PLOTLY RESPONSIVE + FOCUS AU CLIC
+     Projet : Prévision de la demande e-commerce Maroc 2018
+     Chargé par : src/interactive_charts.py -> render_focus_chart()
+
+     Placeholders remplacés dynamiquement par Python :
+       __UID__          : identifiant unique par cellule (isolation DOM & CSS)
+       __HINT__         : texte d'aide affiché dans la barre supérieure
+       __HEIGHT__       : hauteur minimale du graphique en pixels
+       __FIG_JSON__     : figure Plotly sérialisée en JSON (fig.to_json())
+       __RECORDS_JSON__ : transactions (JSON compact) pour le panneau Focus
+       __FOCUS_MODE__   : 'date_auto' | 'weekday' | 'sub_category' | 'city' | 'payment' | 'lag' | 'none'
+       __EXTRA_JSON__   : données statistiques additionnelles (ACF/PACF + seuil 95 %)
+     ========================================================================= -->
+
+<style>
+  /* Styles strictement scopés à cette cellule (#__UID___wrap) */
+  #__UID___wrap {
+    --fc-bg: #FFFFFF;
+    --fc-subtle: #F7F9FC;
+    --fc-border: #DDE5EE;
+    --fc-border-strong: #C3D0DF;
+    --fc-ink: #0F1E2E;
+    --fc-muted: #486581;
+    --fc-soft: #627D98;
+    --fc-cobalt: #1E4D8C;
+    --fc-cobalt-deep: #153866;
+    --fc-cobalt-soft: #EDF4FC;
+    --fc-emerald: #137367;
+    --fc-crimson: #B42E2E;
+    --fc-font-sans: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --fc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px 0 12px;
+    padding: 16px 18px 14px;
+    background: var(--fc-bg);
+    border: 1px solid var(--fc-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 30, 46, 0.04), 0 8px 24px rgba(15, 30, 46, 0.05);
+    font-family: var(--fc-font-sans);
+    color: var(--fc-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #__UID___wrap *, #__UID___wrap *::before, #__UID___wrap *::after {
+    box-sizing: border-box;
+  }
+
+  #__UID___wrap ::selection {
+    background: #CFE2F7;
+    color: var(--fc-ink);
+  }
+
+  /* Barre supérieure : indication d'interaction + actions */
+  #__UID___wrap .fc-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #EEF2F7;
+  }
+
+  #__UID___wrap .fc-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--fc-muted);
+    line-height: 1.4;
+  }
+
+  #__UID___wrap .fc-hint svg {
+    flex-shrink: 0;
+    color: var(--fc-cobalt);
+  }
+
+  #__UID___wrap .fc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 7px;
+    border: 1px solid var(--fc-border-strong);
+    background: var(--fc-bg);
+    color: var(--fc-ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease;
+  }
+
+  #__UID___wrap .fc-btn:hover {
+    background: var(--fc-subtle);
+    border-color: #9FB3C8;
+  }
+
+  #__UID___wrap .fc-btn:active {
+    transform: translateY(1px);
+  }
+
+  #__UID___wrap .fc-btn:focus-visible,
+  #__UID___wrap .fc-search-input:focus-visible {
+    outline: 2px solid var(--fc-cobalt);
+    outline-offset: 2px;
+  }
+
+  #__UID___wrap .fc-btn-accent {
+    background: var(--fc-cobalt-soft);
+    border-color: #C4DAF5;
+    color: var(--fc-cobalt-deep);
+  }
+
+  #__UID___wrap .fc-btn-accent:hover {
+    background: #DCEBFA;
+    border-color: #9EC3EE;
+  }
+
+  /* Zone Plotly */
+  #__UID__ {
+    width: 100%;
+    min-height: __HEIGHT__px;
+  }
+
+  /* Panneau Focus & Détails (sans cartes imbriquées — structure éditoriale à filets) */
+  #__UID___panel {
+    display: none;
+    margin-top: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--fc-border);
+    animation: fcReveal___UID__ 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes fcReveal___UID__ {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #__UID___panel { animation: none; }
+  }
+
+  #__UID___wrap .fc-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  #__UID___wrap .fc-panel-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--fc-ink);
+  }
+
+  #__UID___wrap .fc-panel-title span {
+    color: var(--fc-cobalt);
+  }
+
+  #__UID___wrap .fc-panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Bandeau de 4 KPIs séparés par des filets verticaux */
+  #__UID___wrap .fc-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--fc-subtle);
+    border: 1px solid var(--fc-border);
+    border-radius: 9px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  #__UID___wrap .fc-kpi {
+    padding: 12px 14px;
+    border-right: 1px solid var(--fc-border);
+  }
+
+  #__UID___wrap .fc-kpi:last-child {
+    border-right: none;
+  }
+
+  #__UID___wrap .fc-kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--fc-soft);
+    margin-bottom: 3px;
+  }
+
+  #__UID___wrap .fc-kpi-val {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+
+  #__UID___wrap .fc-kpi-sub {
+    font-size: 11.5px;
+    color: var(--fc-muted);
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+
+  /* Répartitions Top 4 (2 colonnes séparées par un filet) */
+  #__UID___wrap .fc-breakdowns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0 2px 16px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #EEF2F7;
+  }
+
+  #__UID___wrap .fc-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fc-soft);
+    margin: 0 0 9px;
+  }
+
+  #__UID___wrap .fc-bar-row {
+    margin-bottom: 8px;
+  }
+
+  #__UID___wrap .fc-bar-row:last-child {
+    margin-bottom: 0;
+  }
+
+  #__UID___wrap .fc-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 12.5px;
+    margin-bottom: 3px;
+  }
+
+  #__UID___wrap .fc-bar-meta strong {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--fc-ink);
+  }
+
+  #__UID___wrap .fc-bar-track {
+    height: 5px;
+    background: #E8EFF6;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  #__UID___wrap .fc-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--fc-cobalt);
+  }
+
+  /* Recherche + Tableau des transactions */
+  #__UID___wrap .fc-table-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  #__UID___wrap .fc-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    max-width: 320px;
+    min-width: 200px;
+  }
+
+  #__UID___wrap .fc-search-wrap svg {
+    position: absolute;
+    left: 9px;
+    color: var(--fc-soft);
+    pointer-events: none;
+  }
+
+  #__UID___wrap .fc-search-input {
+    width: 100%;
+    height: 32px;
+    padding: 0 10px 0 30px;
+    border: 1px solid var(--fc-border-strong);
+    border-radius: 7px;
+    background: var(--fc-bg);
+    color: var(--fc-ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    caret-color: var(--fc-cobalt);
+  }
+
+  #__UID___wrap .fc-search-input::placeholder {
+    color: var(--fc-soft);
+  }
+
+  #__UID___wrap .fc-table-scroll {
+    max-height: 240px;
+    overflow: auto;
+    border: 1px solid var(--fc-border);
+    border-radius: 8px;
+  }
+
+  #__UID___wrap .fc-table-scroll::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  #__UID___wrap .fc-table-scroll::-webkit-scrollbar-thumb {
+    background: #C3D0DF;
+    border-radius: 999px;
+  }
+
+  #__UID___wrap table.fc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+
+  #__UID___wrap table.fc-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--fc-subtle);
+    color: var(--fc-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--fc-border);
+    white-space: nowrap;
+  }
+
+  #__UID___wrap table.fc-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #EEF2F7;
+    white-space: nowrap;
+    text-align: left;
+    color: var(--fc-ink);
+  }
+
+  #__UID___wrap table.fc-table tbody tr:hover td {
+    background: var(--fc-cobalt-soft);
+  }
+
+  #__UID___wrap table.fc-table th.num,
+  #__UID___wrap table.fc-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #__UID___wrap .fc-code {
+    font-family: var(--fc-font-mono);
+    font-size: 11.5px;
+    color: var(--fc-muted);
+  }
+
+  #__UID___wrap .fc-pos { color: var(--fc-emerald); font-weight: 600; }
+  #__UID___wrap .fc-neg { color: var(--fc-crimson); font-weight: 600; }
+
+  /* Panneau d'interprétation SARIMA (ACF / PACF) */
+  #__UID___wrap .fc-lag-box {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--fc-subtle);
+    border: 1px solid var(--fc-border);
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* Adaptation automatique sur écrans ou volets étroits */
+  @media (max-width: 680px) {
+    #__UID___wrap { padding: 12px; }
+    #__UID___wrap .fc-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #__UID___wrap .fc-kpi:nth-child(2) { border-right: none; }
+    #__UID___wrap .fc-kpi:nth-child(1),
+    #__UID___wrap .fc-kpi:nth-child(2) { border-bottom: 1px solid var(--fc-border); }
+    #__UID___wrap .fc-breakdowns { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  }
+</style>
+
+<!-- Conteneur principal de la carte graphique (100 % largeur du notebook) -->
+<div id="__UID___wrap">
+
+  <!-- Barre supérieure : indication d'interaction + bouton Effacer le focus -->
+  <div class="fc-topbar">
+    <span class="fc-hint">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+      </svg>
+      <span>__HINT__</span>
+    </span>
+    <button id="__UID___reset" class="fc-btn fc-btn-accent" type="button" style="display:none;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+      <span>Effacer le focus</span>
+    </button>
+  </div>
+
+  <!-- Zone de rendu Plotly (redimensionnée automatiquement via ResizeObserver) -->
+  <div id="__UID__"></div>
+
+  <!-- Panneau 'Focus & Détails' : masqué par défaut, s'ouvre au clic sur un élément -->
+  <div id="__UID___panel" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  // -------------------------------------------------------------------------
+  // 1. Données injectées depuis Python (isolées dans cette IIFE par cellule)
+  // -------------------------------------------------------------------------
+  const UID       = "__UID__";
+  const figData   = __FIG_JSON__;
+  const records   = __RECORDS_JSON__;
+  const focusMode = "__FOCUS_MODE__";
+  const extra     = __EXTRA_JSON__;
+
+  const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+
+  // -------------------------------------------------------------------------
+  // 2. Fonctions utilitaires de formatage et de calcul de dates
+  // -------------------------------------------------------------------------
+  function fmtInt(n) {
+    return Math.round(n).toLocaleString("fr-FR");
+  }
+
+  function fmtDec(n, decimals = 1) {
+    return Number(n).toLocaleString("fr-FR", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
+  }
+
+  // Convertit 'YYYY-MM-DD' en index jour de la semaine (Lundi = 0 ... Dimanche = 6)
+  function dowMon0(dateStr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    return (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7;
+  }
+
+  // Renvoie le lundi ('YYYY-MM-DD') de la semaine contenant dateStr
+  function weekMon(dateStr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    dt.setUTCDate(dt.getUTCDate() - ((dt.getUTCDay() + 6) % 7));
+    return dt.toISOString().slice(0, 10);
+  }
+
+  // Export CSV de la sélection cliquée
+  function downloadCsv(rows, filename) {
+    const header = ["order_id", "order_date", "city", "region", "category", "sub_category", "quantity", "sales_mad", "profit_mad", "payment_mode"];
+    const lines = [header.join(",")].concat(
+      rows.map((r) => [r.id, r.d, `"${r.ci}"`, `"${r.st}"`, r.ca, `"${r.sc}"`, r.q, r.s, r.p, `"${r.pm}"`].join(","))
+    );
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // -------------------------------------------------------------------------
+  // 3. Construction du panneau 'Focus & Détails' (KPIs + Top 4 + Tableau)
+  // -------------------------------------------------------------------------
+  function renderPanel(title, rows) {
+    const panel    = document.getElementById(UID + "_panel");
+    const resetBtn = document.getElementById(UID + "_reset");
+    resetBtn.style.display = "inline-flex";
+    panel.style.display    = "block";
+
+    // Indicateurs clés de la sélection
+    const sum        = (arr, key) => arr.reduce((acc, item) => acc + item[key], 0);
+    const totalSales = sum(records, "s") || 1;
+    const sales      = sum(rows, "s");
+    const profit     = sum(rows, "p");
+    const qty        = sum(rows, "q");
+    const orders     = new Set(rows.map((r) => r.id)).size;
+    const margin     = sales ? (profit / sales) * 100 : 0;
+
+    // Top 4 sous-catégories et villes au sein de cette sélection
+    const topBy = (key) => {
+      const mp = new Map();
+      rows.forEach((r) => mp.set(r[key], (mp.get(r[key]) || 0) + r.s));
+      return [...mp.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+    };
+    const topSc = topBy("sc");
+    const topCi = topBy("ci");
+
+    const barsHtml = (heading, entries) => {
+      const maxVal = entries[0]?.[1] || 1;
+      const body = entries.length
+        ? entries.map(([label, val]) => `
+            <div class="fc-bar-row">
+              <div class="fc-bar-meta">
+                <span>${label}</span>
+                <strong>${fmtInt(val)} MAD</strong>
+              </div>
+              <div class="fc-bar-track">
+                <div class="fc-bar-fill" style="width:${Math.max(4, (val / maxVal) * 100)}%"></div>
+              </div>
+            </div>`).join("")
+        : "<span style='font-size:12px;color:#627D98'>Aucune donnée</span>";
+
+      return `<div><h4 class="fc-section-label">${heading}</h4>${body}</div>`;
+    };
+
+    panel.innerHTML = `
+      <div class="fc-panel-head">
+        <h3 class="fc-panel-title">Focus : <span>${title}</span></h3>
+        <div class="fc-panel-actions">
+          <button id="${UID}_csv" class="fc-btn" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Exporter CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="fc-kpi-strip">
+        <div class="fc-kpi">
+          <div class="fc-kpi-label">Commandes</div>
+          <div class="fc-kpi-val">${fmtInt(orders)}</div>
+          <div class="fc-kpi-sub">${rows.length} lignes</div>
+        </div>
+        <div class="fc-kpi">
+          <div class="fc-kpi-label">Quantités</div>
+          <div class="fc-kpi-val">${fmtInt(qty)}</div>
+          <div class="fc-kpi-sub">unités vendues</div>
+        </div>
+        <div class="fc-kpi">
+          <div class="fc-kpi-label">Chiffre d'affaires</div>
+          <div class="fc-kpi-val">${fmtInt(sales)} MAD</div>
+          <div class="fc-kpi-sub">${fmtDec((sales / totalSales) * 100, 1)} % du total</div>
+        </div>
+        <div class="fc-kpi">
+          <div class="fc-kpi-label">Profit net</div>
+          <div class="fc-kpi-val ${profit >= 0 ? "fc-pos" : "fc-neg"}">${fmtInt(profit)} MAD</div>
+          <div class="fc-kpi-sub">Marge ${fmtDec(margin, 1)} %</div>
+        </div>
+      </div>
+
+      <div class="fc-breakdowns">
+        ${barsHtml("Top sous-catégories (CA)", topSc)}
+        ${barsHtml("Top villes (CA)", topCi)}
+      </div>
+
+      <div class="fc-table-bar">
+        <span class="fc-section-label" style="margin:0;">Commandes correspondantes (<span id="${UID}_cnt">${rows.length}</span>)</span>
+        <div class="fc-search-wrap">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="${UID}_q" class="fc-search-input" type="search"
+                 placeholder="Rechercher ville, produit, paiement, ID…" />
+        </div>
+      </div>
+
+      <div class="fc-table-scroll">
+        <table class="fc-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Ville</th>
+              <th>Sous-catégorie</th>
+              <th class="num">Qté</th>
+              <th class="num">CA (MAD)</th>
+              <th class="num">Profit</th>
+              <th>Paiement</th>
+            </tr>
+          </thead>
+          <tbody id="${UID}_tbody"></tbody>
+        </table>
+      </div>
+    `;
+
+    // Liaison du bouton Export CSV
+    document.getElementById(UID + "_csv").addEventListener("click", () => {
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+      downloadCsv(rows, `focus_${slug || "selection"}.csv`);
+    });
+
+    // Remplissage et filtrage instantané du tableau
+    const fillRows = (query) => {
+      const term = (query || "").trim().toLowerCase();
+      const filtered = term
+        ? rows.filter((r) => `${r.id} ${r.d} ${r.ci} ${r.st} ${r.sc} ${r.pm}`.toLowerCase().includes(term))
+        : rows;
+
+      document.getElementById(UID + "_cnt").textContent = filtered.length;
+      document.getElementById(UID + "_tbody").innerHTML =
+        filtered.slice(0, 100).map((r) => `
+          <tr>
+            <td><span class="fc-code">${r.id}</span></td>
+            <td style="font-variant-numeric:tabular-nums;">${r.d}</td>
+            <td>${r.ci}</td>
+            <td>${r.sc}</td>
+            <td class="num">${r.q}</td>
+            <td class="num">${fmtInt(r.s)}</td>
+            <td class="num ${r.p >= 0 ? "fc-pos" : "fc-neg"}">${fmtInt(r.p)}</td>
+            <td>${r.pm}</td>
+          </tr>`).join("") ||
+        `<tr><td colspan="8" style="padding:14px;text-align:center;color:#627D98;">Aucune commande ne correspond à « ${query} »</td></tr>`;
+    };
+
+    fillRows("");
+    document.getElementById(UID + "_q").addEventListener("input", (e) => fillRows(e.target.value));
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. Montage Plotly + gestion responsive + événements de clic
+  // -------------------------------------------------------------------------
+  function mount(PlotlyLib) {
+    const gd = document.getElementById(UID);
+    if (!gd || !PlotlyLib) return;
+
+    const cfg = {
+      responsive: true,
+      displaylogo: false,
+      modeBarButtonsToRemove: ["lasso2d", "select2d"],
+    };
+
+    PlotlyLib.newPlot(gd, figData.data, figData.layout, cfg).then(() => {
+      // Redimensionnement fluide dès que la largeur du volet change
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => PlotlyLib.Plots.resize(gd));
+        ro.observe(gd);
+      }
+      window.addEventListener("resize", () => PlotlyLib.Plots.resize(gd));
+
+      // Bouton 'Effacer le focus'
+      document.getElementById(UID + "_reset").addEventListener("click", () => {
+        document.getElementById(UID + "_panel").style.display = "none";
+        document.getElementById(UID + "_reset").style.display = "none";
+      });
+
+      if (focusMode === "none") return;
+
+      // Écoute des clics sur le graphique
+      gd.on("plotly_click", (ev) => {
+        if (!ev.points || !ev.points.length) return;
+        const pt = ev.points[0];
+
+        // Mode spécial : interprétation SARIMA des lags ACF / PACF
+        if (focusMode === "lag") {
+          const lag      = Number(pt.x);
+          const a        = extra.acf[lag];
+          const p        = extra.pacf[lag];
+          const conf     = extra.conf;
+          const sigA     = lag > 0 && Math.abs(a) > conf;
+          const sigP     = lag > 0 && Math.abs(p) > conf;
+          const seasonal = lag > 0 && lag % 7 === 0 ? " — multiple de 7j (composante saisonnière P/Q)" : "";
+          const panel    = document.getElementById(UID + "_panel");
+          document.getElementById(UID + "_reset").style.display = "inline-flex";
+          panel.style.display = "block";
+          panel.innerHTML = `
+            <div class="fc-lag-box">
+              <div>
+                <strong style="color:#1E4D8C;">Lag ${lag} jour(s)</strong><span style="color:#486581;">${seasonal}</span><br>
+                ACF = <strong class="${sigA ? "fc-neg" : ""}" style="font-variant-numeric:tabular-nums;">${a.toFixed(3)}</strong> (${sigA ? "significatif" : "non significatif"})
+                &nbsp;·&nbsp;
+                PACF = <strong class="${sigP ? "fc-neg" : ""}" style="font-variant-numeric:tabular-nums;">${p.toFixed(3)}</strong> (${sigP ? "significatif" : "non significatif"})
+              </div>
+              <span style="font-size:12px;color:#627D98;font-variant-numeric:tabular-nums;">Seuil 95 % : ±${conf.toFixed(3)}</span>
+            </div>`;
+          return;
+        }
+
+        // Filtrage des commandes selon le mode du graphique
+        if (focusMode === "weekday") {
+          const idx = JOURS.indexOf(pt.x);
+          if (idx >= 0) renderPanel(`Jour · ${pt.x}`, records.filter((r) => dowMon0(r.d) === idx));
+        } else if (focusMode === "sub_category") {
+          const val = pt.text || pt.x;
+          renderPanel(`Sous-catégorie · ${val}`, records.filter((r) => r.sc === val));
+        } else if (focusMode === "city") {
+          const val = pt.hovertext || pt.text || pt.y;
+          renderPanel(`Ville · ${val}`, records.filter((r) => r.ci === val));
+        } else if (focusMode === "payment") {
+          const val = pt.x;
+          renderPanel(`Paiement · ${val}`, records.filter((r) => r.pm === val));
+        } else if (focusMode === "date_auto") {
+          const cd   = pt.customdata;
+          const xStr = String(pt.x).slice(0, 10);
+          if (typeof cd === "string" && cd.startsWith("M:")) {
+            const ym = cd.slice(2);
+            renderPanel(`Mois · ${ym}`, records.filter((r) => r.d.slice(0, 7) === ym));
+          } else if (typeof cd === "string" && cd.startsWith("W:")) {
+            const wk = cd.slice(2);
+            renderPanel(`Semaine du ${wk}`, records.filter((r) => weekMon(r.d) === wk));
+          } else {
+            renderPanel(`Date · ${xStr}`, records.filter((r) => r.d === xStr));
+          }
+        }
+      });
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 5. Chargement universel de Plotly.js (VS Code, JupyterLab, Colab & RequireJS)
+  // -------------------------------------------------------------------------
+  if (window.Plotly) {
+    mount(window.Plotly);
+  } else if (typeof window.require === "function" && window.define && window.define.amd) {
+    window.require.config({ paths: { plotly: "https://cdn.plot.ly/plotly-2.35.2.min" } });
+    window.require(["plotly"], function (P) {
+      window.Plotly = P;
+      mount(P);
+    });
+  } else {
+    if (!window.__plotlyQueue) {
+      window.__plotlyQueue = [mount];
+      const script = document.createElement("script");
+      script.src = "https://cdn.plot.ly/plotly-2.35.2.min.js";
+      script.onload = () => {
+        const queue = window.__plotlyQueue || [];
+        window.__plotlyQueue = null;
+        queue.forEach((fn) => fn(window.Plotly));
+      };
+      document.head.appendChild(script);
+    } else {
+      window.__plotlyQueue.push(mount);
+    }
+  }
+})();
+</script>

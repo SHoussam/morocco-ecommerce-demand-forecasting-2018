@@ -1,41 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Morocco E-Commerce 2018 — Interactive Demand Forecasting Demo</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231E4D8C'/><text x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-size='14' font-weight='700'>TS</text></svg>" />
+  <title>Prévision de la demande e-commerce Maroc 2018 — Observatoire & Simulateur</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230E2A2F'/><rect x='3' y='26' width='26' height='3' rx='1.5' fill='%23C47A18'/><text x='16' y='20' text-anchor='middle' fill='%23F7F5F0' font-family='sans-serif' font-size='13' font-weight='700'>MA</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Azeret+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #F4F7FA;
+      --shell: #0E2A2F;
+      --shell-elevated: #15383E;
+      --shell-border: #214950;
+      --shell-ink: #F5F2EB;
+      --shell-muted: #B6CDD1;
+      --ground: #EEF2F3;
       --surface: #FFFFFF;
-      --surface-subtle: #EDF2F7;
-      --border: #D8E2EC;
-      --border-strong: #BCCCDC;
-      --ink: #0F1E2E;
-      --ink-muted: #486581;
-      --ink-soft: #627D98;
-      --cobalt: #1E4D8C;
-      --cobalt-deep: #153866;
-      --cobalt-soft: #EBF3FC;
-      --emerald: #157A6E;
-      --emerald-soft: #E6F6F4;
-      --amber: #B4690E;
-      --amber-soft: #FEF6E7;
-      --plum: #6B3FA0;
-      --plum-soft: #F3ECFA;
-      --crimson: #B83232;
-      --crimson-soft: #FDEEEE;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --shadow-sm: 0 1px 2px rgba(15, 30, 46, 0.05), 0 4px 12px rgba(15, 30, 46, 0.04);
-      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --surface-warm: #F6F8F9;
+      --surface-muted: #E3EAEB;
+      --border: #D4DFE1;
+      --border-strong: #B4C4C8;
+      --ink: #102024;
+      --ink-muted: #3A5056;
+      --ink-soft: #4D6166;
+      --prussian: #0E5A64;
+      --prussian-deep: #094149;
+      --prussian-soft: #E5F1F3;
+      --saffron: #C47A18;
+      --saffron-bright: #F2B449;
+      --saffron-deep: #8A5108;
+      --saffron-soft: #FDF4E3;
+      --terracotta: #B83B28;
+      --terracotta-soft: #FBECE9;
+      --emerald: #1E7358;
+      --emerald-soft: #E6F4EF;
+      --plum: #5B4B8A;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --shadow-plate: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 20px rgba(0, 0, 0, 0.04);
+      --shadow-tip: 0 8px 22px rgba(0, 0, 0, 0.22);
+      --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+      --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Azeret Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     *, *::before, *::after {
@@ -43,21 +52,22 @@
     }
 
     ::selection {
-      background: #CFE2F7;
-      color: var(--ink);
+      background: #F4D8A8;
+      color: var(--shell);
     }
 
     html {
       scroll-behavior: smooth;
-      caret-color: var(--cobalt);
+      caret-color: var(--prussian);
     }
 
     body {
       margin: 0;
       font-family: var(--font-body);
-      background-color: var(--paper);
+      font-size: 16px;
+      background-color: var(--ground);
       color: var(--ink);
-      line-height: 1.62;
+      line-height: 1.58;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -66,16 +76,19 @@
       height: 9px;
     }
     ::-webkit-scrollbar-track {
-      background: var(--paper);
+      background: var(--ground);
     }
     ::-webkit-scrollbar-thumb {
       background: var(--border-strong);
       border-radius: 999px;
-      border: 2px solid var(--paper);
+      border: 2px solid var(--ground);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ink-soft);
     }
 
     a {
-      color: var(--cobalt);
+      color: var(--prussian);
       text-decoration: none;
       text-underline-offset: 3px;
     }
@@ -90,7 +103,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--cobalt);
+      outline: 2px solid var(--saffron);
       outline-offset: 2px;
     }
 
@@ -98,118 +111,164 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Navigation Bar */
+    /* =====================================================================
+       COMMITTED OBSERVATORY SHELL (TOP BAR)
+    ===================================================================== */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      background: var(--shell);
+      color: var(--shell-ink);
+      border-bottom: 2px solid var(--saffron);
     }
 
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 0 24px;
+      min-height: 58px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
+      gap: 12px;
+      flex-wrap: nowrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--ink);
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+      color: var(--shell-ink);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
     }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: var(--cobalt);
-      color: #FFFFFF;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      background: var(--shell-elevated);
+      border: 1px solid var(--shell-border);
+      color: var(--saffron-bright);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
       letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      color: var(--shell-muted);
+      font-weight: 500;
+      font-size: 0.84rem;
+      padding-left: 10px;
+      border-left: 1px solid var(--shell-border);
     }
 
     .nav-group {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      gap: 4px;
+      flex-wrap: wrap;
     }
 
     .nav-group a {
-      color: var(--ink-muted);
+      color: var(--shell-muted);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: background 0.16s var(--ease-out), color 0.16s var(--ease-out);
     }
 
     .nav-group a:hover {
-      color: var(--ink);
+      color: var(--shell-ink);
+      background: var(--shell-elevated);
       text-decoration: none;
     }
 
-    .mode-switch {
-      display: inline-flex;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
+    .nav-group a.active {
+      color: var(--shell-ink);
+      background: var(--shell-elevated);
+      border-bottom: 2px solid var(--saffron-bright);
     }
 
-    .mode-switch a {
-      padding: 5px 12px;
-      border-radius: 999px;
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-shell {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--shell-border);
+      background: var(--shell-elevated);
+      color: var(--shell-ink);
+      font-family: var(--font-display);
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--ink-muted);
       text-decoration: none;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
     }
 
-    .mode-switch a.active {
-      background: var(--cobalt);
-      color: #FFFFFF;
+    .btn-shell:hover {
+      background: #1C474F;
+      border-color: var(--saffron);
+      text-decoration: none;
     }
 
-    .mode-switch a:not(.active):hover {
-      color: var(--ink);
+    .btn-shell-accent {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      color: #0B1D20;
     }
 
-    /* Layout Container */
+    .btn-shell-accent:hover {
+      background: #D68A24;
+      border-color: #D68A24;
+      color: #0B1D20;
+    }
+
+    /* =====================================================================
+       PAGE CONTAINER & HERO
+    ===================================================================== */
     .page-wrap {
-      max-width: 1280px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 34px 24px 80px;
+      padding: 32px 24px 80px;
     }
 
-    /* Hero */
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
       gap: 32px;
       align-items: end;
-      margin-bottom: 28px;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
     }
 
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
       line-height: 1.08;
       letter-spacing: -0.03em;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       color: var(--ink);
       text-wrap: balance;
     }
@@ -217,8 +276,13 @@
     .hero p {
       margin: 0;
       color: var(--ink-muted);
-      font-size: 1.02rem;
-      max-width: 62ch;
+      font-size: 1.03rem;
+      max-width: 66ch;
+    }
+
+    .hero strong {
+      color: var(--ink);
+      font-weight: 600;
     }
 
     .hero-side {
@@ -239,19 +303,20 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--cobalt);
+      background: var(--prussian);
       color: #FFFFFF;
-      border: 1px solid var(--cobalt);
+      border: 1px solid var(--prussian);
       border-radius: var(--radius-sm);
       padding: 10px 16px;
-      font-size: 0.9rem;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
-      transition: background 0.15s ease;
+      transition: background 0.16s var(--ease-out);
     }
 
     .btn-primary:hover {
-      background: var(--cobalt-deep);
+      background: var(--prussian-deep);
       text-decoration: none;
     }
 
@@ -264,47 +329,112 @@
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       padding: 10px 16px;
-      font-size: 0.9rem;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
     }
 
     .btn-secondary:hover {
-      background: var(--surface-subtle);
+      background: var(--surface-warm);
+      border-color: var(--ink-muted);
       text-decoration: none;
     }
 
-    .status-note {
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      display: inline-flex;
+    .hero-telemetry {
+      display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
     }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
+    .telemetry-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--emerald);
     }
 
-    /* Interactive Forecasting Workbench (Hero Artifact) */
-    .workbench {
+    /* =====================================================================
+       OBSERVATORY PLATE — INTERACTIVE FORECASTING WORKBENCH (PL. 00)
+    ===================================================================== */
+    .plate {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-plate);
       overflow: hidden;
     }
 
-    .wb-header {
-      padding: 14px 20px;
+    .plate-bar {
+      padding: 12px 20px;
+      background: var(--surface-warm);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .plate-id-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plate-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--shell);
+      color: var(--shell-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .plate-label {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--saffron-deep);
+      background: var(--saffron-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #EBD0A2;
+    }
+
+    .wb-controls-bar {
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       flex-wrap: wrap;
       background: var(--surface);
     }
@@ -312,13 +442,28 @@
     .wb-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .control-cluster {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .control-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-soft);
     }
 
     .seg-group {
       display: inline-flex;
-      background: var(--surface-subtle);
+      background: var(--ground);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 2px;
@@ -329,57 +474,56 @@
       background: transparent;
       border: none;
       color: var(--ink-muted);
-      padding: 6px 11px;
-      border-radius: 4px;
-      font-size: 0.82rem;
+      padding: 5px 9px;
+      border-radius: 3px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
       font-weight: 600;
-      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out);
+    }
+
+    .seg-btn:hover:not(.active) {
+      color: var(--ink);
     }
 
     .seg-btn.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 1px 2px rgba(15, 30, 46, 0.08);
+      background: var(--shell);
+      color: var(--shell-ink);
     }
 
     .toggle-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
+      gap: 7px;
+      padding: 5px 11px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-warm);
+      font-family: var(--font-display);
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
     }
 
     .toggle-pill input {
-      accent-color: var(--cobalt);
+      accent-color: var(--prussian);
       margin: 0;
       cursor: pointer;
     }
 
-    .demo-tag {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--amber);
-      background: var(--amber-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid #F3D9A4;
-    }
-
     .wb-body {
       display: grid;
-      grid-template-columns: minmax(0, 1.75fr) minmax(280px, 0.85fr);
+      grid-template-columns: minmax(0, 1.72fr) minmax(300px, 0.88fr);
     }
 
     .chart-stage {
       padding: 20px 22px 18px;
       border-right: 1px solid var(--border);
       min-width: 0;
+      position: relative;
     }
 
     .chart-top {
@@ -387,358 +531,496 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
     .chart-title {
       font-family: var(--font-display);
-      font-size: 1.08rem;
+      font-size: 1.25rem;
       font-weight: 700;
       margin: 0;
       color: var(--ink);
+      letter-spacing: -0.015em;
     }
 
     .chart-legend {
       display: flex;
+      align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
-      font-weight: 500;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-weight: 500;
     }
 
-    .swatch {
-      width: 12px;
-      height: 3px;
+    .swatch-line {
+      width: 16px;
+      height: 2.5px;
       border-radius: 2px;
-      display: inline-block;
+    }
+
+    .swatch-dashed {
+      width: 16px;
+      height: 0;
+      border-top: 2px dashed var(--prussian);
     }
 
     .swatch-band {
-      width: 12px;
+      width: 16px;
       height: 10px;
       border-radius: 2px;
-      background: rgba(30, 77, 140, 0.16);
-      border: 1px solid rgba(30, 77, 140, 0.35);
+      background: rgba(14, 90, 100, 0.16);
+      border: 1px solid rgba(14, 90, 100, 0.35);
     }
 
     .chart-svg-wrap {
+      position: relative;
       width: 100%;
-      overflow-x: auto;
     }
 
     .chart-svg-wrap svg {
+      display: block;
       width: 100%;
       height: auto;
+      overflow: visible;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--shell);
+      color: var(--shell-ink);
+      border: 1px solid var(--shell-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      box-shadow: var(--shadow-tip);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      z-index: 15;
+      min-width: 175px;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chart-tooltip .tt-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--saffron-bright);
+      margin-bottom: 3px;
       display: block;
     }
 
+    .chart-tooltip .tt-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    .chart-tooltip .tt-sub {
+      color: var(--shell-muted);
+      font-size: 0.74rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .chart-footnote {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    /* Validation Rail */
     .wb-metrics {
-      padding: 22px;
+      padding: 20px 22px;
+      background: var(--surface-warm);
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      background: #FAFBFD;
-      min-width: 0;
+      gap: 16px;
     }
 
     .wb-metrics h3 {
-      font-family: var(--font-display);
-      font-size: 1rem;
       margin: 0;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
       color: var(--ink);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .metric-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 0;
     }
 
     .metric-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding-bottom: 10px;
+      gap: 10px;
+      padding: 9px 0;
       border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
     }
 
     .metric-row:last-child {
       border-bottom: none;
-      padding-bottom: 0;
     }
 
     .metric-label {
-      font-size: 0.85rem;
       color: var(--ink-muted);
-      font-weight: 500;
     }
 
     .metric-val {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
       color: var(--ink);
+    }
+
+    /* Visual WAPE benchmark bar */
+    .wape-bench {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .wape-bench-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .wape-bar-track {
+      height: 8px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wape-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--emerald);
+      transition: width 0.28s var(--ease-out), background 0.2s ease;
+    }
+
+    .wape-bar-fill.baseline {
+      background: var(--saffron);
     }
 
     .verdict-box {
       padding: 12px 14px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       background: var(--emerald-soft);
-      border: 1px solid #B2E0D9;
-      color: #0D4B43;
-      font-size: 0.85rem;
-      line-height: 1.45;
+      border: 1px solid #BCE2D4;
+      font-size: 0.84rem;
+      color: #134A38;
+      line-height: 1.48;
     }
 
     .verdict-box strong {
       display: block;
-      margin-bottom: 2px;
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      margin-bottom: 3px;
     }
 
     .verdict-box.baseline-warn {
-      background: var(--amber-soft);
-      border-color: #F3D9A4;
-      color: #6B3E07;
+      background: var(--saffron-soft);
+      border-color: #EBD0A2;
+      color: #6B4007;
     }
 
     .model-explainer {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
       margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
       line-height: 1.55;
     }
 
-    /* Section Headings */
+    /* =====================================================================
+       SECTIONS — PIPELINE, STACK, SCOPE
+    ===================================================================== */
     .section-block {
-      margin-top: 72px;
+      margin-top: 56px;
     }
 
     .section-head {
-      margin-bottom: 24px;
-      max-width: 68ch;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
     .section-head h2 {
+      margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
-      letter-spacing: -0.025em;
-      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+      letter-spacing: -0.02em;
       color: var(--ink);
     }
 
     .section-head p {
       margin: 0;
       color: var(--ink-muted);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
+      max-width: 60ch;
     }
 
-    /* Interactive Pipeline Architecture */
+    /* Pipeline Explorer */
     .pipeline-shell {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-plate);
       overflow: hidden;
     }
 
     .pipeline-rail {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
+      background: var(--surface-warm);
       border-bottom: 1px solid var(--border);
-      background: var(--surface-subtle);
     }
 
     .pipe-step {
+      appearance: none;
       background: transparent;
       border: none;
       border-right: 1px solid var(--border);
-      padding: 15px 14px;
+      padding: 14px 14px;
       text-align: left;
       display: flex;
       flex-direction: column;
       gap: 4px;
       color: var(--ink-muted);
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.16s var(--ease-out), color 0.16s var(--ease-out);
+      position: relative;
     }
 
     .pipe-step:last-child {
       border-right: none;
     }
 
-    .pipe-step:hover {
-      background: #E4ECF4;
+    .pipe-step:hover:not(.active) {
+      background: var(--ground);
       color: var(--ink);
     }
 
     .pipe-step.active {
-      background: var(--surface);
-      color: var(--cobalt);
-      box-shadow: inset 0 -2px 0 var(--cobalt);
+      background: var(--shell);
+      color: var(--shell-ink);
+    }
+
+    .pipe-step.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--saffron);
     }
 
     .pipe-num {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
+      font-size: 0.76rem;
+      font-weight: 600;
       color: var(--ink-soft);
     }
 
     .pipe-step.active .pipe-num {
-      color: var(--cobalt);
+      color: var(--saffron-bright);
     }
 
     .pipe-name {
       font-family: var(--font-display);
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.25;
     }
 
     .pipe-detail {
-      padding: 26px 28px;
+      padding: 24px 26px;
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
       gap: 28px;
       align-items: start;
     }
 
     .pipe-detail h3 {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
       margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--ink);
     }
 
     .pipe-detail p {
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       color: var(--ink-muted);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
 
     .io-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .io-box {
-      background: var(--paper);
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-warm);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
+      color: var(--ink);
     }
 
     .io-box strong {
       display: block;
-      font-size: 0.8rem;
-      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--prussian);
       margin-bottom: 4px;
     }
 
     .tool-tags {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
-      margin-top: 12px;
     }
 
     .tool-tag {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      padding: 4px 9px;
-      border-radius: 5px;
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
-      font-weight: 500;
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--prussian-soft);
+      color: var(--prussian-deep);
+      border: 1px solid #C6DFE3;
     }
 
     .pipe-code {
-      background: #102030;
-      color: #E6EDF5;
+      margin: 0;
+      padding: 18px 20px;
       border-radius: var(--radius-md);
-      padding: 16px;
+      background: var(--shell);
+      color: #E7F0F1;
       font-family: var(--font-mono);
       font-size: 0.8rem;
-      line-height: 1.55;
+      line-height: 1.65;
       overflow-x: auto;
-      margin: 0;
+      border: 1px solid var(--shell-border);
     }
 
-    /* Technical Stack Editorial Table */
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1px;
-      background: var(--border);
+    /* Technical Stack — Editorial Specification Ledger (no generic SaaS card grid) */
+    .spec-ledger {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      overflow: hidden;
+      box-shadow: var(--shadow-plate);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .stack-cell {
-      background: var(--surface);
-      padding: 24px 26px;
+    .spec-cell {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .stack-cell-head {
+    .spec-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .spec-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .spec-head {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .stack-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
+    .spec-icon {
+      color: var(--prussian);
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       flex-shrink: 0;
     }
 
-    .stack-cell h3 {
-      font-family: var(--font-display);
-      font-size: 1.08rem;
+    .spec-head h3 {
       margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 700;
       color: var(--ink);
     }
 
-    .stack-cell p {
+    .spec-cell p {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       color: var(--ink-muted);
     }
 
     .stack-tools {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .stack-pill {
       font-family: var(--font-mono);
-      font-size: 0.77rem;
-      background: var(--surface-subtle);
-      color: var(--ink);
+      font-size: 0.76rem;
       padding: 3px 8px;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
+      background: var(--ground);
       border: 1px solid var(--border);
+      color: var(--ink);
     }
 
-    /* Scope Boundary Comparison */
+    /* Scope Boundary */
     .scope-split {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -749,33 +1031,37 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      box-shadow: var(--shadow-plate);
+      padding: 22px 24px;
     }
 
     .scope-col h3 {
-      font-family: var(--font-display);
-      font-size: 1.12rem;
       margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .scope-list {
       list-style: none;
-      padding: 0;
       margin: 0;
+      padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 0.92rem;
-      color: var(--ink-muted);
+      gap: 11px;
     }
 
     .scope-list li {
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
     }
 
     .scope-list svg {
@@ -783,79 +1069,44 @@
       margin-top: 3px;
     }
 
-    /* Bottom Callout Banner */
-    .roadmap-banner {
-      margin-top: 64px;
-      background: var(--ink);
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 32px 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .roadmap-banner h2 {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      margin: 0 0 6px;
-      color: #FFFFFF;
-    }
-
-    .roadmap-banner p {
-      margin: 0;
-      color: #BDD0E2;
-      max-width: 58ch;
-      font-size: 0.95rem;
-    }
-
-    .btn-light {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #FFFFFF;
-      color: var(--ink);
-      border-radius: var(--radius-sm);
-      padding: 11px 18px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .btn-light:hover {
-      background: var(--cobalt-soft);
-      text-decoration: none;
-    }
-
     /* Footer */
     footer {
-      margin-top: 48px;
+      margin-top: 60px;
       padding-top: 20px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-strong);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--ink-soft);
     }
 
-    /* Responsive */
+    footer strong {
+      color: var(--ink);
+    }
+
+    /* =====================================================================
+       RESPONSIVE
+    ===================================================================== */
     @media (max-width: 1024px) {
-      .hero,
-      .wb-body,
-      .pipe-detail {
-        grid-template-columns: minmax(0, 1fr);
+      .topbar-inner {
+        flex-wrap: wrap;
+        padding: 10px 18px;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 18px;
       }
       .hero-side {
         align-items: flex-start;
       }
-      .cta-row {
+      .cta-row, .hero-telemetry {
         justify-content: flex-start;
+      }
+      .wb-body {
+        grid-template-columns: 1fr;
       }
       .chart-stage {
         border-right: none;
@@ -867,26 +1118,32 @@
       .pipe-step {
         border-bottom: 1px solid var(--border);
       }
+      .pipe-detail {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 720px) {
-      .topbar-inner {
-        padding: 10px 16px;
-      }
-      .nav-group {
+      .brand-sub {
         display: none;
       }
       .page-wrap {
-        padding: 22px 16px 56px;
+        padding: 20px 16px 56px;
       }
-      .pipeline-rail,
-      .stack-grid,
+      .spec-ledger,
       .scope-split,
       .io-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
       }
-      .roadmap-banner {
-        padding: 24px 20px;
+      .spec-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .spec-cell:last-child {
+        border-bottom: none;
+      }
+      .pipeline-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
   </style>
@@ -895,17 +1152,25 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-mark">TS</span>
-        <span>Morocco E-Commerce 2018</span>
-      </div>
-      <nav class="nav-group" aria-label="Section navigation">
-        <a href="#demo">Live Simulator</a>
-        <a href="#pipeline">How It Works</a>
-        <a href="#stack">Tech Stack</a>
-        <a href="#scope">Scope & Team</a>
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MA</span>
+        <span>E-Commerce Maroc 2018</span>
+        <span class="brand-sub">Observatoire 2018</span>
+      </a>
+      <nav class="nav-group" aria-label="Navigation principale">
+        <a href="index.html" class="active">Simulateur</a>
+        <a href="exploration.html">Explorateur EDA</a>
+        <a href="#pipeline">Méthodologie</a>
+        <a href="#stack">Outils</a>
+        <a href="#scope">Périmètre</a>
       </nav>
-      <a href="https://github.com/SHoussam/morocco-ecommerce-demand-forecasting-2018" class="btn-secondary" target="_blank" rel="noopener noreferrer" style="padding:7px 13px; font-size:0.84rem;">GitHub Repo</a>
+      <div class="topbar-actions">
+        <a href="exploration.html" class="btn-shell btn-shell-accent">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Graphiques EDA (500 cmd)
+        </a>
+        <a href="https://github.com/SHoussam/morocco-ecommerce-demand-forecasting-2018" class="btn-shell" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </div>
   </header>
 
@@ -913,97 +1178,129 @@
     <!-- HERO -->
     <section class="hero">
       <div>
-        <h1>Forecasting 28-Day E-Commerce Demand Across Morocco</h1>
+        <h1>Prévision de la demande e-commerce au Maroc (2018)</h1>
         <p>
-          A statistical time-series analytics project built on 2018 Moroccan e-commerce transaction data.
-          Instead of black-box deep learning, we combine <strong>STL decomposition</strong>, <strong>Holt-Winters</strong>, and
-          <strong>SARIMA(p,d,q)(P,D,Q)₇</strong> to predict weekly-cycle product demand with 95% confidence intervals.
+          Étude statistique sur un an de transactions e-commerce marocaines pour anticiper les volumes de vente à un horizon de <strong>28 jours (4 semaines)</strong>.
+          Plutôt que des réseaux profonds injustifiés sur 52 semaines, nous combinons <strong>décomposition STL</strong>, <strong>Holt-Winters</strong> et
+          <strong>SARIMA(p,d,q)(P,D,Q)₇</strong> avec intervalles de confiance à 95 %.
         </p>
       </div>
       <div class="hero-side">
         <div class="cta-row">
-          <a href="#demo" class="btn-primary">
+          <a href="exploration.html" class="btn-primary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            Try Forecasting Simulator
+            Ouvrir les 7 graphiques EDA
           </a>
-          <a href="#pipeline" class="btn-secondary">Explore Architecture</a>
+          <a href="#pipeline" class="btn-secondary">Voir le pipeline</a>
         </div>
-        <span class="status-note">
-          <span class="status-dot" aria-hidden="true"></span>
-          Kaggle 2018 Dataset · Weekly Seasonality (m = 7)
-        </span>
+        <div class="hero-telemetry tabular">
+          <span class="telemetry-item"><span class="dot-live" aria-hidden="true"></span>Kaggle 2018 · 500 transactions nettoyées</span>
+          <span class="telemetry-item">Saisonnalité m = 7 j</span>
+          <span class="telemetry-item">Horizon H = 28 j</span>
+        </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE FORECASTING WORKBENCH -->
-    <section id="demo" class="workbench" aria-label="Interactive Demand Forecasting Demo">
-      <div class="wb-header">
-        <div class="wb-controls">
-          <div class="seg-group" id="catSelector" role="group" aria-label="Select product category">
-            <button class="seg-btn active" data-cat="electronics" type="button">Électronique</button>
-            <button class="seg-btn" data-cat="fashion" type="button">Mode & Accessoires</button>
-            <button class="seg-btn" data-cat="home" type="button">Maison & Cuisine</button>
-          </div>
-          <div class="seg-group" id="modelSelector" role="group" aria-label="Select forecasting model">
-            <button class="seg-btn active" data-model="sarima" type="button">SARIMA (m=7)</button>
-            <button class="seg-btn" data-model="hw" type="button">Holt-Winters</button>
-            <button class="seg-btn" data-model="naive" type="button">Seasonal Naive</button>
-          </div>
-          <div class="seg-group" id="viewSelector" role="group" aria-label="Chart view mode">
-            <button class="seg-btn active" data-view="forecast" type="button">28-Day Forecast</button>
-            <button class="seg-btn" data-view="stl" type="button">STL Decomposition</button>
-          </div>
-          <label class="toggle-pill" id="ciToggleWrap">
-            <input type="checkbox" id="showCI" checked />
-            <span>95% CI Band</span>
-          </label>
+    <!-- INTERACTIVE FORECASTING WORKBENCH (PL. 00) -->
+    <section id="demo" class="plate" aria-label="Simulateur interactif de prévision">
+      <div class="plate-bar">
+        <div class="plate-id-group">
+          <span class="plate-code">PL. 00</span>
+          <span class="plate-label">Banc de simulation — Comparaison SARIMA, Holt-Winters & Naïf saisonnier</span>
         </div>
-        <span class="demo-tag">Illustrative Preview · Pre-Modeling Demo</span>
+        <span class="demo-tag">Aperçu illustratif · Données simulées pré-modélisation</span>
+      </div>
+
+      <div class="wb-controls-bar">
+        <div class="wb-controls">
+          <div class="control-cluster">
+            <span class="control-label">Catégorie</span>
+            <div class="seg-group" id="catSelector" role="group" aria-label="Choisir une catégorie produit">
+              <button class="seg-btn active" data-cat="electronics" type="button">Électronique</button>
+              <button class="seg-btn" data-cat="fashion" type="button">Mode & Accessoires</button>
+              <button class="seg-btn" data-cat="home" type="button">Maison & Cuisine</button>
+            </div>
+          </div>
+
+          <div class="control-cluster">
+            <span class="control-label">Modèle</span>
+            <div class="seg-group" id="modelSelector" role="group" aria-label="Choisir un modèle de prévision">
+              <button class="seg-btn active" data-model="sarima" type="button">SARIMA (m=7)</button>
+              <button class="seg-btn" data-model="hw" type="button">Holt-Winters</button>
+              <button class="seg-btn" data-model="naive" type="button">Naïf saisonnier</button>
+            </div>
+          </div>
+
+          <div class="control-cluster">
+            <span class="control-label">Vue</span>
+            <div class="seg-group" id="viewSelector" role="group" aria-label="Mode d'affichage du graphique">
+              <button class="seg-btn active" data-view="forecast" type="button">Prévision 28 j</button>
+              <button class="seg-btn" data-view="stl" type="button">Décomposition STL</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="toggle-pill" id="ciToggleWrap">
+          <input type="checkbox" id="showCI" checked />
+          <span>Bande IC 95 %</span>
+        </label>
       </div>
 
       <div class="wb-body">
         <div class="chart-stage">
           <div class="chart-top">
-            <h2 class="chart-title" id="chartTitle">Électronique — Daily Units Sold & 28-Day SARIMA Forecast</h2>
-            <div class="chart-legend" id="chartLegend">
-              <span class="legend-item"><span class="swatch" style="background:#0F1E2E"></span>Historical 2018</span>
-              <span class="legend-item"><span class="swatch" style="background:#1E4D8C"></span>Forecast</span>
-              <span class="legend-item"><span class="swatch-band"></span>95% Confidence</span>
-            </div>
+            <h2 class="chart-title" id="chartTitle">Électronique — Unités journalières & prévision SARIMA à 28 jours</h2>
+            <div class="chart-legend" id="chartLegend"></div>
           </div>
-          <div class="chart-svg-wrap">
-            <svg id="forecastSvg" viewBox="0 0 760 320" role="img" aria-label="Interactive time-series forecasting chart"></svg>
+          <div class="chart-svg-wrap" id="chartSvgWrap">
+            <svg id="forecastSvg" viewBox="0 0 780 340" role="img" aria-label="Graphique interactif de prévision de la demande"></svg>
+            <div class="chart-tooltip" id="chartTooltip" role="status" aria-live="polite"></div>
+          </div>
+          <div class="chart-footnote">
+            <span>Survolez la courbe pour inspecter la valeur journalière et l'intervalle de confiance à 95 %.</span>
+            <a href="exploration.html">Explorer les 500 transactions réelles 2018 →</a>
           </div>
         </div>
 
         <aside class="wb-metrics" aria-live="polite">
-          <h3 id="panelModelTitle">SARIMA(1,1,1)(1,1,1)₇ Validation</h3>
+          <h3 id="panelModelTitle">Validation SARIMA(1,1,1)(1,1,1)₇</h3>
+
           <div class="metric-list tabular">
             <div class="metric-row">
-              <span class="metric-label">MAE (Mean Absolute Error)</span>
-              <span class="metric-val" id="mMae">6.4 units</span>
+              <span class="metric-label">MAE (Erreur absolue moyenne)</span>
+              <span class="metric-val" id="mMae">5,8 unités</span>
             </div>
             <div class="metric-row">
-              <span class="metric-label">RMSE (Root Mean Squared)</span>
-              <span class="metric-val" id="mRmse">8.1 units</span>
+              <span class="metric-label">RMSE (Racine EQM)</span>
+              <span class="metric-val" id="mRmse">7,4 unités</span>
             </div>
             <div class="metric-row">
-              <span class="metric-label">WAPE (Zero-Safe Error %)</span>
-              <span class="metric-val" id="mWape">9.2%</span>
+              <span class="metric-label">WAPE (Erreur pondérée sans 0)</span>
+              <span class="metric-val" id="mWape">8,4 %</span>
             </div>
             <div class="metric-row">
-              <span class="metric-label">Ljung-Box Residual p-value</span>
-              <span class="metric-val" id="mLjung">0.42 (Pass)</span>
+              <span class="metric-label">Test de Ljung-Box (p-value)</span>
+              <span class="metric-val" id="mLjung">0,46 (Validé)</span>
+            </div>
+          </div>
+
+          <div class="wape-bench">
+            <div class="wape-bench-head tabular">
+              <span>WAPE vs. seuil Naïf saisonnier</span>
+              <span id="wapeRatioLabel">8,4 % / 14,2 %</span>
+            </div>
+            <div class="wape-bar-track">
+              <div class="wape-bar-fill" id="wapeBarFill" style="width: 59%;"></div>
             </div>
           </div>
 
           <div class="verdict-box" id="verdictBox">
-            <strong>Beats Seasonal Naive Baseline (−5.6% WAPE)</strong>
-            Residuals behave like white noise; ready for decision-maker reporting.
+            <strong>Surpasse le Naïf saisonnier (−5,8 pts WAPE)</strong>
+            Les résidus passent Ljung-Box (p &gt; 0,05) : comportement proche d'un bruit blanc.
           </div>
 
           <p class="model-explainer" id="modelExplainer">
-            Captures weekly shopping cycles (Friday–Sunday peaks) and short-term trend across 52 weeks of 2018 data.
+            Combine autocorrélation court terme (p=1, q=1) et différenciation saisonnière sur 7 jours pour capter les pics du week-end.
           </p>
         </aside>
       </div>
@@ -1012,111 +1309,109 @@
     <!-- INTERACTIVE PIPELINE ARCHITECTURE -->
     <section id="pipeline" class="section-block">
       <div class="section-head">
-        <h2>How the Analytical Pipeline Works</h2>
-        <p>Click any stage below to inspect the exact inputs, outputs, statistical checks, and Python tools used from raw Kaggle CSV to executive dashboard.</p>
+        <h2>Chaîne analytique complète (6 étapes)</h2>
+        <p>Sélectionnez une étape pour examiner les entrées, sorties, tests statistiques et extraits Python qui relient les CSV Kaggle bruts au tableau de bord décisionnel.</p>
       </div>
 
       <div class="pipeline-shell">
-        <div class="pipeline-rail" id="pipelineRail" role="tablist" aria-label="Pipeline stages">
+        <div class="pipeline-rail" id="pipelineRail" role="tablist" aria-label="Étapes du pipeline analytique">
           <button class="pipe-step active" role="tab" aria-selected="true" data-step="0" type="button">
-            <span class="pipe-num">01</span>
-            <span class="pipe-name">Ingest & Clean</span>
+            <span class="pipe-num">ÉTAPE 01</span>
+            <span class="pipe-name">Ingestion & Nettoyage</span>
           </button>
           <button class="pipe-step" role="tab" aria-selected="false" data-step="1" type="button">
-            <span class="pipe-num">02</span>
-            <span class="pipe-name">Business EDA</span>
+            <span class="pipe-num">ÉTAPE 02</span>
+            <span class="pipe-name">EDA Métier</span>
           </button>
           <button class="pipe-step" role="tab" aria-selected="false" data-step="2" type="button">
-            <span class="pipe-num">03</span>
-            <span class="pipe-name">TS Regularize</span>
+            <span class="pipe-num">ÉTAPE 03</span>
+            <span class="pipe-name">Séries régulières</span>
           </button>
           <button class="pipe-step" role="tab" aria-selected="false" data-step="3" type="button">
-            <span class="pipe-num">04</span>
-            <span class="pipe-name">STL & ADF</span>
+            <span class="pipe-num">ÉTAPE 04</span>
+            <span class="pipe-name">STL, ADF & ACF</span>
           </button>
           <button class="pipe-step" role="tab" aria-selected="false" data-step="4" type="button">
-            <span class="pipe-num">05</span>
+            <span class="pipe-num">ÉTAPE 05</span>
             <span class="pipe-name">SARIMA & HW</span>
           </button>
           <button class="pipe-step" role="tab" aria-selected="false" data-step="5" type="button">
-            <span class="pipe-num">06</span>
-            <span class="pipe-name">Dashboard</span>
+            <span class="pipe-num">ÉTAPE 06</span>
+            <span class="pipe-name">Restitution</span>
           </button>
         </div>
 
-        <div class="pipe-detail" id="pipeDetail">
-          <!-- Populated by JS -->
-        </div>
+        <div class="pipe-detail" id="pipeDetail"></div>
       </div>
     </section>
 
     <!-- TECHNICAL STACK -->
     <section id="stack" class="section-block">
       <div class="section-head">
-        <h2>What We Are Building With — The Stack</h2>
-        <p>Every tool is free, open-source, reproducible on a standard laptop, and chosen specifically for interpretable statistical forecasting.</p>
+        <h2>Socle technique et reproductibilité</h2>
+        <p>Outils libres, exécutables sur un ordinateur portable standard et choisis pour l'interprétabilité statistique des résultats.</p>
       </div>
 
-      <div class="stack-grid">
-        <div class="stack-cell">
-          <div class="stack-cell-head">
-            <span class="stack-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+      <div class="spec-ledger">
+        <div class="spec-cell">
+          <div class="spec-head">
+            <span class="spec-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
             </span>
-            <h3>Data Preparation & Cleaning</h3>
+            <h3>Préparation & audit de qualité</h3>
           </div>
-          <p>Schema verification, datetime parsing, duplicate removal, IQR outlier detection, and Moroccan city/category harmonization.</p>
+          <p>Contrôle de schéma, conversion des dates 2018, suppression des doublons, détection des valeurs aberrantes par méthode IQR et harmonisation des villes marocaines.</p>
           <div class="stack-tools">
             <span class="stack-pill">Python 3</span>
             <span class="stack-pill">pandas</span>
             <span class="stack-pill">NumPy</span>
-            <span class="stack-pill">Jupyter / Colab</span>
+            <span class="stack-pill">Jupyter</span>
           </div>
         </div>
 
-        <div class="stack-cell">
-          <div class="stack-cell-head">
-            <span class="stack-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <div class="spec-cell">
+          <div class="spec-head">
+            <span class="spec-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
             </span>
-            <h3>Statistical Time-Series Modeling</h3>
+            <h3>Modélisation statistique des séries</h3>
           </div>
-          <p>STL decomposition, ADF stationarity tests, ACF/PACF diagnostics, Holt-Winters smoothing, SARIMAX(p,d,q)(P,D,Q)₇, and Ljung-Box checks.</p>
+          <p>Décomposition STL (m = 7), test de stationnarité ADF, lecture ACF/PACF, lissage exponentiel Holt-Winters, SARIMAX(p,d,q)(P,D,Q)₇ et diagnostic Ljung-Box.</p>
           <div class="stack-tools">
             <span class="stack-pill">statsmodels</span>
-            <span class="stack-pill">pmdarima (auto_arima)</span>
-            <span class="stack-pill">Prophet (optional)</span>
+            <span class="stack-pill">pmdarima</span>
+            <span class="stack-pill">Prophet (option)</span>
           </div>
         </div>
 
-        <div class="stack-cell">
-          <div class="stack-cell-head">
-            <span class="stack-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        <div class="spec-cell">
+          <div class="spec-head">
+            <span class="spec-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
             </span>
-            <h3>Visualization & Decision Dashboard</h3>
+            <h3>Visualisation & tableau de bord</h3>
           </div>
-          <p>Interactive KPI reporting (Revenue in MAD, Units, Profit), Pareto 80/20 charts, Moroccan city breakdowns, and 28-day forecasts with 95% confidence bands.</p>
+          <p>Indicateurs en dirhams (MAD), courbes de Pareto 80/20, cartographie des villes du Maroc, matrice rentabilité et prévisions à 28 jours avec bandes à 95 %.</p>
           <div class="stack-tools">
+            <span class="stack-pill">Plotly.js</span>
             <span class="stack-pill">Matplotlib</span>
             <span class="stack-pill">Seaborn</span>
-            <span class="stack-pill">Plotly</span>
             <span class="stack-pill">Streamlit / Power BI</span>
           </div>
         </div>
 
-        <div class="stack-cell">
-          <div class="stack-cell-head">
-            <span class="stack-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+        <div class="spec-cell">
+          <div class="spec-head">
+            <span class="spec-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
             </span>
-            <h3>Reproducibility & Delivery</h3>
+            <h3>Reproductibilité & livrables</h3>
           </div>
-          <p>Clean GitHub repository separating untouched raw data from clean outputs, end-to-end runnable notebooks with fixed seeds, and live web documentation.</p>
+          <p>Dépôt Git séparant strictement données brutes et tables nettoyées, notebooks exécutables de bout en bout, rapport de qualité CSV et démonstration web statique.</p>
           <div class="stack-tools">
             <span class="stack-pill">Git & GitHub</span>
             <span class="stack-pill">GitHub Pages</span>
-            <span class="stack-pill">Data Quality Report</span>
+            <span class="stack-pill">Rapport qualité</span>
           </div>
         </div>
       </div>
@@ -1125,65 +1420,65 @@
     <!-- SCOPE BOUNDARY -->
     <section id="scope" class="section-block">
       <div class="section-head">
-        <h2>Project Scope & Analytical Discipline</h2>
-        <p>Clear boundaries keep the project focused on rigorous data analysis rather than over-engineered or unjustified machine learning.</p>
+        <h2>Périmètre du projet & discipline méthodologique</h2>
+        <p>Des frontières explicites garantissent une analyse de données rigoureuse sans sur-ingénierie ni hypothèses non vérifiables sur une seule année.</p>
       </div>
 
       <div class="scope-split">
         <div class="scope-col">
           <h3>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#157A6E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            Included in Scope
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7358" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Inclus dans le périmètre
           </h3>
           <ul class="scope-list">
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#157A6E" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Full cleaning pipeline & documented data quality audit on 2018 Kaggle data</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7358" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Pipeline complet de nettoyage et audit de qualité documenté sur les données Kaggle 2018</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#157A6E" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Exploratory analysis: weekday cycles, top 10 Pareto, Moroccan cities, profitability</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7358" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Analyse exploratoire : effet jour de la semaine, Pareto 80/20, villes marocaines, rentabilité et paiements</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#157A6E" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Daily category series & weekly top-product series with zero-filling</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7358" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Agrégation en séries journalières par catégorie et hebdomadaires sur les top produits (complétion à 0)</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#157A6E" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>SARIMA(p,d,q)(P,D,Q)₇ & Holt-Winters benchmarked against Seasonal Naive</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7358" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Comparaison SARIMA(p,d,q)(P,D,Q)₇ et Holt-Winters face à la référence Naïf saisonnier</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#157A6E" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Interactive dashboard (Streamlit / Power BI), 10–15 page report & slides</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7358" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Explorateur interactif, rapport de 10–15 pages et support de soutenance</span>
             </li>
           </ul>
         </div>
 
         <div class="scope-col">
           <h3>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B83232" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            Explicitly Excluded
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B83B28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Explicitement hors périmètre
           </h3>
           <ul class="scope-list">
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B83232" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              <span>Deep learning architectures (LSTM, Transformers) — unjustified for 1 year of data</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B83B28" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span>Architectures de deep learning (LSTM, Transformers) — non justifiées sur 1 an de données</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B83232" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              <span>Modeling annual seasonality (Ramadan/holidays are observed, not learned)</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B83B28" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span>Apprentissage d'une saisonnalité annuelle (Ramadan et fêtes observés, non modélisés)</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B83232" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              <span>Web scraping or external private data collection</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B83B28" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span>Scraping web ou collecte de données externes privées</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B83232" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              <span>Individual customer-level demand forecasting</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B83B28" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span>Prévision de la demande au niveau client individuel</span>
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B83232" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              <span>Production REST API deployment or automated pricing/stock optimization</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B83B28" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span>Déploiement d'une API REST en production ou optimisation tarifaire automatisée</span>
             </li>
           </ul>
         </div>
@@ -1191,48 +1486,55 @@
     </section>
 
     <footer>
-      <span>Team: <strong>Zakaria Lembarki · Hossam Salek · Hassan Zaiti · Anas El Jabiri</strong></span>
-      <span>Prévision de la demande e-commerce Maroc 2018</span>
+      <span>Équipe : <strong>Zakaria Lembarki · Hossam Salek · Hassan Zaiti · Anas El Jabiri</strong></span>
+      <span>Prévision de la demande e-commerce Maroc 2018 · <a href="exploration.html">Explorateur EDA</a></span>
     </footer>
   </main>
 
   <script>
     // =========================================================================
-    // INTERACTIVE FORECASTING SIMULATOR DATA (Illustrative 2018 weekly-cycle data)
+    // DONNÉES DU SIMULATEUR INTERACTIF (Aperçu illustratif à cycle hebdomadaire)
     // =========================================================================
     const CATEGORIES = {
       electronics: {
         name: 'Électronique',
         base: 64,
         trend: 0.24,
-        weekly: [-8, -5, -3, 2, 11, 16, 6], // Mon..Sun
+        weekly: [-8, -5, -3, 2, 11, 16, 6], // Lun..Dim
         noise: [2, -3, 4, -1, 5, -2, 1, -4, 3, 2, -2, 4, -3, 1, 2, -1, 3, -2, 4, -3, 1, 2, -2, 3, -1, 2, -3, 4, -2, 1, 3, -2, 1, -3, 2, 4, -1, 2, -2, 3, -1, 2],
+        naiveWape: 14.2,
         models: {
           sarima: {
-            title: 'SARIMA(1,1,1)(1,1,1)₇ Validation',
-            mae: '5.8 units', rmse: '7.4 units', wape: '8.4%', ljung: '0.46 (Pass)',
+            label: 'SARIMA',
+            color: '#0E5A64',
+            title: 'Validation SARIMA(1,1,1)(1,1,1)₇',
+            mae: '5,8 unités', rmse: '7,4 unités', wape: '8,4 %', wapeNum: 8.4, ljung: '0,46 (Validé)',
             beats: true,
-            verdictTitle: 'Beats Seasonal Naive Baseline (−5.8% WAPE)',
-            verdictBody: 'Residuals pass Ljung-Box (p > 0.05); weekly peaks and upward Q4 drift are cleanly captured.',
-            explainer: 'Combines short-term autocorrelation (p=1, q=1) with 7-day seasonal differencing (m=7) to track weekend electronics demand surges.',
+            verdictTitle: 'Surpasse le Naïf saisonnier (−5,8 pts WAPE)',
+            verdictBody: 'Les résidus passent Ljung-Box (p > 0,05) ; les pics hebdomadaires et la dérive T4 sont bien captés.',
+            explainer: 'Associe autocorrélation court terme (p=1, q=1) et différenciation saisonnière (m=7) pour suivre les hausses du week-end.',
             bias: 0, ciWidth: 11
           },
           hw: {
-            title: 'Holt-Winters (m = 7) Validation',
-            mae: '6.9 units', rmse: '8.8 units', wape: '10.1%', ljung: '0.28 (Pass)',
+            label: 'Holt-Winters',
+            color: '#C47A18',
+            title: 'Validation Holt-Winters (m = 7)',
+            mae: '6,9 unités', rmse: '8,8 unités', wape: '10,1 %', wapeNum: 10.1, ljung: '0,28 (Validé)',
             beats: true,
-            verdictTitle: 'Beats Seasonal Naive Baseline (−4.1% WAPE)',
-            verdictBody: 'Fast, stable benchmark with very few parameters; slightly wider error on sudden Friday spikes.',
-            explainer: 'Triple exponential smoothing updates level, additive trend, and 7-day seasonal factors without requiring manual differencing.',
+            verdictTitle: 'Surpasse le Naïf saisonnier (−4,1 pts WAPE)',
+            verdictBody: 'Référence rapide et parcimonieuse ; erreur légèrement supérieure sur les pics soudains du vendredi.',
+            explainer: 'Le lissage exponentiel triple met à jour niveau, tendance additive et composante saisonnière sur 7 jours sans différenciation manuelle.',
             bias: -2.2, ciWidth: 13.5
           },
           naive: {
-            title: 'Seasonal Naive (y_{t-7}) Baseline',
-            mae: '9.8 units', rmse: '12.6 units', wape: '14.2%', ljung: '0.01 (Autocorr)',
+            label: 'Naïf saisonnier',
+            color: '#5A6D73',
+            title: 'Référence Naïf saisonnier (y_{t-7})',
+            mae: '9,8 unités', rmse: '12,6 unités', wape: '14,2 %', wapeNum: 14.2, ljung: '0,01 (Autocorr.)',
             beats: false,
-            verdictTitle: 'Reference Floor — Models Must Beat 14.2% WAPE',
-            verdictBody: 'Simply repeats last week’s same weekday. Ignores trend growth and noise smoothing.',
-            explainer: 'Every statistical model is judged against this baseline. If a model cannot beat 14.2% WAPE, it adds no practical value.',
+            verdictTitle: 'Seuil plancher — Battre 14,2 % de WAPE',
+            verdictBody: 'Recopie simplement la valeur du même jour la semaine précédente, sans tendance ni lissage du bruit.',
+            explainer: 'Tout modèle statistique est évalué face à ce plancher : sans amélioration sur 14,2 % WAPE, il n’apporte pas de gain opérationnel.',
             bias: -5.4, ciWidth: 18
           }
         }
@@ -1243,32 +1545,39 @@
         trend: 0.14,
         weekly: [-12, -8, -4, 3, 15, 22, 10],
         noise: [-3, 2, -1, 4, -2, 5, -3, 2, -4, 3, 1, -2, 5, -3, 2, 1, -4, 3, -1, 4, -2, 3, -3, 2, 4, -2, 1, -3, 5, -2, 2, -1, 3, -4, 2, 3, -2, 1, -3, 4, -2, 2],
+        naiveWape: 13.1,
         models: {
           sarima: {
-            title: 'SARIMA(1,0,1)(1,1,0)₇ Validation',
-            mae: '7.2 units', rmse: '9.1 units', wape: '7.9%', ljung: '0.52 (Pass)',
+            label: 'SARIMA',
+            color: '#0E5A64',
+            title: 'Validation SARIMA(1,0,1)(1,1,0)₇',
+            mae: '7,2 unités', rmse: '9,1 unités', wape: '7,9 %', wapeNum: 7.9, ljung: '0,52 (Validé)',
             beats: true,
-            verdictTitle: 'Beats Seasonal Naive Baseline (−5.2% WAPE)',
-            verdictBody: 'Strong Friday–Saturday shopping cycle modeled accurately with tight 95% confidence bounds.',
-            explainer: 'Fashion shows pronounced weekend peaks (+22 units on Saturday). SARIMA captures both the strong weekly rhythm and smooths mid-week dips.',
+            verdictTitle: 'Surpasse le Naïf saisonnier (−5,2 pts WAPE)',
+            verdictBody: 'Cycle vendredi–samedi très marqué, restitué avec précision et bandes de confiance resserrées.',
+            explainer: 'La catégorie Mode affiche un pic prononcé le samedi (+22 unités). SARIMA capte le rythme hebdomadaire tout en lissant les creux du début de semaine.',
             bias: 0, ciWidth: 13
           },
           hw: {
-            title: 'Holt-Winters (m = 7) Validation',
-            mae: '8.0 units', rmse: '10.3 units', wape: '8.8%', ljung: '0.31 (Pass)',
+            label: 'Holt-Winters',
+            color: '#C47A18',
+            title: 'Validation Holt-Winters (m = 7)',
+            mae: '8,0 unités', rmse: '10,3 unités', wape: '8,8 %', wapeNum: 8.8, ljung: '0,31 (Validé)',
             beats: true,
-            verdictTitle: 'Beats Seasonal Naive Baseline (−4.3% WAPE)',
-            verdictBody: 'Very close to SARIMA on stable weekly fashion cycles with minimal tuning.',
-            explainer: 'Additive Holt-Winters adapts smoothly to repeating weekend apparel demand.',
+            verdictTitle: 'Surpasse le Naïf saisonnier (−4,3 pts WAPE)',
+            verdictBody: 'Performances très proches de SARIMA sur les cycles vestimentaires réguliers avec un réglage minimal.',
+            explainer: 'Holt-Winters additif s’adapte de façon fluide à la récurrence hebdomadaire des commandes textile.',
             bias: -1.8, ciWidth: 15
           },
           naive: {
-            title: 'Seasonal Naive (y_{t-7}) Baseline',
-            mae: '11.9 units', rmse: '15.2 units', wape: '13.1%', ljung: '0.02 (Autocorr)',
+            label: 'Naïf saisonnier',
+            color: '#5A6D73',
+            title: 'Référence Naïf saisonnier (y_{t-7})',
+            mae: '11,9 unités', rmse: '15,2 unités', wape: '13,1 %', wapeNum: 13.1, ljung: '0,02 (Autocorr.)',
             beats: false,
-            verdictTitle: 'Reference Floor — Models Must Beat 13.1% WAPE',
-            verdictBody: 'Repeats the exact weekday from 7 days prior; propagates single-day promo spikes into the next week.',
-            explainer: 'Baseline reference used to verify that statistical modeling genuinely improves forecast accuracy.',
+            verdictTitle: 'Seuil plancher — Battre 13,1 % de WAPE',
+            verdictBody: 'Répète exactement la semaine passée et propage mécaniquement les pics promotionnels ponctuels.',
+            explainer: 'Base de comparaison obligatoire pour démontrer la valeur réelle de la modélisation statistique.',
             bias: -4.8, ciWidth: 20
           }
         }
@@ -1279,37 +1588,54 @@
         trend: 0.10,
         weekly: [-5, -3, -2, 1, 6, 9, 4],
         noise: [1, -2, 2, -1, 3, -2, 1, -2, 2, 1, -1, 3, -2, 1, 2, -1, 2, -2, 3, -1, 1, 2, -2, 1, -1, 2, -2, 3, -1, 1, 2, -1, 1, -2, 2, 2, -1, 1, -2, 2, -1, 1],
+        naiveWape: 14.3,
         models: {
           sarima: {
-            title: 'SARIMA(0,1,1)(0,1,1)₇ Validation',
-            mae: '4.1 units', rmse: '5.3 units', wape: '9.4%', ljung: '0.61 (Pass)',
+            label: 'SARIMA',
+            color: '#0E5A64',
+            title: 'Validation SARIMA(0,1,1)(0,1,1)₇',
+            mae: '4,1 unités', rmse: '5,3 unités', wape: '9,4 %', wapeNum: 9.4, ljung: '0,61 (Validé)',
             beats: true,
-            verdictTitle: 'Beats Seasonal Naive Baseline (−4.9% WAPE)',
-            verdictBody: 'Parsimonious airline-style SARIMA avoids overfitting on lower-volume home categories.',
-            explainer: 'Lower daily volume means fewer parameters work best. WAPE stays reliable even when occasional days dip near zero.',
+            verdictTitle: 'Surpasse le Naïf saisonnier (−4,9 pts WAPE)',
+            verdictBody: 'Modèle parcimonieux (type Airline) qui évite le sur-apprentissage sur les volumes plus modestes.',
+            explainer: 'Sur des volumes journaliers plus faibles, un modèle sobre reste plus robuste. La métrique WAPE demeure fiable même près de zéro.',
             bias: 0, ciWidth: 8.5
           },
           hw: {
-            title: 'Holt-Winters (m = 7) Validation',
-            mae: '4.5 units', rmse: '5.8 units', wape: '10.3%', ljung: '0.39 (Pass)',
+            label: 'Holt-Winters',
+            color: '#C47A18',
+            title: 'Validation Holt-Winters (m = 7)',
+            mae: '4,5 unités', rmse: '5,8 unités', wape: '10,3 %', wapeNum: 10.3, ljung: '0,39 (Validé)',
             beats: true,
-            verdictTitle: 'Beats Seasonal Naive Baseline (−4.0% WAPE)',
-            verdictBody: 'Reliable low-parameter alternative when daily series volume is modest.',
-            explainer: 'Smooths out day-to-day noise while preserving the gentle weekly cycle.',
+            verdictTitle: 'Surpasse le Naïf saisonnier (−4,0 pts WAPE)',
+            verdictBody: 'Alternative stable à peu de paramètres lorsque la série quotidienne reste modérée.',
+            explainer: 'Amortit les fluctuations aléatoires tout en conservant le relief hebdomadaire.',
             bias: -1.2, ciWidth: 10
           },
           naive: {
-            title: 'Seasonal Naive (y_{t-7}) Baseline',
-            mae: '6.3 units', rmse: '8.0 units', wape: '14.3%', ljung: '0.03 (Autocorr)',
+            label: 'Naïf saisonnier',
+            color: '#5A6D73',
+            title: 'Référence Naïf saisonnier (y_{t-7})',
+            mae: '6,3 unités', rmse: '8,0 unités', wape: '14,3 %', wapeNum: 14.3, ljung: '0,03 (Autocorr.)',
             beats: false,
-            verdictTitle: 'Reference Floor — Models Must Beat 14.3% WAPE',
-            verdictBody: 'Copies last week’s value directly; sensitive to random single-day fluctuations.',
-            explainer: 'Minimum benchmark required before moving to dashboard presentation.',
+            verdictTitle: 'Seuil plancher — Battre 14,3 % de WAPE',
+            verdictBody: 'Recopie directement J−7 ; très sensible aux variations aléatoires d’une seule journée.',
+            explainer: 'Référence minimale à franchir avant de valider un modèle pour la prise de décision.',
             bias: -3.1, ciWidth: 13
           }
         }
       }
     };
+
+    const DAYS_FR = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+    const START_DATE = new Date(Date.UTC(2018, 8, 20)); // 20 sept. 2018
+
+    function formatDayOffset(offset) {
+      const d = new Date(START_DATE.getTime() + offset * 86400000);
+      const dayName = DAYS_FR[(d.getUTCDay() + 6) % 7];
+      const str = d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', timeZone: 'UTC' });
+      return { short: str, full: `${dayName}. ${str} 2018` };
+    }
 
     let simState = { cat: 'electronics', model: 'sarima', view: 'forecast', showCI: true };
 
@@ -1319,31 +1645,40 @@
       const hist = [];
       for (let i = 0; i < 42; i++) {
         const val = Math.max(4, c.base + c.trend * i + c.weekly[i % 7] + c.noise[i % c.noise.length]);
-        hist.push({ day: i, y: val, trend: c.base + c.trend * i, seasonal: c.weekly[i % 7], resid: c.noise[i % c.noise.length] });
+        hist.push({ day: i, y: val, trend: c.base + c.trend * i, seasonal: c.weekly[i % 7], resid: c.noise[i % c.noise.length], isFc: false });
       }
       const forecast = [];
       for (let j = 0; j < 28; j++) {
         const idx = 42 + j;
         const pred = Math.max(4, c.base + c.trend * idx + c.weekly[idx % 7] + m.bias);
         const spread = m.ciWidth * (0.75 + (j / 28) * 0.55);
-        forecast.push({ day: idx, y: pred, lo: Math.max(0, pred - spread), hi: pred + spread });
+        forecast.push({ day: idx, y: pred, lo: Math.max(0, pred - spread), hi: pred + spread, isFc: true });
       }
       return { hist, forecast };
     }
 
     function renderChart() {
       const svg = document.getElementById('forecastSvg');
+      const tooltip = document.getElementById('chartTooltip');
+      tooltip.classList.remove('visible');
+
       const c = CATEGORIES[simState.cat];
       const m = c.models[simState.model];
       const { hist, forecast } = buildSeries(simState.cat, simState.model);
 
-      // Update metrics panel
+      // Update validation rail
       document.getElementById('panelModelTitle').textContent = m.title;
       document.getElementById('mMae').textContent = m.mae;
       document.getElementById('mRmse').textContent = m.rmse;
       document.getElementById('mWape').textContent = m.wape;
       document.getElementById('mLjung').textContent = m.ljung;
       document.getElementById('modelExplainer').textContent = m.explainer;
+
+      const pct = Math.min(100, Math.round((m.wapeNum / c.naiveWape) * 100));
+      document.getElementById('wapeRatioLabel').textContent = `${m.wape} / ${c.naiveWape.toFixed(1).replace('.', ',')} %`;
+      const barFill = document.getElementById('wapeBarFill');
+      barFill.style.width = `${pct}%`;
+      barFill.className = 'wape-bar-fill' + (m.beats ? '' : ' baseline');
 
       const verdict = document.getElementById('verdictBox');
       verdict.className = 'verdict-box' + (m.beats ? '' : ' baseline-warn');
@@ -1353,14 +1688,14 @@
       ciWrap.style.display = simState.view === 'forecast' ? 'inline-flex' : 'none';
 
       if (simState.view === 'forecast') {
-        document.getElementById('chartTitle').textContent = `${c.name} — Daily Units Sold & 28-Day ${simState.model.toUpperCase()} Forecast`;
+        document.getElementById('chartTitle').textContent = `${c.name} — Demandes journalières & prévision ${m.label} à 28 jours`;
         document.getElementById('chartLegend').innerHTML = `
-          <span class="legend-item"><span class="swatch" style="background:#0F1E2E"></span>Historical 2018 (6 wks)</span>
-          <span class="legend-item"><span class="swatch" style="background:#1E4D8C"></span>28-Day Forecast</span>
-          <span class="legend-item"><span class="swatch-band"></span>95% Confidence</span>
+          <span class="legend-item"><span class="swatch-line" style="background:#0E2A2F"></span>Observé 2018 (6 sem.)</span>
+          <span class="legend-item"><span class="${simState.model === 'naive' ? 'swatch-dashed' : 'swatch-line'}" style="${simState.model === 'naive' ? 'border-color:#5A6D73' : 'background:' + m.color}"></span>Prévision ${m.label}</span>
+          <span class="legend-item"><span class="swatch-band"></span>IC 95 %</span>
         `;
 
-        const W = 760, H = 320, padL = 44, padR = 18, padT = 22, padB = 34;
+        const W = 780, H = 340, padL = 48, padR = 18, padT = 26, padB = 38;
         const plotW = W - padL - padR, plotH = H - padT - padB;
         const allVals = [...hist.map(d => d.y), ...forecast.map(d => d.hi), ...forecast.map(d => d.lo)];
         const minY = Math.max(0, Math.floor(Math.min(...allVals) / 10) * 10 - 5);
@@ -1373,64 +1708,125 @@
         for (let k = 0; k <= 4; k++) {
           const v = minY + ((maxY - minY) * k) / 4;
           const y = yOf(v);
-          grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E6EEF5" stroke-width="1"/>`;
-          grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#627D98" font-family="JetBrains Mono, monospace">${Math.round(v)}</text>`;
+          grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EAE5DA" stroke-width="1"/>`;
+          grid += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#63767B" font-family="Azeret Mono, monospace">${Math.round(v)}</text>`;
         }
 
-        // Split line at day 41 -> 42
+        // Split-curtain separating historical 2018 and 28-day horizon
         const splitX = xOf(41.5);
-        const forecastBg = `<rect x="${splitX}" y="${padT}" width="${W - padR - splitX}" height="${plotH}" fill="#F4F8FD"/>`;
-        const splitLine = `<line x1="${splitX}" y1="${padT}" x2="${splitX}" y2="${H - padB}" stroke="#9FB3C8" stroke-dasharray="4 4" stroke-width="1.2"/>
-          <text x="${splitX + 8}" y="${padT + 14}" font-size="10.5" font-weight="600" fill="#1E4D8C">28-Day Horizon</text>`;
+        const forecastBg = `<rect x="${splitX}" y="${padT}" width="${W - padR - splitX}" height="${plotH}" fill="#FAF6EC"/>`;
+        const splitLine = `
+          <line x1="${splitX}" y1="${padT}" x2="${splitX}" y2="${H - padB}" stroke="#C47A18" stroke-dasharray="4 3" stroke-width="1.3"/>
+          <rect x="${splitX + 8}" y="${padT + 6}" width="116" height="20" rx="3" fill="#0E2A2F"/>
+          <text x="${splitX + 16}" y="${padT + 19}" font-size="10" font-weight="600" fill="#F5F2EB" font-family="Azeret Mono, monospace">HORIZON 28 JOURS</text>
+        `;
 
-        // CI polygon
         let ciPoly = '';
         if (simState.showCI) {
-          const upper = forecast.map(d => `${xOf(d.day).toFixed(1)},${yOf(d.hi).toFixed(1)}`).join(' ');
-          const lower = [...forecast].reverse().map(d => `${xOf(d.day).toFixed(1)},${yOf(d.lo).toFixed(1)}`).join(' ');
-          ciPoly = `<polygon points="${upper} ${lower}" fill="rgba(30, 77, 140, 0.15)"/>`;
+          const upperPts = forecast.map(d => `${xOf(d.day).toFixed(1)},${yOf(d.hi).toFixed(1)}`);
+          const lowerPts = [...forecast].reverse().map(d => `${xOf(d.day).toFixed(1)},${yOf(d.lo).toFixed(1)}`);
+          const upperPath = forecast.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xOf(d.day).toFixed(1)} ${yOf(d.hi).toFixed(1)}`).join(' ');
+          const lowerPath = forecast.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xOf(d.day).toFixed(1)} ${yOf(d.lo).toFixed(1)}`).join(' ');
+          const fillRgba = simState.model === 'hw' ? 'rgba(196, 122, 24, 0.16)' : simState.model === 'naive' ? 'rgba(90, 109, 115, 0.15)' : 'rgba(14, 90, 100, 0.16)';
+          ciPoly = `
+            <polygon points="${upperPts.join(' ')} ${lowerPts.join(' ')}" fill="${fillRgba}"/>
+            <path d="${upperPath}" fill="none" stroke="${m.color}" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2 3"/>
+            <path d="${lowerPath}" fill="none" stroke="${m.color}" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2 3"/>
+          `;
         }
 
         const histPath = hist.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xOf(d.day).toFixed(1)} ${yOf(d.y).toFixed(1)}`).join(' ');
         const fcPts = [{ day: hist[hist.length - 1].day, y: hist[hist.length - 1].y }, ...forecast];
         const fcPath = fcPts.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xOf(d.day).toFixed(1)} ${yOf(d.y).toFixed(1)}`).join(' ');
 
-        // X axis labels
         const xTicks = [
-          { d: 0, lbl: 'Sep 20' },
-          { d: 14, lbl: 'Oct 04' },
-          { d: 28, lbl: 'Oct 18' },
-          { d: 42, lbl: 'Nov 01 (Test)' },
-          { d: 56, lbl: 'Nov 15' },
-          { d: 69, lbl: 'Nov 28' }
-        ].map(t => `<text x="${xOf(t.d)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#627D98">${t.lbl}</text>`).join('');
+          { d: 0, lbl: '20 sept.' },
+          { d: 14, lbl: '04 oct.' },
+          { d: 28, lbl: '18 oct.' },
+          { d: 42, lbl: '01 nov. (Test)' },
+          { d: 56, lbl: '15 nov.' },
+          { d: 69, lbl: '28 nov.' }
+        ].map(t => `<text x="${xOf(t.d)}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="#63767B" font-family="Azeret Mono, monospace">${t.lbl}</text>`).join('');
 
         svg.innerHTML = `
           ${forecastBg}
           ${grid}
+          <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#C2BBA9" stroke-width="1"/>
           ${splitLine}
           ${ciPoly}
-          <path d="${histPath}" fill="none" stroke="#0F1E2E" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="${fcPath}" fill="none" stroke="#1E4D8C" stroke-width="2.4" stroke-dasharray="${simState.model === 'naive' ? '5 4' : 'none'}" stroke-linejoin="round"/>
+          <path d="${histPath}" fill="none" stroke="#0E2A2F" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="${fcPath}" fill="none" stroke="${m.color}" stroke-width="2.5" stroke-dasharray="${simState.model === 'naive' ? '6 4' : 'none'}" stroke-linejoin="round" stroke-linecap="round"/>
+          <line id="hoverGuide" x1="0" y1="${padT}" x2="0" y2="${H - padB}" stroke="#0E2A2F" stroke-opacity="0.35" stroke-dasharray="3 3" stroke-width="1" visibility="hidden"/>
+          <circle id="hoverDot" cx="0" cy="0" r="4.5" fill="${m.color}" stroke="#FFFFFF" stroke-width="2" visibility="hidden"/>
           ${xTicks}
-        `;
-      } else {
-        // STL DECOMPOSITION VIEW (3 stacked panels: Trend, Seasonal m=7, Residual)
-        document.getElementById('chartTitle').textContent = `${c.name} — STL Decomposition (Trend + Weekly Cycle m = 7 + Residual)`;
-        document.getElementById('chartLegend').innerHTML = `
-          <span class="legend-item"><span class="swatch" style="background:#1E4D8C"></span>Trend</span>
-          <span class="legend-item"><span class="swatch" style="background:#157A6E"></span>Weekly Seasonality (m = 7)</span>
-          <span class="legend-item"><span class="swatch" style="background:#B4690E"></span>Residual</span>
+          <rect id="hoverOverlay" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair"/>
         `;
 
-        const W = 760, padL = 78, padR = 18;
+        // Interactive crosshair hover
+        const combined = [...hist, ...forecast];
+        const overlay = svg.querySelector('#hoverOverlay');
+        const guide = svg.querySelector('#hoverGuide');
+        const dot = svg.querySelector('#hoverDot');
+        const wrap = document.getElementById('chartSvgWrap');
+
+        overlay.addEventListener('mousemove', (ev) => {
+          const rect = svg.getBoundingClientRect();
+          const svgX = ((ev.clientX - rect.left) / rect.width) * W;
+          const rawDay = Math.round(((svgX - padL) / plotW) * 69);
+          const dayIdx = Math.max(0, Math.min(69, rawDay));
+          const pt = combined[dayIdx];
+          const px = xOf(pt.day);
+          const py = yOf(pt.y);
+
+          guide.setAttribute('x1', px);
+          guide.setAttribute('x2', px);
+          guide.setAttribute('visibility', 'visible');
+          dot.setAttribute('cx', px);
+          dot.setAttribute('cy', py);
+          dot.setAttribute('fill', pt.isFc ? m.color : '#0E2A2F');
+          dot.setAttribute('visibility', 'visible');
+
+          const dt = formatDayOffset(pt.day);
+          const valStr = pt.y.toFixed(1).replace('.', ',');
+          tooltip.innerHTML = pt.isFc
+            ? `<span class="tt-date">${dt.full} · Prévision ${m.label}</span>
+               <div class="tt-val">${valStr} unités</div>
+               <span class="tt-sub">IC 95 % : [${pt.lo.toFixed(1).replace('.', ',')} ; ${pt.hi.toFixed(1).replace('.', ',')}]</span>`
+            : `<span class="tt-date">${dt.full} · Observé 2018</span>
+               <div class="tt-val">${valStr} unités</div>
+               <span class="tt-sub">Tendance : ${pt.trend.toFixed(1).replace('.', ',')} · Effet jour : ${pt.seasonal >= 0 ? '+' : ''}${pt.seasonal}</span>`;
+
+          const wrapRect = wrap.getBoundingClientRect();
+          let left = ev.clientX - wrapRect.left + 14;
+          if (left + 190 > wrapRect.width) left = ev.clientX - wrapRect.left - 195;
+          const top = Math.max(8, ev.clientY - wrapRect.top - 52);
+          tooltip.style.left = `${left}px`;
+          tooltip.style.top = `${top}px`;
+          tooltip.classList.add('visible');
+        });
+
+        overlay.addEventListener('mouseleave', () => {
+          guide.setAttribute('visibility', 'hidden');
+          dot.setAttribute('visibility', 'hidden');
+          tooltip.classList.remove('visible');
+        });
+      } else {
+        // STL DECOMPOSITION VIEW (3 stacked observatory panels)
+        document.getElementById('chartTitle').textContent = `${c.name} — Décomposition STL (Tendance + Saisonnalité m = 7 + Résidu)`;
+        document.getElementById('chartLegend').innerHTML = `
+          <span class="legend-item"><span class="swatch-line" style="background:#0E5A64"></span>Tendance</span>
+          <span class="legend-item"><span class="swatch-line" style="background:#1E7358"></span>Saisonnalité (m = 7)</span>
+          <span class="legend-item"><span class="swatch-line" style="background:#C47A18"></span>Résidu</span>
+        `;
+
+        const W = 780, padL = 94, padR = 18;
         const plotW = W - padL - padR;
         const xOf = (i) => padL + (i / (hist.length - 1)) * plotW;
 
         const panels = [
-          { name: 'Trend', color: '#1E4D8C', top: 14, h: 82, vals: hist.map(d => d.trend), bars: false },
-          { name: 'Weekly (m=7)', color: '#157A6E', top: 118, h: 82, vals: hist.map(d => d.seasonal), bars: false },
-          { name: 'Residual', color: '#B4690E', top: 222, h: 80, vals: hist.map(d => d.resid), bars: true }
+          { name: 'Tendance', color: '#0E5A64', top: 14, h: 88, vals: hist.map(d => d.trend), bars: false },
+          { name: 'Cycle (m=7)', color: '#1E7358', top: 122, h: 88, vals: hist.map(d => d.seasonal), bars: false },
+          { name: 'Résidu', color: '#C47A18', top: 230, h: 86, vals: hist.map(d => d.resid), bars: true }
         ];
 
         let content = '';
@@ -1440,18 +1836,18 @@
           const yOf = (v) => p.top + p.h - ((v - minV) / (maxV - minV)) * p.h;
           const zeroY = yOf(0);
 
-          content += `<rect x="${padL}" y="${p.top}" width="${plotW}" height="${p.h}" fill="#FAFBFD" stroke="#E6EEF5" rx="4"/>`;
-          content += `<text x="${padL - 10}" y="${p.top + p.h / 2 + 4}" text-anchor="end" font-size="11" font-weight="600" fill="${p.color}">${p.name}</text>`;
+          content += `<rect x="${padL}" y="${p.top}" width="${plotW}" height="${p.h}" fill="#FAF8F3" stroke="#DDD8CC" rx="4"/>`;
+          content += `<text x="${padL - 12}" y="${p.top + p.h / 2 + 4}" text-anchor="end" font-size="11" font-weight="600" fill="${p.color}" font-family="Archivo, sans-serif">${p.name}</text>`;
 
           if (p.bars) {
-            content += `<line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="#CBD5E1" stroke-width="1"/>`;
+            content += `<line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="#C2BBA9" stroke-width="1"/>`;
             p.vals.forEach((v, i) => {
               const y = yOf(v);
-              content += `<line x1="${xOf(i)}" y1="${zeroY}" x2="${xOf(i)}" y2="${y}" stroke="${p.color}" stroke-width="2.5" stroke-linecap="round"/>`;
+              content += `<line x1="${xOf(i)}" y1="${zeroY}" x2="${xOf(i)}" y2="${y}" stroke="${p.color}" stroke-width="2.6" stroke-linecap="round"/>`;
             });
           } else {
             const dStr = p.vals.map((v, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`).join(' ');
-            content += `<path d="${dStr}" fill="none" stroke="${p.color}" stroke-width="2.2" stroke-linejoin="round"/>`;
+            content += `<path d="${dStr}" fill="none" stroke="${p.color}" stroke-width="2.3" stroke-linejoin="round"/>`;
           }
         });
 
@@ -1492,56 +1888,56 @@
     });
 
     // =========================================================================
-    // INTERACTIVE PIPELINE ARCHITECTURE
+    // PIPELINE ANALYTIQUE INTERACTIF (6 ÉTAPES EN FRANÇAIS)
     // =========================================================================
     const PIPELINE = [
       {
-        title: '01 · Ingest, Validate Schema & Clean Raw 2018 Data',
-        desc: 'Load untouched Kaggle CSV files from data/raw/, confirm real column names, parse Gregorian dates strictly within 2018, drop exact duplicates, inspect outliers via IQR, and standardize Moroccan city and category labels.',
-        input: 'Raw Kaggle CSV (sales, quantities, MAD profit, cities, payment modes)',
-        output: 'data/clean/sales_clean_2018.csv + Data Quality Audit Report',
-        tools: ['pandas', 'NumPy', 'IQR Method'],
+        title: '01 · Ingestion, contrôle de schéma & nettoyage 2018',
+        desc: 'Chargement des CSV Kaggle bruts depuis data/raw/, vérification des colonnes réelles, filtrage strict sur l’année 2018, suppression des doublons exacts, détection IQR des outliers et harmonisation des villes marocaines.',
+        input: 'CSV Kaggle bruts (ventes, quantités, profits en MAD, villes, paiements)',
+        output: 'data/clean/sales.csv + rapport d’audit qualite_donnees.csv',
+        tools: ['pandas', 'NumPy', 'Méthode IQR'],
         code: `df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")\ndf = df[df["order_date"].dt.year == 2018].drop_duplicates()\ndf["city"] = df["city"].str.strip().str.title()`
       },
       {
-        title: '02 · Exploratory Data Analysis & Business Insights',
-        desc: 'Answer the 7 core business questions: annual revenue/unit evolution, day-of-week shopping patterns, Pareto 80/20 product concentration, top Moroccan cities, and Sales vs. Profit sub-category positioning.',
-        input: 'Cleaned 2018 transaction table',
-        output: 'Annotated business charts + Top 5–10 product shortlist',
-        tools: ['Matplotlib', 'Seaborn', 'Plotly'],
-        code: `dow = df.groupby(df["order_date"].dt.day_name())["qty"].mean()\npareto = df.groupby("product")["qty"].sum().sort_values(ascending=False)`
+        title: '02 · Analyse exploratoire & réponses métier',
+        desc: 'Réponse aux 7 questions clés du cahier des charges : évolution annuelle, saisonnalité hebdomadaire, concentration Pareto 80/20, répartition par villes marocaines, rentabilité par sous-catégorie et poids des modes de paiement.',
+        input: 'Table nettoyée de 500 transactions 2018',
+        output: '7 planches interactives + sélection des produits clés',
+        tools: ['Plotly', 'Matplotlib', 'Seaborn'],
+        code: `dow = df.groupby(df["order_date"].dt.day_name())["quantity"].mean()\npareto = df.groupby("sub_category")["sales"].sum().sort_values(ascending=False)`
       },
       {
-        title: '03 · Time-Series Aggregation & Zero-Filling',
-        desc: 'Convert irregular transaction rows into uniform daily series by category (~365 points) and weekly series for the top 5–10 products. Fill days with zero orders using 0 so lag intervals stay exact.',
-        input: 'Cleaned transaction rows',
-        output: 'Regular daily (D) and weekly (W) quantity series',
+        title: '03 · Régularisation des séries temporelles & zéros',
+        desc: 'Transformation des lignes de commandes irrégulières en séries journalières continues par catégorie (~365 points) et hebdomadaires pour les top produits, avec imputation par 0 les jours sans commande pour préserver les décalages.',
+        input: 'Transactions nettoyées datées',
+        output: 'Séries régulières journalières (D) et hebdomadaires (W)',
         tools: ['pandas.resample', 'fillna(0)'],
         code: `ts = (\n  df[df["category"] == "Electronics"]\n  .set_index("order_date")["quantity"]\n  .resample("D").sum().fillna(0)\n)`
       },
       {
-        title: '04 · STL Decomposition, ADF Stationarity & ACF/PACF',
-        desc: 'Decompose each series into Trend, Weekly Seasonality (m = 7), and Residuals. Run the Augmented Dickey-Fuller test (p < 0.05) and inspect ACF/PACF spikes to choose candidate SARIMA orders.',
-        input: 'Regular zero-filled daily time series',
-        output: 'Stationarity decision (d, D) + candidate (p, q, P, Q) lags',
-        tools: ['statsmodels STL', 'adfuller', 'plot_acf / plot_pacf'],
+        title: '04 · Décomposition STL, stationnarité ADF & ACF/PACF',
+        desc: 'Séparation de chaque série en Tendance, Saisonnalité hebdomadaire (m = 7) et Résidus. Application du test Augmented Dickey-Fuller (p < 0,05) et lecture des pics ACF/PACF pour déterminer les ordres SARIMA candidats.',
+        input: 'Séries journalières régulières complétées à 0',
+        output: 'Ordres de différenciation (d, D) + candidats (p, q, P, Q)',
+        tools: ['statsmodels STL', 'adfuller', 'ACF / PACF'],
         code: `STL(ts, period=7).fit().plot()\nstat, pval, *_ = adfuller(ts)\nplot_acf(ts.diff().dropna(), lags=28)`
       },
       {
-        title: '05 · Forecasting Models & Walk-Forward Validation',
-        desc: 'Split chronologically (10 months train / 2 months test) without shuffling. Benchmark Seasonal Naive first, compare Holt-Winters and SARIMA(p,d,q)(P,D,Q)₇ using MAE, RMSE, and WAPE, and verify Ljung-Box residuals.',
-        input: 'Stationary series + chronological train/test split',
-        output: '28-day forecasts with 95% confidence intervals + metrics table',
-        tools: ['SARIMAX', 'auto_arima', 'ExponentialSmoothing', 'acorr_ljungbox'],
+        title: '05 · Modélisation & validation chronologique',
+        desc: 'Découpage chronologique strict (10 mois d’entraînement / 2 mois de test, sans mélange). Évaluation face au Naïf saisonnier, comparaison Holt-Winters et SARIMA(p,d,q)(P,D,Q)₇ via MAE, RMSE et WAPE, puis contrôle Ljung-Box.',
+        input: 'Série stationnarisée + séparation train/test chronologique',
+        output: 'Prévisions à 28 jours avec IC 95 % + tableau comparatif',
+        tools: ['SARIMAX', 'auto_arima', 'ExponentialSmoothing', 'Ljung-Box'],
         code: `model = SARIMAX(train, order=(1,1,1), seasonal_order=(1,1,1,7)).fit()\nfc = model.get_forecast(steps=28)\nci_95 = fc.conf_int(alpha=0.05)`
       },
       {
-        title: '06 · Executive Dashboard & Decision Report',
-        desc: 'Deliver an interactive Streamlit or Power BI dashboard displaying MAD revenue KPIs, top categories, weekly cycles, and 4-week demand forecasts with 95% bands—backed by a 10–15 page report and slide deck.',
-        input: 'Validated forecasts, KPIs & exported figures',
-        output: 'Streamlit / Power BI app + PDF report + 10–12 defense slides',
-        tools: ['Streamlit', 'Power BI', 'Plotly', 'GitHub'],
-        code: `st.metric("4-Week Forecast", "1,420 units", "+8.4%")\nst.plotly_chart(forecast_fig, use_container_width=True)`
+        title: '06 · Tableau de bord décisionnel & soutenance',
+        desc: 'Restitution interactive des KPI en MAD, des cycles hebdomadaires, des sous-catégories déficitaires et des prévisions à 4 semaines — appuyée par le rapport écrit (10–15 pages) et la présentation orale devant le jury.',
+        input: 'Prévisions validées, KPI et figures exportées',
+        output: 'Explorateur web / Streamlit + rapport PDF + slides',
+        tools: ['Plotly.js', 'Streamlit', 'Power BI', 'GitHub Pages'],
+        code: `st.metric("Prévision 4 semaines", "1 420 unités", "+8,4 %")\nst.plotly_chart(forecast_fig, use_container_width=True)`
       }
     ];
 
@@ -1553,11 +1949,11 @@
           <p>${s.desc}</p>
           <div class="io-grid">
             <div class="io-box">
-              <strong>Input</strong>
+              <strong>Entrée</strong>
               ${s.input}
             </div>
             <div class="io-box">
-              <strong>Output</strong>
+              <strong>Sortie</strong>
               ${s.output}
             </div>
           </div>
@@ -1581,7 +1977,6 @@
       });
     });
 
-    // Init
     renderChart();
     renderPipeStep(0);
   </script>
