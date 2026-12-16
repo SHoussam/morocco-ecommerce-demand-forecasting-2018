@@ -1,0 +1,10 @@
+﻿regle,lignes_avant,lignes_apres,lignes_touchees,action
+Dates invalides ou hors 2018,500,500,0,Lignes supprimées
+Doublons exacts (lignes datées),500,500,0,Lignes supprimées
+Doublons exacts (lignes sans date),1000,1000,0,Lignes supprimées
+Valeurs manquantes,1500,1500,0,Aucune imputation nécessaire
+Quantité ou montant <= 0,1500,1500,0,Lignes supprimées (vente impossible)
+"Valeurs extrêmes (IQR 1,5 par catégorie) sur Quantity, Total Sales, Profit",1500,1500,281,"Conservées, marquées dans la colonne outlier_iqr"
+Profit négatif,1500,1500,529,Conservé : vente à perte réelle
+Espaces superflus dans les libellés,1500,1500,0,Espaces supprimés
+Orthographe sous-catégorie (Hankerchief → Handkerchief),1500,1500,197,Libellé corrigé

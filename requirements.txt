@@ -1,0 +1,18 @@
+# Core data & visualization
+pandas
+numpy
+matplotlib
+seaborn
+plotly
+statsmodels
+scikit-learn
+kagglehub
+
+# Dashboard (Phase 5)
+streamlit
+
+# Jupyter & notebook execution
+jupyterlab
+ipykernel
+nbformat
+nbconvert

@@ -1,0 +1,501 @@
+﻿order_id,order_date,customer,region,city,category,sub_category,quantity,sales,profit,payment_mode,outlier_iqr
+M-10363,2018-01-01,Khadija,Béni Mellal-Khénifra,Khénifra,Clothing,Kurti,1,10,4,Virement bancaire,False
+M-10057,2018-01-02,Omar,Casablanca-Settat,Mohammedia,Clothing,Handkerchief,2,11,-5,Paiement à la livraison,False
+M-10164,2018-01-03,Rachid,Souss-Massa,Inezgane,Electronics,Printers,2,757,371,Carte bancaire,True
+M-10417,2018-01-04,Ahmed,Béni Mellal-Khénifra,Khénifra,Electronics,Accessories,3,307,74,Paiement en plusieurs fois,False
+M-10418,2018-01-04,Salma,Souss-Massa,Agadir,Electronics,Accessories,7,294,109,Paiement en plusieurs fois,False
+M-10380,2018-01-04,Sara,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Skirt,3,27,6,Paiement à la livraison,False
+M-10214,2018-01-04,Fatima,Tanger-Tétouan-Al Hoceima,Tanger,Furniture,Bookcases,2,659,-37,Carte bancaire,False
+M-10027,2018-01-04,Mustapha,Casablanca-Settat,Berrechid,Electronics,Printers,6,1506,-266,Carte bancaire,True
+M-10425,2018-01-05,Rachid,Rabat-Salé-Kénitra,Rabat,Clothing,Leggings,3,43,8,Paiement à la livraison,False
+M-10196,2018-01-05,Omar,Fès-Meknès,Fès,Clothing,Handkerchief,5,24,11,Carte de débit,False
+M-10079,2018-01-05,Hassan,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Handkerchief,3,12,-2,Paiement à la livraison,False
+M-10426,2018-01-05,Fatima,Marrakech-Safi,Safi,Clothing,Saree,5,136,-33,Paiement à la livraison,False
+M-10435,2018-01-06,Fatima,Rabat-Salé-Kénitra,Kénitra,Furniture,Bookcases,2,284,45,Paiement en plusieurs fois,False
+M-10306,2018-01-07,Nadia,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Handkerchief,3,37,17,Carte de débit,False
+M-10150,2018-01-08,Rachid,Fès-Meknès,Fès,Clothing,Kurti,6,78,-28,Virement bancaire,False
+M-10039,2018-01-09,Mustapha,Béni Mellal-Khénifra,Béni Mellal,Clothing,Leggings,2,12,-7,Virement bancaire,False
+M-10313,2018-01-10,Amina,Casablanca-Settat,Mohammedia,Electronics,Phones,1,327,-39,Paiement à la livraison,False
+M-10124,2018-01-11,Rachid,Marrakech-Safi,Marrakech,Furniture,Chairs,2,734,248,Paiement à la livraison,False
+M-10338,2018-01-12,Youssef,Rabat-Salé-Kénitra,Rabat,Clothing,Stole,3,74,29,Paiement à la livraison,False
+M-10033,2018-01-13,Nadia,Rabat-Salé-Kénitra,Kénitra,Clothing,Handkerchief,4,16,-15,Virement bancaire,False
+M-10093,2018-01-13,Nadia,Marrakech-Safi,Essaouira,Furniture,Chairs,7,823,-18,Paiement à la livraison,False
+M-10260,2018-01-13,Zineb,Tanger-Tétouan-Al Hoceima,Tétouan,Furniture,Tables,3,623,-192,Virement bancaire,False
+M-10330,2018-01-13,Fatima,Marrakech-Safi,Safi,Clothing,Handkerchief,3,32,7,Paiement à la livraison,False
+M-10128,2018-01-13,Hassan,Souss-Massa,Inezgane,Furniture,Chairs,6,719,303,Paiement à la livraison,True
+M-10332,2018-01-13,Khadija,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Handkerchief,5,41,19,Carte de débit,False
+M-10069,2018-01-14,Zineb,Marrakech-Safi,Marrakech,Electronics,Printers,4,1076,-38,Carte bancaire,False
+M-10102,2018-01-14,Salma,Rabat-Salé-Kénitra,Salé,Electronics,Printers,6,762,101,Paiement à la livraison,False
+M-10006,2018-01-16,Amina,Fès-Meknès,Taza,Clothing,Saree,4,275,-275,Paiement à la livraison,True
+M-10194,2018-01-17,Khadija,Souss-Massa,Agadir,Clothing,Skirt,2,24,8,Carte de débit,False
+M-10228,2018-01-18,Khadija,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Stole,4,199,48,Virement bancaire,False
+M-10142,2018-01-18,Hassan,Casablanca-Settat,Casablanca,Electronics,Electronic Games,3,646,-213,Paiement à la livraison,False
+M-10310,2018-01-18,Youssef,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,Saree,11,296,225,Paiement à la livraison,True
+M-10205,2018-01-18,Fatima,Fès-Meknès,Meknès,Electronics,Electronic Games,3,469,-459,Paiement à la livraison,True
+M-10071,2018-01-18,Mustapha,Tanger-Tétouan-Al Hoceima,Tétouan,Electronics,Printers,8,1300,-16,Carte bancaire,False
+M-10439,2018-01-19,Sara,Souss-Massa,Inezgane,Furniture,Furnishings,5,50,-28,Paiement à la livraison,False
+M-10174,2018-01-19,Youssef,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Trousers,7,523,204,Paiement à la livraison,True
+M-10064,2018-01-20,Omar,Casablanca-Settat,Casablanca,Furniture,Bookcases,3,1314,342,Carte bancaire,True
+M-10489,2018-01-21,Nadia,Tanger-Tétouan-Al Hoceima,Tanger,Furniture,Chairs,3,173,69,Paiement à la livraison,False
+M-10005,2018-01-21,Hassan,Rabat-Salé-Kénitra,Salé,Clothing,Trousers,4,2244,247,Carte bancaire,True
+M-10183,2018-01-21,Karim,Béni Mellal-Khénifra,Khénifra,Clothing,Trousers,2,496,-79,Paiement à la livraison,True
+M-10115,2018-01-21,Khadija,Béni Mellal-Khénifra,Kasba Tadla,Furniture,Bookcases,8,1061,-36,Paiement en plusieurs fois,False
+M-10011,2018-01-21,Ahmed,Marrakech-Safi,Safi,Electronics,Printers,6,2125,-234,Paiement en plusieurs fois,True
+M-10129,2018-01-22,Sara,Rabat-Salé-Kénitra,Kénitra,Clothing,Handkerchief,2,12,1,Paiement à la livraison,False
+M-10277,2018-01-22,Amina,Casablanca-Settat,Berrechid,Clothing,Saree,4,485,199,Paiement en plusieurs fois,True
+M-10373,2018-01-23,Khadija,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Skirt,6,50,-10,Carte de débit,False
+M-10002,2018-01-24,Mohamed,Casablanca-Settat,Mohammedia,Furniture,Bookcases,8,2927,146,Paiement en plusieurs fois,True
+M-10187,2018-01-25,Hassan,Béni Mellal-Khénifra,Khénifra,Clothing,Handkerchief,2,23,8,Carte de débit,False
+M-10297,2018-01-25,Mustapha,Béni Mellal-Khénifra,Khénifra,Furniture,Chairs,7,312,-312,Paiement à la livraison,True
+M-10146,2018-01-25,Hassan,Tanger-Tétouan-Al Hoceima,Al Hoceima,Electronics,Printers,2,643,225,Paiement à la livraison,False
+M-10478,2018-01-27,Youssef,Marrakech-Safi,Safi,Furniture,Furnishings,5,176,-28,Paiement à la livraison,False
+M-10304,2018-01-27,Fatima,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Shirt,11,434,26,Carte bancaire,True
+M-10169,2018-01-27,Omar,Fès-Meknès,Fès,Electronics,Printers,2,757,371,Carte bancaire,True
+M-10083,2018-01-27,Omar,Casablanca-Settat,Berrechid,Clothing,Handkerchief,2,18,3,Carte de débit,False
+M-10108,2018-01-28,Salma,Souss-Massa,Tiznit,Clothing,Saree,6,1120,199,Paiement en plusieurs fois,True
+M-10493,2018-01-29,Omar,Souss-Massa,Inezgane,Clothing,Handkerchief,4,29,10,Virement bancaire,False
+M-10254,2018-01-30,Rachid,Casablanca-Settat,Berrechid,Furniture,Bookcases,2,388,93,Paiement à la livraison,False
+M-10168,2018-01-30,Zineb,Casablanca-Settat,Casablanca,Clothing,Leggings,2,22,9,Carte de débit,False
+M-10097,2018-01-31,Fatima,Casablanca-Settat,Mohammedia,Electronics,Accessories,3,774,170,Paiement à la livraison,False
+M-10293,2018-01-31,Youssef,Tanger-Tétouan-Al Hoceima,Tanger,Electronics,Electronic Games,7,482,-6,Paiement en plusieurs fois,False
+M-10256,2018-01-31,Amina,Marrakech-Safi,Essaouira,Clothing,Saree,3,561,212,Carte bancaire,True
+M-10408,2018-01-31,Zineb,Souss-Massa,Tiznit,Clothing,Saree,2,219,4,Paiement à la livraison,False
+M-10235,2018-02-01,Laila,Rabat-Salé-Kénitra,Salé,Clothing,Stole,1,27,1,Virement bancaire,False
+M-10419,2018-02-02,Nadia,Tanger-Tétouan-Al Hoceima,Tétouan,Electronics,Electronic Games,3,216,-83,Paiement à la livraison,False
+M-10301,2018-02-03,Amina,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Handkerchief,2,11,5,Virement bancaire,False
+M-10294,2018-02-03,Ahmed,Fès-Meknès,Fès,Electronics,Phones,4,465,-33,Paiement en plusieurs fois,False
+M-10001,2018-02-03,Nadia,Marrakech-Safi,Marrakech,Furniture,Chairs,14,5729,64,Paiement en plusieurs fois,True
+M-10345,2018-02-03,Salma,Fès-Meknès,Fès,Clothing,Handkerchief,9,255,76,Paiement à la livraison,True
+M-10240,2018-02-04,Youssef,Souss-Massa,Inezgane,Clothing,Saree,6,412,412,Paiement à la livraison,True
+M-10056,2018-02-04,Nadia,Béni Mellal-Khénifra,Kasba Tadla,Furniture,Tables,2,1118,206,Carte bancaire,False
+M-10444,2018-02-04,Omar,Béni Mellal-Khénifra,Khénifra,Clothing,Saree,1,209,2,Paiement à la livraison,False
+M-10013,2018-02-04,Khadija,Tanger-Tétouan-Al Hoceima,Al Hoceima,Furniture,Bookcases,5,729,-492,Virement bancaire,True
+M-10120,2018-02-05,Zineb,Béni Mellal-Khénifra,Béni Mellal,Clothing,Shirt,1,19,-1,Carte de débit,False
+M-10143,2018-02-06,Hassan,Rabat-Salé-Kénitra,Rabat,Clothing,Kurti,1,40,15,Paiement à la livraison,False
+M-10333,2018-02-07,Ahmed,Souss-Massa,Inezgane,Furniture,Chairs,6,401,13,Carte bancaire,False
+M-10266,2018-02-08,Ahmed,Rabat-Salé-Kénitra,Kénitra,Clothing,Leggings,3,33,13,Virement bancaire,False
+M-10400,2018-02-08,Mustapha,Fès-Meknès,Meknès,Clothing,Trousers,3,224,87,Paiement à la livraison,True
+M-10318,2018-02-08,Hassan,Tanger-Tétouan-Al Hoceima,Tanger,Electronics,Printers,2,285,128,Paiement à la livraison,False
+M-10024,2018-02-08,Rachid,Fès-Meknès,Meknès,Clothing,Skirt,2,8,2,Virement bancaire,False
+M-10251,2018-02-09,Amina,Casablanca-Settat,Casablanca,Clothing,Trousers,2,503,-56,Paiement à la livraison,True
+M-10058,2018-02-09,Nadia,Rabat-Salé-Kénitra,Rabat,Clothing,Handkerchief,1,15,4,Carte de débit,False
+M-10290,2018-02-09,Salma,Fès-Meknès,Fès,Clothing,Trousers,4,327,114,Paiement à la livraison,True
+M-10262,2018-02-10,Amina,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,Saree,6,32,-16,Virement bancaire,False
+M-10180,2018-02-11,Salma,Casablanca-Settat,Casablanca,Clothing,Kurti,2,42,12,Paiement à la livraison,False
+M-10396,2018-02-12,Hassan,Tanger-Tétouan-Al Hoceima,Tanger,Furniture,Furnishings,6,216,-38,Virement bancaire,False
+M-10215,2018-02-13,Mohamed,Fès-Meknès,Meknès,Electronics,Printers,2,448,148,Paiement à la livraison,False
+M-10469,2018-02-13,Mohamed,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Handkerchief,5,259,47,Carte bancaire,False
+M-10479,2018-02-13,Salma,Souss-Massa,Tiznit,Furniture,Furnishings,5,176,-13,Paiement à la livraison,False
+M-10410,2018-02-14,Sara,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Saree,4,47,-27,Paiement à la livraison,False
+M-10243,2018-02-14,Mustapha,Souss-Massa,Inezgane,Furniture,Bookcases,4,618,27,Carte bancaire,False
+M-10356,2018-02-14,Youssef,Casablanca-Settat,Mohammedia,Clothing,Saree,3,245,-78,Paiement à la livraison,True
+M-10209,2018-02-14,Youssef,Rabat-Salé-Kénitra,Kénitra,Clothing,Saree,4,457,-41,Paiement à la livraison,True
+M-10116,2018-02-15,Karim,Rabat-Salé-Kénitra,Rabat,Clothing,Leggings,2,19,-2,Carte de débit,False
+M-10247,2018-02-16,Laila,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Saree,2,406,126,Paiement à la livraison,True
+M-10364,2018-02-17,Karim,Fès-Meknès,Meknès,Furniture,Bookcases,3,375,180,Carte bancaire,False
+M-10023,2018-02-18,Youssef,Casablanca-Settat,Berrechid,Clothing,Kurti,4,82,-33,Paiement à la livraison,False
+M-10272,2018-02-19,Khadija,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Shirt,3,33,-29,Virement bancaire,False
+M-10077,2018-02-19,Zineb,Rabat-Salé-Kénitra,Rabat,Clothing,Stole,3,147,73,Paiement à la livraison,True
+M-10315,2018-02-19,Salma,Béni Mellal-Khénifra,Khénifra,Clothing,Kurti,6,287,-66,Paiement à la livraison,True
+M-10327,2018-02-19,Ahmed,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,T-shirt,2,41,19,Carte de débit,False
+M-10480,2018-02-20,Youssef,Souss-Massa,Inezgane,Clothing,Trousers,2,68,-62,Carte de débit,True
+M-10063,2018-02-20,Rachid,Marrakech-Safi,Essaouira,Electronics,Electronic Games,7,1316,527,Carte bancaire,True
+M-10438,2018-02-20,Karim,Casablanca-Settat,Mohammedia,Electronics,Electronic Games,4,209,-63,Paiement à la livraison,False
+M-10259,2018-02-21,Sara,Fès-Meknès,Meknès,Clothing,Shirt,3,32,6,Virement bancaire,False
+M-10118,2018-02-22,Youssef,Tanger-Tétouan-Al Hoceima,Tétouan,Furniture,Bookcases,5,741,267,Paiement à la livraison,False
+M-10421,2018-02-22,Nadia,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Stole,4,48,20,Virement bancaire,False
+M-10448,2018-02-22,Karim,Fès-Meknès,Meknès,Clothing,Leggings,2,27,2,Virement bancaire,False
+M-10233,2018-02-23,Fatima,Fès-Meknès,Fès,Clothing,Shirt,2,27,-25,Carte de débit,False
+M-10311,2018-02-23,Rachid,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Handkerchief,3,37,17,Carte de débit,False
+M-10181,2018-02-23,Laila,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Skirt,4,29,11,Paiement à la livraison,False
+M-10210,2018-02-23,Khadija,Souss-Massa,Inezgane,Electronics,Accessories,8,455,77,Paiement à la livraison,False
+M-10354,2018-02-24,Fatima,Casablanca-Settat,Casablanca,Clothing,Handkerchief,5,246,98,Paiement à la livraison,True
+M-10405,2018-02-25,Sara,Marrakech-Safi,Essaouira,Clothing,Skirt,2,10,2,Paiement à la livraison,False
+M-10111,2018-02-26,Mohamed,Marrakech-Safi,Essaouira,Clothing,Handkerchief,2,19,8,Carte de débit,False
+M-10308,2018-02-27,Mohamed,Béni Mellal-Khénifra,Béni Mellal,Furniture,Bookcases,2,298,74,Paiement à la livraison,False
+M-10457,2018-02-28,Zineb,Rabat-Salé-Kénitra,Salé,Clothing,Leggings,3,45,9,Virement bancaire,False
+M-10303,2018-03-01,Rachid,Béni Mellal-Khénifra,Khénifra,Electronics,Phones,4,444,-200,Paiement en plusieurs fois,False
+M-10470,2018-03-02,Youssef,Rabat-Salé-Kénitra,Salé,Clothing,Trousers,3,187,-15,Paiement à la livraison,False
+M-10224,2018-03-03,Mustapha,Souss-Massa,Inezgane,Clothing,Handkerchief,4,202,4,Paiement à la livraison,False
+M-10462,2018-03-04,Zineb,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Shirt,6,261,13,Carte bancaire,False
+M-10436,2018-03-04,Karim,Rabat-Salé-Kénitra,Kénitra,Clothing,Saree,5,276,52,Paiement en plusieurs fois,False
+M-10045,2018-03-04,Ahmed,Casablanca-Settat,Mohammedia,Electronics,Phones,3,1622,-448,Paiement en plusieurs fois,True
+M-10387,2018-03-05,Sara,Fès-Meknès,Meknès,Clothing,T-shirt,4,54,8,Carte de débit,False
+M-10191,2018-03-06,Ahmed,Fès-Meknès,Meknès,Clothing,Kurti,3,22,11,Paiement à la livraison,False
+M-10052,2018-03-07,Salma,Béni Mellal-Khénifra,Béni Mellal,Clothing,Saree,13,1499,239,Carte bancaire,True
+M-10119,2018-03-08,Amina,Casablanca-Settat,Berrechid,Electronics,Printers,6,735,-235,Paiement à la livraison,False
+M-10165,2018-03-09,Sara,Béni Mellal-Khénifra,Béni Mellal,Electronics,Phones,11,545,-73,Paiement à la livraison,True
+M-10211,2018-03-10,Khadija,Fès-Meknès,Fès,Clothing,Handkerchief,2,25,2,Carte de débit,False
+M-10131,2018-03-10,Omar,Casablanca-Settat,Berrechid,Clothing,Leggings,4,50,-15,Paiement à la livraison,False
+M-10170,2018-03-10,Nadia,Fès-Meknès,Fès,Furniture,Bookcases,2,742,198,Carte bancaire,False
+M-10000,2018-03-10,Sara,Rabat-Salé-Kénitra,Kénitra,Electronics,Electronic Games,7,1096,658,Paiement à la livraison,True
+M-10285,2018-03-11,Laila,Béni Mellal-Khénifra,Kasba Tadla,Furniture,Bookcases,3,336,71,Paiement à la livraison,False
+M-10485,2018-03-12,Salma,Fès-Meknès,Fès,Clothing,T-shirt,2,62,8,Virement bancaire,False
+M-10223,2018-03-13,Mohamed,Souss-Massa,Tiznit,Electronics,Phones,5,424,-272,Paiement à la livraison,True
+M-10090,2018-03-14,Laila,Marrakech-Safi,Safi,Furniture,Chairs,2,828,230,Paiement à la livraison,False
+M-10445,2018-03-15,Sara,Souss-Massa,Inezgane,Clothing,Handkerchief,4,60,-12,Carte de débit,False
+M-10278,2018-03-15,Youssef,Casablanca-Settat,Berrechid,Clothing,Shirt,4,37,-23,Virement bancaire,False
+M-10298,2018-03-16,Amina,Marrakech-Safi,Safi,Electronics,Phones,3,451,25,Paiement en plusieurs fois,False
+M-10365,2018-03-16,Hassan,Rabat-Salé-Kénitra,Salé,Clothing,Skirt,5,46,14,Carte de débit,False
+M-10074,2018-03-16,Youssef,Casablanca-Settat,Casablanca,Clothing,Stole,6,304,97,Virement bancaire,True
+M-10339,2018-03-16,Laila,Fès-Meknès,Meknès,Clothing,Handkerchief,3,44,-26,Carte de débit,False
+M-10403,2018-03-16,Omar,Marrakech-Safi,Safi,Clothing,Handkerchief,2,56,18,Carte de débit,False
+M-10437,2018-03-17,Khadija,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Skirt,2,23,2,Virement bancaire,False
+M-10166,2018-03-18,Ahmed,Marrakech-Safi,Marrakech,Furniture,Bookcases,3,1052,-82,Virement bancaire,False
+M-10481,2018-03-19,Youssef,Fès-Meknès,Taza,Electronics,Accessories,6,176,37,Paiement à la livraison,False
+M-10250,2018-03-20,Omar,Tanger-Tétouan-Al Hoceima,Tanger,Furniture,Bookcases,5,561,118,Carte bancaire,False
+M-10204,2018-03-21,Hassan,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Kurti,3,61,11,Paiement à la livraison,False
+M-10460,2018-03-21,Fatima,Fès-Meknès,Fès,Clothing,Skirt,4,25,0,Virement bancaire,False
+M-10041,2018-03-21,Salma,Marrakech-Safi,Essaouira,Clothing,Stole,1,12,3,Virement bancaire,False
+M-10433,2018-03-21,Mustapha,Casablanca-Settat,Casablanca,Clothing,Kurti,6,59,24,Carte de débit,False
+M-10487,2018-03-22,Amina,Béni Mellal-Khénifra,Khénifra,Clothing,Leggings,5,71,4,Carte de débit,False
+M-10154,2018-03-22,Laila,Marrakech-Safi,Marrakech,Furniture,Bookcases,3,594,89,Paiement à la livraison,False
+M-10171,2018-03-22,Laila,Béni Mellal-Khénifra,Béni Mellal,Clothing,Saree,3,537,107,Paiement à la livraison,True
+M-10376,2018-03-22,Nadia,Tanger-Tétouan-Al Hoceima,Tanger,Electronics,Electronic Games,3,299,-28,Virement bancaire,False
+M-10424,2018-03-22,Hassan,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Saree,2,215,-30,Paiement à la livraison,False
+M-10393,2018-03-23,Omar,Fès-Meknès,Fès,Clothing,Shirt,7,340,20,Carte bancaire,True
+M-10340,2018-03-24,Laila,Marrakech-Safi,Essaouira,Furniture,Chairs,2,259,-55,Paiement à la livraison,False
+M-10288,2018-03-25,Zineb,Rabat-Salé-Kénitra,Kénitra,Clothing,Leggings,3,36,7,Carte de débit,False
+M-10252,2018-03-26,Laila,Souss-Massa,Tiznit,Clothing,Stole,3,31,14,Virement bancaire,False
+M-10044,2018-03-26,Fatima,Marrakech-Safi,Safi,Furniture,Tables,3,1361,980,Paiement à la livraison,True
+M-10348,2018-03-26,Youssef,Souss-Massa,Tiznit,Clothing,Saree,1,44,-3,Carte de débit,False
+M-10125,2018-03-26,Rachid,Béni Mellal-Khénifra,Khénifra,Clothing,Saree,5,933,166,Carte bancaire,True
+M-10496,2018-03-26,Mohamed,Marrakech-Safi,Marrakech,Furniture,Bookcases,2,168,-51,Paiement à la livraison,False
+M-10407,2018-03-27,Sara,Souss-Massa,Tiznit,Clothing,Saree,4,322,-113,Carte bancaire,True
+M-10331,2018-03-27,Khadija,Tanger-Tétouan-Al Hoceima,Al Hoceima,Electronics,Printers,2,260,68,Paiement à la livraison,False
+M-10323,2018-03-27,Amina,Souss-Massa,Tiznit,Clothing,Skirt,1,11,5,Paiement à la livraison,False
+M-10007,2018-03-27,Omar,Casablanca-Settat,Berrechid,Clothing,Saree,5,387,-213,Virement bancaire,True
+M-10392,2018-03-27,Mustapha,Marrakech-Safi,Safi,Clothing,Shirt,2,57,7,Virement bancaire,False
+M-10202,2018-03-28,Mustapha,Souss-Massa,Agadir,Furniture,Chairs,4,473,42,Paiement à la livraison,False
+M-10499,2018-03-28,Nadia,Souss-Massa,Tiznit,Clothing,Stole,2,89,17,Virement bancaire,False
+M-10144,2018-03-28,Khadija,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,T-shirt,2,24,-2,Paiement à la livraison,False
+M-10188,2018-03-29,Amina,Fès-Meknès,Fès,Clothing,Handkerchief,2,13,3,Paiement à la livraison,False
+M-10012,2018-03-30,Zineb,Souss-Massa,Tiznit,Electronics,Phones,6,3873,-891,Carte bancaire,True
+M-10113,2018-03-31,Amina,Casablanca-Settat,Berrechid,Furniture,Bookcases,2,742,198,Paiement à la livraison,False
+M-10061,2018-04-01,Zineb,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Leggings,1,15,2,Carte de débit,False
+M-10009,2018-04-01,Mustapha,Rabat-Salé-Kénitra,Kénitra,Clothing,Kurti,5,135,-54,Paiement à la livraison,True
+M-10051,2018-04-03,Laila,Casablanca-Settat,Berrechid,Clothing,Skirt,8,74,-123,Virement bancaire,True
+M-10324,2018-04-03,Omar,Marrakech-Safi,Marrakech,Clothing,Saree,2,39,2,Carte de débit,False
+M-10414,2018-04-05,Mohamed,Fès-Meknès,Meknès,Furniture,Chairs,3,315,-8,Carte bancaire,False
+M-10398,2018-04-06,Zineb,Fès-Meknès,Taza,Furniture,Chairs,2,55,-33,Carte de débit,False
+M-10442,2018-04-06,Karim,Béni Mellal-Khénifra,Kasba Tadla,Furniture,Bookcases,2,268,6,Virement bancaire,False
+M-10048,2018-04-08,Ahmed,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,Saree,9,1603,0,Carte bancaire,True
+M-10080,2018-04-09,Fatima,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,Handkerchief,3,14,-2,Virement bancaire,False
+M-10192,2018-04-09,Ahmed,Rabat-Salé-Kénitra,Salé,Electronics,Printers,3,668,-31,Carte bancaire,False
+M-10319,2018-04-11,Sara,Rabat-Salé-Kénitra,Kénitra,Electronics,Electronic Games,1,277,3,Paiement à la livraison,False
+M-10034,2018-04-12,Karim,Béni Mellal-Khénifra,Kasba Tadla,Furniture,Tables,2,1745,122,Carte bancaire,True
+M-10269,2018-04-12,Nadia,Casablanca-Settat,Casablanca,Clothing,Saree,2,381,144,Paiement à la livraison,True
+M-10189,2018-04-13,Nadia,Rabat-Salé-Kénitra,Kénitra,Clothing,Stole,8,180,0,Paiement à la livraison,False
+M-10372,2018-04-15,Omar,Marrakech-Safi,Safi,Clothing,Saree,5,47,15,Carte de débit,False
+M-10420,2018-04-15,Salma,Fès-Meknès,Taza,Furniture,Chairs,2,58,-42,Carte de débit,False
+M-10253,2018-04-17,Omar,Béni Mellal-Khénifra,Khénifra,Clothing,Handkerchief,8,398,111,Paiement à la livraison,True
+M-10227,2018-04-18,Fatima,Casablanca-Settat,Mohammedia,Electronics,Electronic Games,3,417,49,Paiement à la livraison,False
+M-10230,2018-04-18,Sara,Marrakech-Safi,Marrakech,Electronics,Phones,3,414,199,Paiement à la livraison,False
+M-10295,2018-04-20,Mustapha,Souss-Massa,Tiznit,Clothing,Shirt,3,40,-12,Paiement à la livraison,False
+M-10239,2018-04-20,Fatima,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,T-shirt,1,30,13,Virement bancaire,False
+M-10474,2018-04-22,Nadia,Rabat-Salé-Kénitra,Rabat,Clothing,Leggings,4,67,9,Carte de débit,False
+M-10321,2018-04-22,Fatima,Fès-Meknès,Fès,Electronics,Phones,4,273,-87,Paiement à la livraison,False
+M-10177,2018-04-22,Hassan,Béni Mellal-Khénifra,Khénifra,Furniture,Bookcases,3,504,116,Paiement à la livraison,False
+M-10434,2018-04-23,Laila,Souss-Massa,Tiznit,Clothing,Saree,9,396,-31,Paiement à la livraison,True
+M-10078,2018-04-23,Zineb,Casablanca-Settat,Casablanca,Electronics,Printers,3,965,-68,Paiement à la livraison,False
+M-10155,2018-04-23,Youssef,Rabat-Salé-Kénitra,Kénitra,Clothing,T-shirt,13,585,175,Paiement à la livraison,True
+M-10397,2018-04-24,Amina,Béni Mellal-Khénifra,Béni Mellal,Furniture,Chairs,3,224,-143,Paiement à la livraison,False
+M-10342,2018-04-24,Khadija,Casablanca-Settat,Berrechid,Clothing,Stole,5,76,27,Paiement à la livraison,False
+M-10450,2018-04-24,Mustapha,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Handkerchief,4,61,8,Carte de débit,False
+M-10037,2018-04-24,Hassan,Fès-Meknès,Meknès,Furniture,Tables,5,1630,802,Paiement en plusieurs fois,True
+M-10486,2018-04-25,Amina,Rabat-Salé-Kénitra,Kénitra,Clothing,Saree,3,175,77,Paiement à la livraison,True
+M-10137,2018-04-26,Omar,Souss-Massa,Inezgane,Clothing,Handkerchief,2,24,1,Paiement à la livraison,False
+M-10218,2018-04-26,Zineb,Fès-Meknès,Taza,Clothing,Saree,1,443,11,Paiement à la livraison,True
+M-10104,2018-04-26,Amina,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Leggings,5,96,-48,Virement bancaire,True
+M-10222,2018-04-26,Amina,Rabat-Salé-Kénitra,Kénitra,Clothing,T-shirt,2,27,8,Carte de débit,False
+M-10371,2018-04-26,Youssef,Souss-Massa,Inezgane,Electronics,Electronic Games,4,241,-77,Paiement à la livraison,False
+M-10152,2018-04-26,Karim,Marrakech-Safi,Marrakech,Clothing,Saree,3,595,292,Paiement à la livraison,True
+M-10029,2018-04-27,Salma,Rabat-Salé-Kénitra,Rabat,Clothing,Skirt,3,9,-1,Virement bancaire,False
+M-10248,2018-04-27,Mustapha,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Saree,7,565,66,Carte bancaire,True
+M-10476,2018-04-27,Sara,Marrakech-Safi,Essaouira,Furniture,Bookcases,2,246,61,Carte bancaire,False
+M-10207,2018-04-28,Karim,Fès-Meknès,Meknès,Electronics,Accessories,3,169,0,Paiement à la livraison,False
+M-10084,2018-04-29,Laila,Marrakech-Safi,Marrakech,Electronics,Phones,11,916,192,Paiement à la livraison,True
+M-10411,2018-04-30,Karim,Rabat-Salé-Kénitra,Salé,Clothing,Saree,1,219,0,Paiement à la livraison,False
+M-10267,2018-05-01,Sara,Marrakech-Safi,Safi,Clothing,Saree,2,381,-13,Paiement à la livraison,True
+M-10482,2018-05-01,Hassan,Béni Mellal-Khénifra,Khénifra,Clothing,Handkerchief,7,88,11,Virement bancaire,False
+M-10452,2018-05-03,Nadia,Marrakech-Safi,Safi,Clothing,Saree,6,262,64,Paiement en plusieurs fois,False
+M-10353,2018-05-04,Salma,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Stole,5,50,25,Paiement à la livraison,False
+M-10471,2018-05-05,Ahmed,Casablanca-Settat,Casablanca,Clothing,Handkerchief,2,26,11,Virement bancaire,False
+M-10096,2018-05-06,Fatima,Marrakech-Safi,Essaouira,Electronics,Phones,3,1145,-706,Carte bancaire,True
+M-10114,2018-05-07,Laila,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,Stole,3,44,-40,Paiement à la livraison,False
+M-10053,2018-05-08,Mohamed,Souss-Massa,Agadir,Clothing,Saree,6,1120,199,Paiement en plusieurs fois,True
+M-10289,2018-05-08,Zineb,Fès-Meknès,Taza,Electronics,Phones,3,333,-15,Paiement à la livraison,False
+M-10203,2018-05-10,Mustapha,Souss-Massa,Tiznit,Clothing,Stole,5,263,50,Paiement à la livraison,False
+M-10047,2018-05-11,Mohamed,Tanger-Tétouan-Al Hoceima,Al Hoceima,Furniture,Chairs,4,1657,460,Carte bancaire,True
+M-10216,2018-05-11,Salma,Tanger-Tétouan-Al Hoceima,Tanger,Electronics,Printers,3,446,53,Paiement à la livraison,False
+M-10088,2018-05-13,Sara,Béni Mellal-Khénifra,Khénifra,Clothing,Skirt,6,39,16,Virement bancaire,False
+M-10472,2018-05-14,Mohamed,Béni Mellal-Khénifra,Khénifra,Furniture,Chairs,6,185,-26,Paiement à la livraison,False
+M-10335,2018-05-15,Mohamed,Béni Mellal-Khénifra,Khénifra,Electronics,Phones,5,867,251,Paiement à la livraison,False
+M-10275,2018-05-16,Nadia,Marrakech-Safi,Marrakech,Furniture,Bookcases,5,359,-338,Paiement à la livraison,True
+M-10281,2018-05-17,Karim,Casablanca-Settat,Berrechid,Electronics,Electronic Games,4,342,-103,Paiement à la livraison,False
+M-10221,2018-05-17,Hassan,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Saree,2,424,161,Paiement à la livraison,True
+M-10258,2018-05-19,Zineb,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,T-shirt,4,34,-22,Paiement à la livraison,False
+M-10117,2018-05-20,Ahmed,Marrakech-Safi,Safi,Clothing,Handkerchief,1,17,0,Paiement à la livraison,False
+M-10317,2018-05-21,Mustapha,Marrakech-Safi,Essaouira,Electronics,Electronic Games,3,429,61,Carte bancaire,False
+M-10094,2018-05-22,Ahmed,Tanger-Tétouan-Al Hoceima,Al Hoceima,Furniture,Bookcases,9,1157,-13,Carte bancaire,False
+M-10087,2018-05-23,Hassan,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Kurti,3,112,24,Paiement à la livraison,False
+M-10361,2018-05-24,Salma,Marrakech-Safi,Safi,Furniture,Furnishings,5,244,-122,Paiement à la livraison,False
+M-10161,2018-05-25,Mustapha,Fès-Meknès,Taza,Clothing,Saree,6,765,8,Paiement en plusieurs fois,True
+M-10147,2018-05-25,Youssef,Fès-Meknès,Meknès,Clothing,Saree,6,632,-316,Paiement à la livraison,True
+M-10112,2018-05-27,Khadija,Fès-Meknès,Fès,Clothing,Saree,5,512,-225,Paiement à la livraison,True
+M-10473,2018-05-28,Sara,Casablanca-Settat,Berrechid,Clothing,Saree,2,248,8,Carte bancaire,False
+M-10343,2018-05-28,Hassan,Marrakech-Safi,Marrakech,Clothing,Stole,3,44,-32,Carte de débit,False
+M-10488,2018-05-28,Rachid,Tanger-Tétouan-Al Hoceima,Tétouan,Electronics,Accessories,3,174,-70,Paiement à la livraison,False
+M-10095,2018-05-31,Nadia,Marrakech-Safi,Marrakech,Electronics,Accessories,3,126,-63,Virement bancaire,False
+M-10065,2018-06-01,Hassan,Rabat-Salé-Kénitra,Salé,Clothing,Handkerchief,3,17,7,Carte de débit,False
+M-10483,2018-06-02,Ahmed,Fès-Meknès,Fès,Clothing,Handkerchief,5,68,20,Carte de débit,False
+M-10241,2018-06-03,Nadia,Marrakech-Safi,Essaouira,Electronics,Printers,2,646,-23,Carte bancaire,False
+M-10412,2018-06-04,Rachid,Marrakech-Safi,Essaouira,Clothing,Leggings,6,57,-48,Carte de débit,True
+M-10416,2018-06-04,Laila,Souss-Massa,Inezgane,Electronics,Electronic Games,1,311,40,Paiement en plusieurs fois,False
+M-10030,2018-06-04,Laila,Rabat-Salé-Kénitra,Rabat,Furniture,Tables,5,1461,202,Paiement en plusieurs fois,True
+M-10173,2018-06-07,Ahmed,Casablanca-Settat,Casablanca,Clothing,Handkerchief,1,6,3,Paiement à la livraison,False
+M-10208,2018-06-08,Nadia,Marrakech-Safi,Marrakech,Clothing,Leggings,3,25,11,Carte de débit,False
+M-10350,2018-06-09,Karim,Marrakech-Safi,Safi,Clothing,Trousers,3,250,100,Paiement à la livraison,True
+M-10179,2018-06-10,Salma,Marrakech-Safi,Marrakech,Electronics,Electronic Games,6,734,213,Carte bancaire,False
+M-10220,2018-06-11,Zineb,Rabat-Salé-Kénitra,Kénitra,Furniture,Bookcases,2,656,-36,Carte bancaire,False
+M-10231,2018-06-11,Rachid,Béni Mellal-Khénifra,Khénifra,Clothing,Saree,4,97,-45,Paiement à la livraison,False
+M-10022,2018-06-11,Mustapha,Souss-Massa,Inezgane,Electronics,Printers,6,373,254,Virement bancaire,False
+M-10195,2018-06-14,Ahmed,Marrakech-Safi,Essaouira,Furniture,Chairs,3,476,0,Paiement à la livraison,False
+M-10463,2018-06-15,Mustapha,Casablanca-Settat,Casablanca,Electronics,Phones,5,195,-117,Paiement à la livraison,False
+M-10136,2018-06-16,Ahmed,Souss-Massa,Agadir,Clothing,Handkerchief,2,24,1,Virement bancaire,False
+M-10344,2018-06-17,Amina,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,Saree,2,257,3,Paiement à la livraison,False
+M-10316,2018-06-18,Youssef,Tanger-Tétouan-Al Hoceima,Tanger,Electronics,Accessories,1,42,15,Virement bancaire,False
+M-10157,2018-06-18,Khadija,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Saree,7,845,84,Carte bancaire,True
+M-10309,2018-06-18,Ahmed,Béni Mellal-Khénifra,Khénifra,Clothing,Leggings,7,94,7,Virement bancaire,False
+M-10103,2018-06-21,Nadia,Béni Mellal-Khénifra,Kasba Tadla,Electronics,Electronic Games,9,761,266,Paiement à la livraison,False
+M-10059,2018-06-22,Rachid,Casablanca-Settat,Mohammedia,Furniture,Tables,5,1364,1864,Carte bancaire,True
+M-10182,2018-06-23,Karim,Marrakech-Safi,Marrakech,Clothing,Kurti,6,240,12,Virement bancaire,False
+M-10389,2018-06-24,Amina,Fès-Meknès,Meknès,Clothing,Stole,7,349,0,Carte bancaire,True
+M-10355,2018-06-25,Ahmed,Marrakech-Safi,Safi,Clothing,Kurti,3,44,99,Carte de débit,True
+M-10391,2018-06-26,Nadia,Fès-Meknès,Fès,Clothing,Saree,3,54,12,Carte de débit,False
+M-10092,2018-06-27,Ahmed,Souss-Massa,Agadir,Clothing,Saree,7,1250,486,Paiement en plusieurs fois,True
+M-10280,2018-06-28,Nadia,Tanger-Tétouan-Al Hoceima,Tanger,Furniture,Chairs,3,346,108,Paiement à la livraison,False
+M-10357,2018-06-29,Hassan,Casablanca-Settat,Berrechid,Clothing,Saree,2,245,30,Paiement à la livraison,False
+M-10449,2018-06-30,Mohamed,Casablanca-Settat,Casablanca,Clothing,Saree,3,206,-206,Paiement à la livraison,True
+M-10138,2018-07-01,Rachid,Souss-Massa,Inezgane,Clothing,T-shirt,1,21,10,Carte de débit,False
+M-10464,2018-07-01,Mohamed,Béni Mellal-Khénifra,Béni Mellal,Clothing,Saree,3,192,-146,Paiement à la livraison,True
+M-10454,2018-07-01,Ahmed,Souss-Massa,Inezgane,Clothing,T-shirt,7,59,-46,Virement bancaire,False
+M-10497,2018-07-01,Khadija,Rabat-Salé-Kénitra,Rabat,Clothing,Stole,3,165,30,Paiement à la livraison,False
+M-10160,2018-07-05,Zineb,Casablanca-Settat,Berrechid,Electronics,Phones,2,771,-424,Carte bancaire,True
+M-10384,2018-07-06,Youssef,Marrakech-Safi,Safi,Clothing,Handkerchief,1,53,24,Carte de débit,False
+M-10296,2018-07-07,Salma,Marrakech-Safi,Essaouira,Clothing,Stole,6,107,36,Paiement à la livraison,False
+M-10322,2018-07-08,Sara,Rabat-Salé-Kénitra,Kénitra,Electronics,Electronic Games,1,269,91,Paiement à la livraison,False
+M-10234,2018-07-09,Sara,Casablanca-Settat,Mohammedia,Clothing,Stole,1,27,12,Carte de débit,False
+M-10213,2018-07-10,Laila,Béni Mellal-Khénifra,Kasba Tadla,Furniture,Chairs,1,30,-35,Paiement à la livraison,False
+M-10427,2018-07-11,Ahmed,Casablanca-Settat,Berrechid,Clothing,Leggings,3,59,-30,Carte de débit,False
+M-10468,2018-07-12,Amina,Souss-Massa,Inezgane,Clothing,Saree,3,73,-25,Paiement à la livraison,False
+M-10199,2018-07-12,Karim,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Leggings,2,32,11,Virement bancaire,False
+M-10043,2018-07-12,Laila,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Handkerchief,2,13,5,Virement bancaire,False
+M-10466,2018-07-15,Amina,Marrakech-Safi,Safi,Clothing,Kurti,2,32,2,Virement bancaire,False
+M-10299,2018-07-16,Salma,Tanger-Tétouan-Al Hoceima,Al Hoceima,Electronics,Electronic Games,1,312,62,Paiement à la livraison,False
+M-10446,2018-07-17,Amina,Béni Mellal-Khénifra,Kasba Tadla,Electronics,Electronic Games,2,269,-86,Paiement en plusieurs fois,False
+M-10413,2018-07-18,Khadija,Tanger-Tétouan-Al Hoceima,Tanger,Electronics,Accessories,6,319,102,Carte bancaire,False
+M-10314,2018-07-19,Mohamed,Casablanca-Settat,Berrechid,Clothing,Saree,11,291,119,Paiement à la livraison,True
+M-10341,2018-07-20,Hassan,Casablanca-Settat,Mohammedia,Clothing,Handkerchief,5,257,23,Paiement à la livraison,False
+M-10190,2018-07-21,Youssef,Marrakech-Safi,Essaouira,Electronics,Phones,9,671,114,Carte bancaire,False
+M-10085,2018-07-22,Salma,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Handkerchief,9,76,-72,Paiement à la livraison,True
+M-10072,2018-07-22,Fatima,Béni Mellal-Khénifra,Khénifra,Clothing,Handkerchief,4,11,-2,Paiement à la livraison,False
+M-10242,2018-07-22,Youssef,Casablanca-Settat,Mohammedia,Clothing,Stole,5,30,-5,Virement bancaire,False
+M-10038,2018-07-22,Youssef,Rabat-Salé-Kénitra,Rabat,Clothing,Handkerchief,2,12,0,Virement bancaire,False
+M-10352,2018-07-26,Zineb,Tanger-Tétouan-Al Hoceima,Al Hoceima,Furniture,Bookcases,2,246,61,Paiement à la livraison,False
+M-10490,2018-07-27,Laila,Tanger-Tétouan-Al Hoceima,Tanger,Electronics,Electronic Games,2,171,2,Paiement à la livraison,False
+M-10451,2018-07-28,Omar,Rabat-Salé-Kénitra,Salé,Furniture,Chairs,2,212,-24,Paiement à la livraison,False
+M-10378,2018-07-29,Youssef,Souss-Massa,Tiznit,Clothing,Leggings,5,52,18,Carte de débit,False
+M-10390,2018-07-30,Salma,Marrakech-Safi,Safi,Clothing,Trousers,6,341,-85,Carte bancaire,True
+M-10465,2018-07-31,Fatima,Casablanca-Settat,Mohammedia,Clothing,Stole,7,189,87,Paiement à la livraison,True
+M-10302,2018-08-01,Zineb,Marrakech-Safi,Safi,Clothing,T-shirt,3,37,-5,Carte de débit,False
+M-10082,2018-08-02,Salma,Marrakech-Safi,Safi,Clothing,Saree,9,929,-93,Paiement à la livraison,True
+M-10351,2018-08-03,Ahmed,Béni Mellal-Khénifra,Béni Mellal,Furniture,Chairs,2,45,-15,Paiement à la livraison,False
+M-10428,2018-08-03,Youssef,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,Shirt,14,213,4,Paiement à la livraison,True
+M-10495,2018-08-03,Zineb,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Kurti,7,72,-46,Carte de débit,False
+M-10193,2018-08-03,Sara,Fès-Meknès,Meknès,Clothing,Saree,3,145,0,Virement bancaire,False
+M-10185,2018-08-07,Youssef,Casablanca-Settat,Mohammedia,Clothing,Skirt,3,31,-11,Virement bancaire,False
+M-10226,2018-08-08,Zineb,Béni Mellal-Khénifra,Béni Mellal,Electronics,Phones,7,418,70,Paiement à la livraison,False
+M-10145,2018-08-09,Mohamed,Marrakech-Safi,Essaouira,Electronics,Printers,2,644,167,Paiement à la livraison,False
+M-10399,2018-08-10,Hassan,Béni Mellal-Khénifra,Béni Mellal,Clothing,Stole,1,49,21,Virement bancaire,False
+M-10105,2018-08-11,Zineb,Casablanca-Settat,Casablanca,Electronics,Printers,7,1137,-14,Paiement en plusieurs fois,False
+M-10282,2018-08-12,Ahmed,Tanger-Tétouan-Al Hoceima,Al Hoceima,Furniture,Furnishings,2,35,-8,Carte de débit,False
+M-10086,2018-08-13,Khadija,Souss-Massa,Agadir,Furniture,Tables,4,869,67,Paiement à la livraison,False
+M-10178,2018-08-14,Khadija,Tanger-Tétouan-Al Hoceima,Tanger,Electronics,Phones,4,502,84,Paiement à la livraison,False
+M-10049,2018-08-14,Khadija,Marrakech-Safi,Safi,Electronics,Phones,4,1549,-439,Carte bancaire,True
+M-10175,2018-08-14,Karim,Fès-Meknès,Meknès,Clothing,T-shirt,2,27,9,Virement bancaire,False
+M-10089,2018-08-17,Laila,Marrakech-Safi,Safi,Furniture,Tables,2,857,-274,Paiement à la livraison,True
+M-10246,2018-08-18,Mohamed,Marrakech-Safi,Essaouira,Clothing,Saree,3,409,86,Paiement à la livraison,True
+M-10025,2018-08-19,Khadija,Fès-Meknès,Meknès,Electronics,Phones,3,1954,782,Carte bancaire,True
+M-10134,2018-08-20,Fatima,Rabat-Salé-Kénitra,Rabat,Clothing,Saree,6,693,254,Paiement à la livraison,True
+M-10004,2018-08-21,Fatima,Casablanca-Settat,Casablanca,Electronics,Phones,4,2617,1151,Carte bancaire,True
+M-10498,2018-08-22,Omar,Béni Mellal-Khénifra,Kasba Tadla,Electronics,Accessories,2,74,-59,Carte de débit,False
+M-10484,2018-08-23,Amina,Marrakech-Safi,Marrakech,Electronics,Electronic Games,2,231,99,Carte bancaire,False
+M-10244,2018-08-24,Khadija,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Saree,5,143,-124,Virement bancaire,True
+M-10015,2018-08-25,Nadia,Casablanca-Settat,Mohammedia,Clothing,Handkerchief,1,6,-3,Virement bancaire,False
+M-10055,2018-08-26,Karim,Casablanca-Settat,Casablanca,Clothing,Trousers,3,1487,624,Carte bancaire,True
+M-10429,2018-08-27,Omar,Béni Mellal-Khénifra,Khénifra,Clothing,Stole,2,59,21,Carte de débit,False
+M-10122,2018-08-28,Omar,Casablanca-Settat,Berrechid,Clothing,Saree,7,556,-209,Paiement à la livraison,True
+M-10346,2018-08-29,Amina,Marrakech-Safi,Marrakech,Clothing,Handkerchief,3,44,14,Carte de débit,False
+M-10283,2018-08-30,Youssef,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Stole,4,121,41,Virement bancaire,False
+M-10255,2018-08-31,Laila,Souss-Massa,Agadir,Clothing,Saree,4,498,-116,Virement bancaire,True
+M-10036,2018-09-01,Amina,Fès-Meknès,Fès,Clothing,Leggings,1,10,-1,Virement bancaire,False
+M-10334,2018-09-02,Khadija,Rabat-Salé-Kénitra,Rabat,Clothing,Saree,3,382,30,Carte bancaire,True
+M-10225,2018-09-02,Rachid,Marrakech-Safi,Marrakech,Electronics,Phones,2,1275,357,Virement bancaire,True
+M-10229,2018-09-02,Ahmed,Rabat-Salé-Kénitra,Kénitra,Furniture,Furnishings,11,385,-77,Virement bancaire,True
+M-10070,2018-09-02,Sara,Fès-Meknès,Meknès,Electronics,Accessories,5,1301,573,Carte bancaire,True
+M-10273,2018-09-06,Sara,Béni Mellal-Khénifra,Khénifra,Electronics,Phones,3,365,107,Paiement à la livraison,False
+M-10456,2018-09-07,Ahmed,Rabat-Salé-Kénitra,Kénitra,Electronics,Accessories,1,59,6,Virement bancaire,False
+M-10443,2018-09-08,Sara,Marrakech-Safi,Marrakech,Clothing,Trousers,3,269,111,Paiement en plusieurs fois,True
+M-10447,2018-09-09,Hassan,Marrakech-Safi,Safi,Clothing,Saree,2,208,-25,Paiement à la livraison,False
+M-10081,2018-09-10,Fatima,Marrakech-Safi,Essaouira,Electronics,Electronic Games,7,934,-916,Paiement à la livraison,True
+M-10042,2018-09-11,Nadia,Casablanca-Settat,Berrechid,Electronics,Phones,3,1625,-77,Paiement en plusieurs fois,True
+M-10050,2018-09-12,Fatima,Souss-Massa,Inezgane,Electronics,Printers,4,1183,106,Paiement en plusieurs fois,False
+M-10349,2018-09-13,Rachid,Casablanca-Settat,Mohammedia,Clothing,Saree,2,382,119,Carte bancaire,True
+M-10121,2018-09-14,Mustapha,Casablanca-Settat,Mohammedia,Electronics,Electronic Games,4,1021,-48,Paiement en plusieurs fois,False
+M-10461,2018-09-15,Mohamed,Souss-Massa,Tiznit,Electronics,Phones,5,196,-7,Paiement à la livraison,False
+M-10492,2018-09-15,Mohamed,Souss-Massa,Tiznit,Clothing,Saree,3,71,32,Carte de débit,False
+M-10163,2018-09-15,Salma,Souss-Massa,Agadir,Electronics,Electronic Games,2,557,-111,Paiement à la livraison,False
+M-10238,2018-09-15,Mohamed,Béni Mellal-Khénifra,Khénifra,Clothing,Handkerchief,5,29,8,Virement bancaire,False
+M-10021,2018-09-19,Omar,Casablanca-Settat,Mohammedia,Electronics,Printers,5,1622,95,Carte bancaire,True
+M-10172,2018-09-20,Nadia,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Trousers,1,536,91,Paiement à la livraison,True
+M-10494,2018-09-21,Mohamed,Béni Mellal-Khénifra,Kasba Tadla,Clothing,T-shirt,2,65,17,Virement bancaire,False
+M-10249,2018-09-22,Fatima,Souss-Massa,Tiznit,Clothing,Stole,6,85,2,Paiement à la livraison,False
+M-10453,2018-09-23,Rachid,Béni Mellal-Khénifra,Khénifra,Furniture,Bookcases,3,204,276,Paiement à la livraison,True
+M-10307,2018-09-24,Mohamed,Marrakech-Safi,Marrakech,Furniture,Bookcases,2,299,113,Paiement à la livraison,False
+M-10415,2018-09-24,Amina,Béni Mellal-Khénifra,Béni Mellal,Electronics,Electronic Games,3,314,-41,Carte bancaire,False
+M-10167,2018-09-24,Amina,Marrakech-Safi,Marrakech,Furniture,Bookcases,3,544,-152,Paiement à la livraison,False
+M-10158,2018-09-24,Salma,Souss-Massa,Agadir,Electronics,Printers,4,829,19,Carte bancaire,False
+M-10046,2018-09-24,Nadia,Marrakech-Safi,Marrakech,Electronics,Accessories,6,1547,340,Paiement en plusieurs fois,True
+M-10265,2018-09-24,Karim,Rabat-Salé-Kénitra,Kénitra,Clothing,Saree,3,382,68,Paiement à la livraison,True
+M-10028,2018-09-30,Laila,Marrakech-Safi,Safi,Furniture,Tables,6,1829,-56,Carte bancaire,True
+M-10291,2018-10-01,Salma,Rabat-Salé-Kénitra,Salé,Clothing,Handkerchief,3,18,6,Virement bancaire,False
+M-10008,2018-10-01,Hassan,Rabat-Salé-Kénitra,Kénitra,Clothing,Handkerchief,2,50,-44,Virement bancaire,False
+M-10362,2018-10-01,Omar,Casablanca-Settat,Mohammedia,Furniture,Bookcases,2,244,83,Paiement à la livraison,False
+M-10422,2018-10-01,Zineb,Marrakech-Safi,Safi,Clothing,T-shirt,3,54,14,Virement bancaire,False
+M-10245,2018-10-05,Sara,Casablanca-Settat,Berrechid,Clothing,Handkerchief,2,31,1,Virement bancaire,False
+M-10123,2018-10-05,Rachid,Casablanca-Settat,Mohammedia,Clothing,Leggings,6,63,-17,Paiement à la livraison,False
+M-10156,2018-10-05,Hassan,Souss-Massa,Agadir,Furniture,Furnishings,5,582,262,Paiement à la livraison,False
+M-10374,2018-10-05,Nadia,Marrakech-Safi,Marrakech,Clothing,Handkerchief,2,15,6,Paiement à la livraison,False
+M-10159,2018-10-06,Ahmed,Béni Mellal-Khénifra,Béni Mellal,Clothing,Saree,3,561,212,Paiement à la livraison,True
+M-10377,2018-10-07,Omar,Marrakech-Safi,Marrakech,Electronics,Phones,1,68,-30,Virement bancaire,False
+M-10286,2018-10-08,Khadija,Fès-Meknès,Meknès,Clothing,Handkerchief,1,27,4,Paiement à la livraison,False
+M-10328,2018-10-09,Karim,Marrakech-Safi,Marrakech,Clothing,Saree,2,253,-63,Virement bancaire,True
+M-10458,2018-10-10,Youssef,Casablanca-Settat,Casablanca,Clothing,Stole,8,211,19,Paiement à la livraison,False
+M-10198,2018-10-10,Mustapha,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Stole,6,152,50,Virement bancaire,False
+M-10100,2018-10-10,Khadija,Rabat-Salé-Kénitra,Salé,Clothing,Handkerchief,2,93,-1,Paiement à la livraison,False
+M-10270,2018-10-10,Hassan,Casablanca-Settat,Casablanca,Electronics,Phones,4,487,143,Paiement en plusieurs fois,False
+M-10075,2018-10-10,Zineb,Souss-Massa,Tiznit,Electronics,Printers,4,1055,264,Paiement en plusieurs fois,False
+M-10358,2018-10-10,Zineb,Casablanca-Settat,Mohammedia,Clothing,Stole,7,376,0,Carte bancaire,True
+M-10217,2018-10-12,Mohamed,Rabat-Salé-Kénitra,Kénitra,Furniture,Chairs,2,98,-45,Virement bancaire,False
+M-10127,2018-10-13,Khadija,Rabat-Salé-Kénitra,Rabat,Furniture,Bookcases,2,877,395,Carte bancaire,True
+M-10394,2018-10-14,Hassan,Fès-Meknès,Fès,Clothing,Stole,5,227,48,Paiement à la livraison,False
+M-10212,2018-10-15,Rachid,Souss-Massa,Tiznit,Electronics,Printers,3,450,-90,Paiement à la livraison,False
+M-10368,2018-10-16,Nadia,Rabat-Salé-Kénitra,Rabat,Clothing,Stole,7,355,-114,Carte bancaire,True
+M-10359,2018-10-16,Laila,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,T-shirt,3,45,1,Carte de débit,False
+M-10459,2018-10-18,Salma,Fès-Meknès,Taza,Electronics,Phones,2,65,-16,Carte de débit,False
+M-10017,2018-10-18,Youssef,Casablanca-Settat,Casablanca,Clothing,Kurti,1,6,1,Virement bancaire,False
+M-10383,2018-10-20,Rachid,Marrakech-Safi,Essaouira,Clothing,Stole,3,66,22,Virement bancaire,False
+M-10101,2018-10-21,Mustapha,Casablanca-Settat,Casablanca,Electronics,Electronic Games,3,765,-36,Paiement à la livraison,False
+M-10153,2018-10-22,Khadija,Rabat-Salé-Kénitra,Rabat,Furniture,Bookcases,5,852,51,Carte bancaire,False
+M-10325,2018-10-23,Fatima,Fès-Meknès,Meknès,Clothing,Trousers,3,264,-26,Paiement à la livraison,False
+M-10176,2018-10-24,Omar,Souss-Massa,Inezgane,Furniture,Chairs,8,516,392,Paiement à la livraison,True
+M-10232,2018-10-25,Salma,Marrakech-Safi,Marrakech,Electronics,Electronic Games,6,648,50,Carte bancaire,False
+M-10020,2018-10-26,Karim,Béni Mellal-Khénifra,Khénifra,Furniture,Tables,5,1622,-624,Carte bancaire,True
+M-10139,2018-10-27,Ahmed,Casablanca-Settat,Mohammedia,Furniture,Chairs,4,681,259,Paiement à la livraison,False
+M-10184,2018-10-28,Hassan,Marrakech-Safi,Marrakech,Electronics,Electronic Games,4,485,29,Paiement à la livraison,False
+M-10326,2018-10-29,Karim,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Handkerchief,3,40,16,Carte de débit,False
+M-10268,2018-10-29,Youssef,Rabat-Salé-Kénitra,Rabat,Electronics,Accessories,2,490,88,Paiement en plusieurs fois,False
+M-10491,2018-10-29,Hassan,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Saree,3,268,-25,Paiement à la livraison,False
+M-10091,2018-10-29,Nadia,Marrakech-Safi,Marrakech,Electronics,Printers,8,1279,-640,Paiement en plusieurs fois,True
+M-10423,2018-10-29,Mustapha,Souss-Massa,Tiznit,Clothing,Stole,4,216,50,Paiement à la livraison,False
+M-10060,2018-10-29,Sara,Tanger-Tétouan-Al Hoceima,Tétouan,Electronics,Printers,7,1337,147,Carte bancaire,False
+M-10066,2018-10-30,Hassan,Béni Mellal-Khénifra,Béni Mellal,Clothing,Skirt,2,17,2,Carte de débit,False
+M-10257,2018-10-31,Ahmed,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Handkerchief,4,61,3,Paiement à la livraison,False
+M-10477,2018-11-01,Zineb,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Kurti,5,179,-25,Paiement à la livraison,False
+M-10040,2018-11-02,Rachid,Fès-Meknès,Fès,Clothing,Trousers,3,1709,564,Carte bancaire,True
+M-10401,2018-11-03,Khadija,Souss-Massa,Tiznit,Furniture,Bookcases,2,223,27,Paiement à la livraison,False
+M-10148,2018-11-03,Mohamed,Fès-Meknès,Meknès,Clothing,Saree,6,632,316,Paiement à la livraison,True
+M-10151,2018-11-03,Mohamed,Souss-Massa,Inezgane,Furniture,Bookcases,4,595,119,Paiement à la livraison,False
+M-10126,2018-11-03,Nadia,Marrakech-Safi,Marrakech,Clothing,Handkerchief,6,20,-9,Carte de débit,False
+M-10395,2018-11-03,Karim,Casablanca-Settat,Mohammedia,Furniture,Bookcases,1,330,81,Carte bancaire,False
+M-10271,2018-11-03,Hassan,Rabat-Salé-Kénitra,Rabat,Furniture,Bookcases,3,366,84,Paiement à la livraison,False
+M-10236,2018-11-04,Youssef,Marrakech-Safi,Essaouira,Furniture,Chairs,9,413,-314,Paiement à la livraison,True
+M-10098,2018-11-05,Rachid,Béni Mellal-Khénifra,Béni Mellal,Clothing,Handkerchief,2,24,-1,Paiement à la livraison,False
+M-10237,2018-11-06,Ahmed,Tanger-Tétouan-Al Hoceima,Al Hoceima,Clothing,Handkerchief,4,53,2,Paiement à la livraison,False
+M-10107,2018-11-07,Sara,Marrakech-Safi,Marrakech,Furniture,Furnishings,7,749,-307,Paiement à la livraison,True
+M-10018,2018-11-08,Laila,Tanger-Tétouan-Al Hoceima,Tanger,Furniture,Chairs,5,2093,721,Carte bancaire,True
+M-10206,2018-11-08,Mustapha,Béni Mellal-Khénifra,Béni Mellal,Electronics,Phones,2,1272,547,Paiement à la livraison,True
+M-10054,2018-11-08,Laila,Souss-Massa,Tiznit,Clothing,T-shirt,1,15,-2,Carte de débit,False
+M-10140,2018-11-10,Salma,Fès-Meknès,Taza,Furniture,Tables,2,674,-187,Paiement à la livraison,False
+M-10162,2018-11-10,Mustapha,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Handkerchief,2,31,2,Paiement à la livraison,False
+M-10010,2018-11-13,Khadija,Marrakech-Safi,Essaouira,Clothing,Handkerchief,9,231,-190,Paiement à la livraison,True
+M-10135,2018-11-14,Youssef,Souss-Massa,Agadir,Clothing,Handkerchief,4,24,1,Paiement à la livraison,False
+M-10404,2018-11-15,Mustapha,Casablanca-Settat,Mohammedia,Clothing,Shirt,7,223,62,Paiement à la livraison,False
+M-10019,2018-11-15,Zineb,Rabat-Salé-Kénitra,Rabat,Clothing,Skirt,2,7,-1,Virement bancaire,False
+M-10385,2018-11-15,Amina,Béni Mellal-Khénifra,Khénifra,Electronics,Electronic Games,5,233,-10,Paiement à la livraison,False
+M-10284,2018-11-15,Zineb,Tanger-Tétouan-Al Hoceima,Tétouan,Electronics,Phones,2,336,57,Paiement à la livraison,False
+M-10375,2018-11-15,Salma,Rabat-Salé-Kénitra,Salé,Clothing,Stole,3,148,24,Paiement à la livraison,False
+M-10300,2018-11-15,Mustapha,Rabat-Salé-Kénitra,Salé,Furniture,Bookcases,2,311,72,Paiement à la livraison,False
+M-10441,2018-11-16,Nadia,Fès-Meknès,Taza,Electronics,Phones,2,276,-21,Paiement en plusieurs fois,False
+M-10279,2018-11-17,Zineb,Casablanca-Settat,Mohammedia,Clothing,T-shirt,2,34,10,Carte de débit,False
+M-10076,2018-11-18,Omar,Marrakech-Safi,Safi,Clothing,Skirt,4,17,-13,Carte de débit,False
+M-10402,2018-11-19,Amina,Tanger-Tétouan-Al Hoceima,Tanger,Electronics,Accessories,8,324,39,Carte bancaire,False
+M-10110,2018-11-20,Rachid,Casablanca-Settat,Casablanca,Clothing,Handkerchief,4,14,0,Virement bancaire,False
+M-10370,2018-11-21,Nadia,Béni Mellal-Khénifra,Khénifra,Furniture,Chairs,2,243,-14,Paiement à la livraison,False
+M-10430,2018-11-22,Amina,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,T-shirt,3,55,3,Paiement à la livraison,False
+M-10062,2018-11-23,Ahmed,Rabat-Salé-Kénitra,Rabat,Electronics,Printers,5,322,-193,Virement bancaire,False
+M-10360,2018-11-24,Rachid,Souss-Massa,Agadir,Clothing,Stole,2,45,-28,Carte de débit,False
+M-10274,2018-11-24,Amina,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Saree,2,207,-100,Virement bancaire,True
+M-10263,2018-11-24,Salma,Souss-Massa,Agadir,Clothing,Handkerchief,5,32,-5,Virement bancaire,False
+M-10379,2018-11-24,Fatima,Marrakech-Safi,Essaouira,Furniture,Chairs,5,239,-162,Paiement à la livraison,False
+M-10073,2018-11-24,Rachid,Marrakech-Safi,Essaouira,Electronics,Printers,9,1298,65,Paiement en plusieurs fois,False
+M-10431,2018-11-24,Youssef,Casablanca-Settat,Casablanca,Clothing,T-shirt,9,294,62,Paiement en plusieurs fois,False
+M-10130,2018-11-24,Amina,Souss-Massa,Inezgane,Clothing,Saree,4,714,56,Paiement à la livraison,True
+M-10014,2018-11-25,Laila,Tanger-Tétouan-Al Hoceima,Al Hoceima,Furniture,Bookcases,5,2188,1050,Carte bancaire,True
+M-10366,2018-11-26,Laila,Rabat-Salé-Kénitra,Salé,Clothing,Stole,2,49,-31,Virement bancaire,False
+M-10337,2018-11-27,Amina,Marrakech-Safi,Marrakech,Clothing,Stole,7,43,-43,Carte de débit,False
+M-10132,2018-11-28,Ahmed,Casablanca-Settat,Casablanca,Electronics,Phones,5,709,-100,Paiement à la livraison,False
+M-10186,2018-11-28,Amina,Fès-Meknès,Taza,Electronics,Printers,3,676,151,Carte bancaire,False
+M-10475,2018-11-28,Salma,Souss-Massa,Tiznit,Furniture,Chairs,3,248,-70,Carte bancaire,False
+M-10016,2018-12-01,Youssef,Fès-Meknès,Fès,Furniture,Bookcases,5,1854,433,Carte bancaire,True
+M-10149,2018-12-02,Sara,Souss-Massa,Agadir,Electronics,Printers,3,610,208,Paiement à la livraison,False
+M-10369,2018-12-03,Karim,Casablanca-Settat,Berrechid,Clothing,Handkerchief,5,32,8,Virement bancaire,False
+M-10067,2018-12-04,Ahmed,Tanger-Tétouan-Al Hoceima,Tanger,Clothing,Skirt,5,17,-12,Carte de débit,False
+M-10197,2018-12-04,Youssef,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Handkerchief,3,37,3,Paiement à la livraison,False
+M-10141,2018-12-04,Sara,Fès-Meknès,Taza,Electronics,Electronic Games,5,671,-309,Paiement à la livraison,True
+M-10347,2018-12-04,Zineb,Souss-Massa,Agadir,Clothing,Shirt,4,45,-2,Paiement à la livraison,False
+M-10367,2018-12-04,Fatima,Casablanca-Settat,Casablanca,Clothing,Kurti,2,47,-20,Carte de débit,False
+M-10219,2018-12-04,Mohamed,Casablanca-Settat,Casablanca,Electronics,Phones,7,427,-50,Paiement à la livraison,False
+M-10261,2018-12-05,Mustapha,Béni Mellal-Khénifra,Khénifra,Electronics,Phones,3,520,151,Carte bancaire,False
+M-10133,2018-12-06,Amina,Fès-Meknès,Meknès,Clothing,Handkerchief,3,21,-12,Carte de débit,False
+M-10099,2018-12-07,Salma,Fès-Meknès,Taza,Electronics,Accessories,3,774,170,Paiement à la livraison,False
+M-10109,2018-12-08,Sara,Tanger-Tétouan-Al Hoceima,Tétouan,Electronics,Printers,6,744,119,Paiement à la livraison,False
+M-10287,2018-12-09,Sara,Tanger-Tétouan-Al Hoceima,Tanger,Electronics,Phones,2,333,50,Paiement à la livraison,False
+M-10026,2018-12-10,Zineb,Marrakech-Safi,Essaouira,Electronics,Printers,8,1543,370,Carte bancaire,True
+M-10320,2018-12-10,Amina,Fès-Meknès,Fès,Electronics,Phones,4,274,-7,Paiement à la livraison,False
+M-10201,2018-12-10,Karim,Marrakech-Safi,Essaouira,Clothing,Handkerchief,3,24,11,Carte de débit,False
+M-10106,2018-12-10,Fatima,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Handkerchief,2,18,8,Carte de débit,False
+M-10467,2018-12-11,Amina,Casablanca-Settat,Mohammedia,Clothing,Shirt,7,188,13,Paiement à la livraison,False
+M-10409,2018-12-11,Mustapha,Souss-Massa,Tiznit,Clothing,Stole,7,103,21,Virement bancaire,False
+M-10329,2018-12-11,Sara,Souss-Massa,Inezgane,Furniture,Chairs,7,406,97,Carte bancaire,False
+M-10305,2018-12-12,Nadia,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Stole,6,299,0,Paiement à la livraison,False
+M-10031,2018-12-13,Sara,Béni Mellal-Khénifra,Kasba Tadla,Clothing,Stole,8,391,113,Paiement à la livraison,True
+M-10032,2018-12-14,Hassan,Marrakech-Safi,Safi,Electronics,Phones,8,1824,1303,Carte bancaire,True
+M-10455,2018-12-15,Khadija,Casablanca-Settat,Mohammedia,Clothing,Saree,2,199,-18,Paiement à la livraison,False
+M-10382,2018-12-16,Nadia,Fès-Meknès,Fès,Clothing,Shirt,3,48,16,Paiement à la livraison,False
+M-10381,2018-12-17,Rachid,Souss-Massa,Inezgane,Clothing,Saree,2,238,20,Paiement à la livraison,False
+M-10200,2018-12-18,Ahmed,Tanger-Tétouan-Al Hoceima,Tétouan,Clothing,Leggings,5,52,11,Paiement à la livraison,False
+M-10264,2018-12-19,Ahmed,Marrakech-Safi,Marrakech,Electronics,Electronic Games,6,510,234,Paiement en plusieurs fois,False
+M-10406,2018-12-20,Sara,Fès-Meknès,Meknès,Clothing,Leggings,5,57,6,Carte de débit,False
+M-10386,2018-12-21,Khadija,Rabat-Salé-Kénitra,Rabat,Clothing,Saree,3,53,-2,Carte de débit,False
+M-10276,2018-12-22,Zineb,Marrakech-Safi,Safi,Electronics,Phones,8,351,-47,Paiement à la livraison,False
+M-10035,2018-12-23,Karim,Casablanca-Settat,Mohammedia,Electronics,Printers,5,663,-212,Virement bancaire,False
+M-10388,2018-12-24,Sara,Souss-Massa,Inezgane,Clothing,Saree,5,352,-345,Carte bancaire,True
+M-10312,2018-12-25,Mohamed,Rabat-Salé-Kénitra,Salé,Electronics,Printers,2,291,93,Paiement à la livraison,False
+M-10440,2018-12-26,Ahmed,Rabat-Salé-Kénitra,Salé,Clothing,Shirt,2,57,27,Paiement à la livraison,False
+M-10003,2018-12-27,Omar,Béni Mellal-Khénifra,Khénifra,Electronics,Printers,8,2847,712,Carte bancaire,True
+M-10336,2018-12-28,Omar,Béni Mellal-Khénifra,Béni Mellal,Clothing,Saree,3,43,0,Carte de débit,False
+M-10068,2018-12-29,Zineb,Casablanca-Settat,Mohammedia,Furniture,Bookcases,3,1308,536,Carte bancaire,True
+M-10432,2018-12-30,Zineb,Souss-Massa,Inezgane,Electronics,Phones,2,210,62,Paiement à la livraison,False
+M-10292,2018-12-31,Mohamed,Rabat-Salé-Kénitra,Salé,Clothing,T-shirt,7,325,32,Paiement à la livraison,False
